@@ -1,0 +1,1240 @@
+# Banco 0x03: en 0xA000, el de casa de esa ventana. Menu, clave, letreros, marcador, fin de etapa y la pantalla del final.
+D 0xA000 0xA001 comillas_fin  El 0 que cierra las comillas del banco 2
+D 0xA001 0xA01E abecedario_txt  "ABC...XYZ<>": las letras de la clave y las flechas de adelante y atras
+D 0xA01E 0xA02B limpia_txt  Doce espacios: borra el SELECT MODE
+B 0xA02B ===== EL MENU =====
+L 0xA02B menu  Dos menus: contra quien, y empezar, seguir o clave
+C 0xA030 el fondo, verde
+C 0xA036 musica 4
+C 0xA04D dos lineas
+C 0xA059 cualquiera menos el boton 2
+C 0xA069 contra el ordenador, el segundo corredor lo es
+C 0xA07F cambiar de modo vuelve a la primera etapa
+C 0xA0A7 tres lineas
+C 0xA0AC el boton 2 vuelve atras
+C 0xA0B5 START: etapa 1. CONTINUE deja la que habia
+L 0xA0C2 pide_clave  PASSWORD: cuatro letras con los cursores y el boton 1
+C 0xA0C9 en blanco
+C 0xA0EF la letra elegida, a blanco
+C 0xA10B el boton 2 lo deja
+C 0xA116 13 cuadros entre pulsaciones
+C 0xA125 las 26 letras
+C 0xA142 la cuarta
+C 0xA150 no la conoce
+C 0xA15A contra el ordenador, la clave de una etapa lleva a la siguiente; entre dos, a esa misma
+C 0xA178 el sonido de clave equivocada
+C 0xA192 adelante
+C 0xA1A4 atras
+C 0xA1D0 derecha
+C 0xA1D5 izquierda
+C 0xA1F0 son 28
+C 0xA22D la letra parpadea
+L 0xA245 letra_tabla  Pinta la letra A de la tabla en el color E
+L 0xA277 letra_clave  Pinta la letra A de la clave
+L 0xA2BA busca_clave  El numero de etapa de la clave HL, o 0xFF
+C 0xA2C1 mira 21 y hay 20: la ultima apunta a codigo y no puede salir
+L 0xA2F6 elige  Un menu de A lineas: devuelve la elegida, o 0xFF con el boton 2
+C 0xA31A blanco
+C 0xA31F rojo, la elegida
+C 0xA360 en PASSWORD, a pedirla
+C 0xA38D abajo
+C 0xA3BD arriba
+L 0xA3EE linea_menu  La linea E del menu, con el color C
+L 0xA406 pantalla_carrera  VRAM a cero y SCREEN 4, sprites de 16 x 16 y pantalla encendida
+C 0xA425 SCREEN 4
+C 0xA42A R#4: dibujos en 0
+C 0xA431 R#1
+L 0xA439 menu_o_demo  La paleta y los datos de los dos corredores; el menu o la etapa de la demostracion
+C 0xA468 la segunda ventana empieza en la linea 0x68
+C 0xA472 en la demostracion los dos son del ordenador
+D 0xA48C 0xA490 demos_t  Las demostraciones: etapas 1, 3 y 5
+L 0xA490 etapa_demo  La siguiente de la lista
+B 0xA4B2 ===== LA SALIDA =====
+L 0xA4B2 a_la_salida  Los dos corredores, los bloques, las cosas, el reloj y las variables, a su sitio
+C 0xA4D5 doce bloques
+C 0xA4F1 marca el fin de la lista
+C 0xA4F7 ocho cosas
+C 0xA53A cada una, 32 patrones a partir del 0x20
+C 0xA542 marca el fin de la lista
+C 0xA569 contra el ordenador solo cuenta el jugador 1
+C 0xA56F los dos en pie
+C 0xA57C los minutos de la etapa
+L 0xA592 corredor_a_la_salida  Un corredor en X 64, Y 208, calentando y con 32 de energia
+C 0xA5AD el estado 0x0F
+D 0xA61A 0xA644 nombres_t  Los nombres de las 21 etapas
+F 0xA61A w7
+D 0xA644 0xA6CD nombres_txt  SIND, MOSUL, SHABA... hasta ROMA
+D 0xA6CD 0xA6E2 niveles_t  Como corre el ordenador en cada etapa: 0 a 3
+F 0xA6CD 21
+D 0xA6E2 0xA6E8 stage_txt  "STAGE"
+D 0xA6E8 0xA6EC uft_txt  "UFT"
+D 0xA6EC 0xA6F5 min_txt  "IN  MIN."
+L 0xA6F5 letrero_etapa  Pantalla negra con el numero, el nombre, la distancia y los minutos de la etapa A
+C 0xA714 entre dos jugadores, nivel 0
+C 0xA765 ROMA sale como STAGE 00
+C 0xA79C la meta entre 16
+C 0xA7ED 70 cuadros
+L 0xA7F7 nombres_en_orden  Las 768 casillas de la tabla de nombres, de 0 a 255 tres veces
+L 0xA80C colores_de_casa  El primer color de cada corredor, y los sprites fuera
+L 0xA827 esconde_todos  Los 32 sprites de una tabla fuera de la vista, y los colores del contorno
+L 0xA857 esconde_sprite  Uno
+D 0xA886 0xA8A7 marcador_1_txt  " STAGE   PL1"
+D 0xA8A7 0xA8C8 marcador_2_txt  "   00:00 PL2"
+D 0xA8C8 0xA8CC cero_txt  Los dos ceros fijos de la derecha de los puntos
+L 0xA8CC marcador  Las dos lineas de en medio: etapa, reloj, energia, puntos y recuadro
+D 0xA95F 0xA963 regla_t  Una marca del recuadro
+L 0xA963 marco  El recuadro del recorrido, con sus ocho marcas
+D 0xA9D4 0xA9DC ropa_t  El color del segundo corredor segun el nivel: azul, celeste, verde y lila
+F 0xA9D4 w4
+L 0xA9DC pinta_campo  Las 24 primeras columnas, la ropa del rival y a encender
+C 0xA9E0 24 columnas
+C 0xA9E8 desde la fila 10
+C 0xAA2F musica 1: la salida
+B 0xAA35 ===== EL FIN DE LA ETAPA =====
+L 0xAA35 llega  El corredor HL llega a la meta con la pelota
+C 0xAA39 5000 puntos
+C 0xAA45 musica 2
+C 0xAA4F el que gana
+C 0xAA67 el que pierde
+L 0xAA6F pasa_de_etapa  Si ha ganado una persona, la siguiente; entre dos jugadores, no pasa de la 10
+C 0xAA7E la decima
+D 0xAA8D 0xAA98 limpia_2_txt  Diez espacios
+L 0xAA98 letrero_ganador  Borra el lado del que pierde y da la clave
+C 0xAAC7 entre dos jugadores, claves solo hasta la 10
+L 0xAADD dos_marcadores  Los puntos de los dos
+L 0xAB02 premio  Diez puntos por cada segundo que sobra
+C 0xAB4C un pitido de cada dos
+D 0xAB7B 0xABA3 claves_t  Las 20 claves
+F 0xAB7B w5
+D 0xABA3 0xAC07 claves_txt  TAKE, MOTO, KANE...
+F 0xABA3 5
+D 0xAC07 0xAC12 pw_txt  " PW:"
+D 0xAC12 0xAC17 interroga_txt  "????"
+L 0xAC17 letrero_clave  "PW:" y la clave (o ???? si gana el ordenador)
+D 0xAC55 0xAC71 comunes_16_t  Las rutinas de las cosas 0x10 a 0x1D
+F 0xAC55 w7
+D 0xAC71 0xACE9 propias_t  Las de las cosas 0 a 5 de cada decorado
+F 0xAC71 w6
+D 0xACE9 0xACF9 aleteo_t  Lo que se mueve a los lados el corazon en cada paso
+F 0xACE9 w8
+B 0xACF9 ===== LA PANTALLA DEL FINAL =====
+L 0xACF9 final  1.800 pasos: el que tiene mas puntos espera, ella llega corriendo y le da un beso; corazon y ramos
+C 0xAD01 sin mapa: solo el fondo
+C 0xAD3C mas puntos el segundo: se cambian
+C 0xAD76 el ganador, en la X 112
+C 0xADA4 el otro, en la 208
+C 0xADA9 ella, en la 352
+C 0xADBA musica 9
+C 0xADC5 1.800 pasos
+C 0xAE11 el ganador salta cuando ella esta a 80 puntos
+C 0xAE17 y si no, la espera de pie
+C 0xAE46 el otro la mira pasar
+C 0xAE6E ella, dos puntos por paso
+C 0xAE7C los dos dibujos de correr
+C 0xAE8F el corazon sube hasta la linea 0x90
+C 0xAED6 el dibujo del beso
+C 0xAEEE cuatro veces cada 64 pasos, un destello
+L 0xAF2F destello  Cuatro colores en blanco un cuadro, como el flas de una camara
+D 0xAF87 0xAFA8 final_1_txt  " CONGRATURATIONS!!!" (con R, asi en la ROM)
+D 0xAFA8 0xAFC9 final_2_txt  " YOU ARE A REAL SUPER RUNNER!!"
+L 0xAFC9 texto_final  Las dos lineas
+L 0xAFE6 prepara_ramos  Los dos ramos de flores
+L 0xB05F mueve_ramos  Vuelan de lado a lado con la tabla del salto
+C 0xB06E 20 pasos
+C 0xB083 desde abajo
+C 0xB08A el segundo, por la derecha
+C 0xB090 el primero, por la izquierda
+L 0xB178 pinta_corazon  El corazon en las dos ventanas
+L 0xB1C1 pinta_16  Un cuadro de 16 x 16 en las dos tablas de sprites
+L 0xB224 prepara_corazon  Sus patrones y colores
+L 0xB244 pinta_ella  Ella en las dos ventanas
+L 0xB295 cuatro_en_ventana  Sus cuatro sprites, si se ven
+B 0xB2DF ===== UNA RUTINA SIN USO =====
+L 0xB2DF copia_vdp  Un punto con la orden PSET del V9938: la misma de b0E:B103 (nadie la llama)
+L 0xB312 espera_orden  Espera a que el VDP acabe la orden
+L 0xB321 estado_vdp  Lee el registro de estado A
+D 0xB32F 0xB34F paleta  Los 16 colores de los menus
+F 0xB32F w8
+D 0xB34F 0xB3CF ella_1  Ella corriendo: 128 bytes, como los corredores
+F 0xB34F 16
+D 0xB3CF 0xB44F ella_2  El otro paso
+F 0xB3CF 16
+D 0xB44F 0xB4CF ella_beso  Ella, dando el beso
+F 0xB44F 16
+D 0xB4CF 0xB51F ramo_1  Un ramo: dibujo, contorno y colores
+F 0xB4CF 16
+D 0xB51F 0xB56F ramo_2  El otro
+F 0xB51F 16
+D 0xB56F 0xB5BF corazon  El corazon
+F 0xB56F 16
+D 0xB5BF 0xC000 cola_b03  Sin uso: los ultimos 2.625 bytes del banco 2 (desde b02:95C6), repetidos siete bytes mas arriba
+F 0xB5BF 16
+C 0xA03D primer menu
+C 0xA041 segundo menu
+C 0xA052 0 o 1
+C 0xA077 sigue en el mismo modo
+C 0xA08F el titulo, borrado
+C 0xA09D las comillas de la clave
+C 0xA0AE atras
+C 0xA0B9 calla la musica del menu
+C 0xA0BF otra vez el primero
+C 0xA0C6 hasta que suelte el boton
+C 0xA0DE la A, en rojo
+C 0xA0E9 no han pulsado el boton 2
+C 0xA0FE lo que lleve escrito
+C 0xA10E 0xFF: sin clave
+C 0xA11D no han pulsado
+C 0xA13E el numero, a letra
+C 0xA14A la busca
+C 0xA16D la clave, fija
+C 0xA171 1: hay clave
+C 0xA186 borra lo escrito
+C 0xA19A en la cuarta no
+C 0xA1A9 en la primera no
+C 0xA1BA lo repinta
+C 0xA1CA diez cuadros entre pasos
+C 0xA1E0 la de antes, a blanco
+C 0xA1F5 de la ultima a la primera
+C 0xA208 de la primera a la ultima
+C 0xA20F la nueva, en rojo
+C 0xA221 para que no se pase la cuenta
+C 0xA23F parpadea donde va a caer
+C 0xA24B las flechas tienen otro codigo
+C 0xA256 una casilla si y otra no
+C 0xA268 dos columnas mas a la derecha
+C 0xA289 en blanco: ensena la elegida
+C 0xA2B4 en su sitio
+C 0xA2D8 no es esta
+C 0xA2DE sigue igual
+C 0xA2F3 0xFF: ninguna
+C 0xA307 el titulo
+C 0xA312 pintadas todas
+C 0xA326 una linea
+C 0xA330 aparece
+C 0xA337 que suelte el boton 1
+C 0xA33E y el 2
+C 0xA34C atras
+C 0xA353 nada: a los cursores
+C 0xA362 en las dos primeras no hay nada que escribir
+C 0xA369 ha dejado la clave
+C 0xA36D se apaga
+C 0xA378 y borra las lineas
+C 0xA383 0xFF: atras
+C 0xA39B ya es la ultima
+C 0xA3A8 la de antes, a blanco
+C 0xA3B7 la nueva, en rojo
+C 0xA3C5 ya es la primera
+C 0xA3D2 la de antes, a blanco
+C 0xA3E1 la nueva, en rojo
+C 0xA3E8 hasta que suelten los cursores
+C 0xA3FF la columna 6
+C 0xA414 32 KB
+C 0xA41D letras blancas
+C 0xA422 y la pantalla a cero
+C 0xA435 0xE2: encendida, con interrupcion y sprites de 16 x 16
+C 0xA44A la paleta de los menus
+C 0xA46F no es una demostracion
+C 0xA477 la etapa
+C 0xA483 el menu
+C 0xA49C 0xFF: se acabaron
+C 0xA4A6 la siguiente, para otra vez
+C 0xA4B8 el primero
+C 0xA4C1 y el segundo
+C 0xA4CF ocho mitades de cosa para toda la etapa
+C 0xA4EB libre
+C 0xA50B sin estado
+C 0xA518 y sin sprites
+C 0xA554 la pelota, fuera de juego
+C 0xA55F dos personas
+C 0xA58E el recuadro, sin puntos
+C 0xA700 entre dos, siempre 0
+C 0xA707 en la demostracion, tambien
+C 0xA710 el de la etapa
+C 0xA718 los sprites, fuera
+C 0xA729 los dibujos, en blanco
+C 0xA734 y los colores
+C 0xA740 la paleta de los menus
+C 0xA743 cada casilla, su letra
+C 0xA750 STAGE
+C 0xA769 cuenta desde 1
+C 0xA771 dos cifras
+C 0xA78F el nombre
+C 0xA7A5 la distancia
+C 0xA7E3 aparece
+C 0xA7F3 y se apaga
+C 0xA7FD tres tercios
+C 0xA804 el nombre es el byte bajo
+C 0xA811 el corredor 1
+C 0xA81A y el 2
+C 0xA81F una tabla
+C 0xA823 y la otra
+C 0xA82F los dieciseis primeros
+C 0xA83A uno de los corredores
+C 0xA843 y uno de las cosas
+C 0xA853 el contorno: negro, sin contar en los choques
+C 0xA869 debajo de la pantalla
+C 0xA87B y su X
+C 0xA882 el patron
+C 0xA8D6 la primera linea
+C 0xA8E4 y la segunda
+C 0xA8FA ROMA es la 00
+C 0xA905 el numero
+C 0xA91A los minutos
+C 0xA929 los ceros de la derecha
+C 0xA93B el recuadro
+C 0xA944 los puntos del 1
+C 0xA94D los del 2
+C 0xA954 y las barras
+C 0xA96B el borde izquierdo
+C 0xA98C y el derecho
+C 0xA992 ocho marcas
+C 0xA9B8 rojo: el corredor 1
+C 0xA9CC verde: el corredor 2
+C 0xA9EC hasta la 15
+C 0xAA09 en las dos ventanas
+C 0xAA27 la paleta aun esta apagada
+C 0xAA2C aparece
+C 0xAA3D al marcador
+C 0xAA42 y su letrero
+C 0xAA57 y ya no se corre
+C 0xAA5E en lo alto
+C 0xAA6B esperando el letrero
+C 0xAA73 en la demostracion no se pasa
+C 0xAA7A ha ganado el ordenador: se repite
+C 0xAA87 y a partir de ahi se repite la decima
+C 0xAAAC borra lo del otro
+C 0xAABA en ROMA no hay
+C 0xAAC1 ha ganado el ordenador
+C 0xAAD0 contra el ordenador, siempre
+C 0xAAD9 la clave
+C 0xAAEA el del 1
+C 0xAAFC y el del 2
+C 0xAB1C no queda tiempo
+C 0xAB32 los minutos
+C 0xAB41 diez puntos mas
+C 0xAB68 los segundos
+C 0xAB6D los dos marcadores
+C 0xAB73 cuatro cuadros por segundo de reloj
+C 0xAC27 PW:
+C 0xAC32 sin clave
+C 0xAC50 en rojo
+C 0xACF9 como si fuera otra etapa
+C 0xAD04 el mapa, vacio
+C 0xAD27 y ella, con los mismos colores
+C 0xAD2A el corazon
+C 0xAD2E los ramos no han salido
+C 0xAD6F el otro
+C 0xAD8E el corazon, abajo
+C 0xADB4 el texto
+C 0xADB7 la sala
+C 0xADCB se acabo
+C 0xADDB los dos corredores se turnan
+C 0xADFA cada 16 pasos cambia
+C 0xAE0E aun esta lejos
+C 0xAE2D le esta besando
+C 0xAE30 0xAC80: se inclina
+C 0xAE43 ella ya ha pasado
+C 0xAE57 lo pinta
+C 0xAE6B ya esta con el
+C 0xAE91 el corazon ha acabado
+C 0xAE99 uno si y otro no
+C 0xAEC3 lo pinta
+C 0xAECD ya estan los ramos
+C 0xAED0 los prepara
+C 0xAED3 y los mueve
+C 0xAEE6 la pinta a ella
+C 0xAEF0 el primero
+C 0xAEFF y el cuarto
+C 0xAF09 dos cuadros por paso, como en la carrera
+C 0xAF1C los colores de la sala
+C 0xAF2B se apaga
+C 0xAF37 que empiece el cuadro
+C 0xAF5F dos cuadros
+C 0xAF68 y como estaban
+C 0xAFD3 una linea
+C 0xAFE1 y la otra
+C 0xB000 los dibujos del primero
+C 0xB00B y los del segundo
+C 0xB015 sus colores, en los dos sprites de cada tabla
+C 0xB064 los dos
+C 0xB07A y vuelve a empezar
+C 0xB0A5 los 16 primeros, sube y baja
+C 0xB0DA cuatro puntos
+C 0xB0D4 cuatro hacia el otro lado
+C 0xB126 en la ventana 1
+C 0xB167 y en la 2
+C 0xB199 en la ventana 1
+C 0xB1BC y en la 2
+C 0xB1CE se sale por la derecha
+C 0xB1D1 debajo de la pantalla
+C 0xB1FC la segunda tabla
+C 0xB220 y la primera
+C 0xB22C el dibujo
+C 0xB236 y los colores
+C 0xB24F sus 128 bytes
+C 0xB274 en la ventana 1
+C 0xB291 y en la 2
+C 0xB29F se ve
+C 0xB2A5 no se ve
+C 0xB2C9 la segunda tabla
+C 0xB2DB y la primera
+C 0xB2FC R#44: el color
+C 0xB30B PSET
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0xa02d 0xC88C cuadros pasados
+C 0xa033 0xC047 color 1
+C 0xa038 0xCF91 musica pedida
+C 0xa03c 0?
+C 0xa040 1?
+C 0xa047 elige_txt: "SELECT MODE"
+C 0xa04a modos_t: Las dos lineas del primer menu
+C 0xa04f elige: Un menu de A lineas
+C 0xa05e 0 si no
+C 0xa060 e es 0?
+C 0xa065 0xD08E lo elegido
+C 0xa068 0?
+C 0xa06c 1 si se cumple
+C 0xa071 0 si no
+C 0xa073 0xCCF9 corredor 2: es del ordenador
+C 0xa07b 0xCCF9 corredor 2: es del ordenador
+C 0xa085 blanco sobre negro
+C 0xa088 linea 16
+C 0xa08a columna 13
+C 0xa08c comillas_txt: Las comillas donde se escribe la clave
+C 0xa093 blanco sobre negro
+C 0xa096 linea 19
+C 0xa098 columna 2
+C 0xa09a abecedario_txt: "ABC
+C 0xa0a1 limpia_txt: Doce espacios
+C 0xa0a4 empezar_t: Las tres del segundo
+C 0xa0a9 elige: Un menu de A lineas
+C 0xa0b1 0?
+C 0xa0b6 0xCF14 etapa, desde 0
+C 0xa0c2 boton: El boton del mando 2, del 1 o el espacio
+C 0xa0c5 0?
+C 0xa0cb 0x0004 bytes
+C 0xa0ce 0xD08F la clave
+C 0xa0d1 b01 llena_ram: DE bytes desde HL, con C
+C 0xa0d5 0xD093 el 0 del final
+C 0xa0d9 0xD095 letra elegida
+C 0xa0e2 0xD094 letras puestas
+C 0xa0e5 algun_boton_b: GRAPH o el B de cualquiera de los dos mandos
+C 0xa0e8 0?
+C 0xa0ec 0xD095 letra elegida
+C 0xa0f1 letra_tabla: Pinta la letra A de la tabla en el color E
+C 0xa0f4 blanco sobre negro
+C 0xa0f7 linea 16
+C 0xa0f9 columna 14
+C 0xa0fb 0xD08F la clave
+C 0xa103 0xC88C cuadros pasados
+C 0xa106 0xC88C cuadros pasados
+C 0xa109 menos de 20?
+C 0xa111 0xC88C cuadros pasados
+C 0xa114 menos de 13?
+C 0xa119 boton: El boton del mando 2, del 1 o el espacio
+C 0xa11c 0?
+C 0xa120 0xD095 letra elegida
+C 0xa123 menos de 26?
+C 0xa128 0xD095 letra elegida
+C 0xa12b 0xD094 letras puestas
+C 0xa12f 0xD094 letras puestas
+C 0xa134 A, a 16 bits
+C 0xa137 0xD08F la clave
+C 0xa13b 0xD095 letra elegida
+C 0xa147 0xD08F la clave
+C 0xa153 0xCCF9 corredor 2: es del ordenador
+C 0xa156 0?
+C 0xa160 0xCF14 etapa, desde 0
+C 0xa163 blanco sobre negro
+C 0xa166 linea 16
+C 0xa168 columna 14
+C 0xa16a 0xD08F la clave
+C 0xa174 0xCF88 sonidos pedidos, un bit cada uno
+C 0xa17b 0xCF88 sonidos pedidos, un bit cada uno
+C 0xa17e con 0x20
+C 0xa180 0x0004 bytes
+C 0xa183 0xD08F la clave
+C 0xa18a 0xD094 letras puestas
+C 0xa190 es 27?
+C 0xa195 0xD094 letras puestas
+C 0xa198 menos de 3?
+C 0xa19e 0xD094 letras puestas
+C 0xa1a7 menos de 1?
+C 0xa1ad 0xD094 letras puestas
+C 0xa1b0 blanco sobre negro
+C 0xa1b3 linea 16
+C 0xa1b5 columna 14
+C 0xa1b7 0xD08F la clave
+C 0xa1bf 0xC88C cuadros pasados
+C 0xa1c5 0xC88C cuadros pasados
+C 0xa1c8 menos de 10?
+C 0xa1cd mando: La direccion del mando 2, el 1 o los cursores
+C 0xa1db 0xD095 letra elegida
+C 0xa1e4 es 3?
+C 0xa1e9 0xD095 letra elegida
+C 0xa1ed 0xD095 letra elegida
+C 0xa1f6 0xD095 letra elegida
+C 0xa1fc 0xD095 letra elegida
+C 0xa200 0xD095 letra elegida
+C 0xa203 es 255?
+C 0xa20a 0xD095 letra elegida
+C 0xa213 0xC88C cuadros pasados
+C 0xa219 0xC88C cuadros pasados
+C 0xa21c es 128?
+C 0xa223 0xC88C cuadros pasados
+C 0xa226 0xD095 letra elegida
+C 0xa22a 0xC88C cuadros pasados
+C 0xa232 si se cumple, 0x00f1
+C 0xa238 si no, 0x001f
+C 0xa23c 0xD094 letras puestas
+C 0xa246 0xD096 letra
+C 0xa249 menos de 26?
+C 0xa255 por 2
+C 0xa258 el parametro de la pila, 0x0000
+C 0xa25d el parametro de la pila, 0x0001
+C 0xa265 0xD096 letra
+C 0xa26b linea 19
+C 0xa26d el parametro de la pila, 0x0002
+C 0xa271 texto: Escribe HL
+C 0xa274 quita los parametros de la pila
+C 0xa279 A, a 16 bits
+C 0xa27c 0xD08F la clave
+C 0xa280 0xD097 sitio
+C 0xa284 0xD098 la que habia
+C 0xa287 es 32?
+C 0xa28d menos de 26?
+C 0xa298 0xD098 la que habia
+C 0xa29b el parametro de la pila, 0x0002
+C 0xa2a0 el parametro de la pila, 0x0003
+C 0xa2a8 0xD097 sitio
+C 0xa2ae linea 16
+C 0xa2b0 el parametro de la pila, 0x0002
+C 0xa2b7 quita los parametros de la pila
+C 0xa2ba 0xD099 la clave
+C 0xa2be 0xD09B etapa
+C 0xa2c6 0xD099 la clave
+C 0xa2ca A, a 16 bits
+C 0xa2cd por 2: la tabla es de palabras
+C 0xa2ce claves_t: Las 20 claves
+C 0xa2d2 la palabra a la que apunta
+C 0xa2dd 0?
+C 0xa2e1 0xD09B etapa
+C 0xa2e9 0xD09B etapa
+C 0xa2ed 0xD09B etapa
+C 0xa2f8 0xD09C lineas del menu
+C 0xa2fc 0xD09D las lineas
+C 0xa300 blanco sobre negro
+C 0xa303 columna 9
+C 0xa305 linea 7
+C 0xa30e 0xD09C lineas del menu
+C 0xa315 e es 0?
+C 0xa322 0xD09D las lineas
+C 0xa325 se guarda el segundo parametro
+C 0xa32e 1: 0 se apaga, 1 aparece
+C 0xa333 boton: El boton del mando 2, del 1 o el espacio
+C 0xa336 0?
+C 0xa33a algun_boton_b: GRAPH o el B de cualquiera de los dos mandos
+C 0xa33d 0?
+C 0xa342 0xD0A0 linea elegida
+C 0xa345 algun_boton_b: GRAPH o el B de cualquiera de los dos mandos
+C 0xa348 0xD09F boton 2
+C 0xa34b 0?
+C 0xa34f boton: El boton del mando 2, del 1 o el espacio
+C 0xa352 0?
+C 0xa356 0xD09F boton 2
+C 0xa359 0?
+C 0xa35d 0xD0A0 linea elegida
+C 0xa365 pide_clave: PASSWORD
+C 0xa36c 0: 0 se apaga, 1 aparece
+C 0xa370 con 0x00
+C 0xa372 0x0D00 bytes
+C 0xa37b 0xD09F boton 2
+C 0xa37e L es 0?
+C 0xa386 0xD0A0 linea elegida
+C 0xa38a mando: La direccion del mando 2, el 1 o los cursores
+C 0xa392 0xD09C lineas del menu
+C 0xa397 0xD0A0 linea elegida
+C 0xa3a0 0xD09D las lineas
+C 0xa3a5 0xD09D las lineas
+C 0xa3ae 0xD0A0 linea elegida
+C 0xa3b2 0xD09D las lineas
+C 0xa3c1 0xD0A0 linea elegida
+C 0xa3c4 0?
+C 0xa3ca 0xD09D las lineas
+C 0xa3cf 0xD09D las lineas
+C 0xa3d8 0xD0A0 linea elegida
+C 0xa3dc 0xD09D las lineas
+C 0xa3e4 mando: La direccion del mando 2, el 1 o los cursores
+C 0xa3e7 0?
+C 0xa3ee se guarda el segundo parametro
+C 0xa3f3 por 2
+C 0xa3f9 por 2
+C 0xa3fb la palabra a la que apunta
+C 0xa401 texto: Escribe HL
+C 0xa406 R#14
+C 0xa408 = 0x00
+C 0xa409 registro_vdp: R#E = A
+C 0xa40c con 0x00
+C 0xa40e la rutina pelota_2
+C 0xa427 pon_modo: CHGMOD
+C 0xa42c = 0x04
+C 0xa42e registro_vdp: R#E = A
+C 0xa433 = 0xE2
+C 0xa43b 0xCF1D a uno en el menu; no se mira
+C 0xa43e pantalla_carrera: VRAM a cero y SCREEN 4, sprites de 16 x 16 y pantalla encendida
+C 0xa441 0x0020 bytes
+C 0xa444 0xC045 la paleta en uso
+C 0xa447 paleta: Los 16 colores de los menus
+C 0xa44e 0xCCD1 corredor 1: numero
+C 0xa451 A, a 16 bits
+C 0xa454 0xCCBE corredor 1: puntos
+C 0xa458 0xCCCC corredor 1: primera linea de su ventana
+C 0xa45e 0xCCE1 corredor 2: puntos
+C 0xa463 0xCCF4 corredor 2: numero
+C 0xa46b 0xCF21 es una demostracion
+C 0xa46e 0?
+C 0xa474 0xCCF9 corredor 2: es del ordenador
+C 0xa47a 0xCF14 etapa, desde 0
+C 0xa480 0xCF25 ya se ha jugado
+C 0xa488 0xCF25 ya se ha jugado
+C 0xa490 0xD0A1 demostracion que toca
+C 0xa496 demos_t: Las demostraciones
+C 0xa4a0 0xD0A1 demostracion que toca
+C 0xa4a3 0xD0A1 demostracion que toca
+C 0xa4a9 A, a 16 bits
+C 0xa4ac demos_t: Las demostraciones
+C 0xa4b2 0xCCBA corredor 1
+C 0xa4b5 0xCD00 el corredor que se mueve
+C 0xa4bb 0xCCDD corredor 2
+C 0xa4be 0xCD02 el otro
+C 0xa4c4 0xCF21 es una demostracion
+C 0xa4c7 0xCCD6 corredor 1: es del ordenador
+C 0xa4cc 0xCDF2 bloques que se pueden mover aun
+C 0xa4d1 0xCEFF mitades de cosa libres
+C 0xa4dd A, a 16 bits
+C 0xa4e0 por 2
+C 0xa4e3 por 8
+C 0xa4e7 0xCD08 los doce bloques
+C 0xa4f3 0xCDE0 fin de los bloques
+C 0xa4fc A, a 16 bits
+C 0xa4ff por 0x001D
+C 0xa503 b02 multiplica: HL por DE
+C 0xa506 0xCDF3 la pelota: estado (0 no esta, 1 bota, 2 cae, 3 salta, 4 la lleva un corredor, 5 un enemigo)
+C 0xa511 A, a 16 bits
+C 0xa514 0xCF00 sprites en uso: ocho de una tabla y ocho de la otra
+C 0xa51a A, a 16 bits
+C 0xa51d 0xCF00 sprites en uso: ocho de una tabla y ocho de la otra
+C 0xa522 A, a 16 bits
+C 0xa525 por 0x001D
+C 0xa528 0xD0A2 cosa
+C 0xa52c b02 multiplica: HL por DE
+C 0xa52f 0xCDFA las cosas: grupo de patrones
+C 0xa533 0xD0A2 cosa
+C 0xa536 por 16
+C 0xa544 0xCEDB fin de las cosas
+C 0xa548 0xCF17 cuenta de pasos
+C 0xa54b 0xCF15 a que corredor le toca
+C 0xa54e 0xCF1F 1 alguien ha ganado, 2 se acabo el letrero
+C 0xa551 A, a 16 bits
+C 0xa558 0xCF20 se esta corriendo
+C 0xa55b 0xCCD6 corredor 1: es del ordenador
+C 0xa55e 0?
+C 0xa562 0xCCF9 corredor 2: es del ordenador
+C 0xa565 0?
+C 0xa573 0xCF1E corredores en pie, un bit cada uno
+C 0xa576 0xCF14 etapa, desde 0
+C 0xa581 0xCF22 minutos
+C 0xa585 0xCF23 segundos
+C 0xa58b 0xCD04 el que va el primero
+C 0xa593 +0x02 X de su ventana
+C 0xa597 X de su ventana = 0x00
+C 0xa59c +0x16 X en la pantalla
+C 0xa5a0 X en la pantalla = 0x40
+C 0xa5a9 +0x0A estado
+C 0xa5af +0x08 Y
+C 0xa5b3 Y = 0xD0
+C 0xa5b5 +0x09 Y de su ventana
+C 0xa5b9 Y de su ventana = 0xA0
+C 0xa5bb +0x0F pasos con el brazo o el pie fuera
+C 0xa5c0 a pasos con el brazo o el pie fuera
+C 0xa5c1 +0x11 velocidad
+C 0xa5c5 a velocidad
+C 0xa5c6 +0x15 lo que le queda al poder
+C 0xa5ca a lo que le queda al poder
+C 0xa5cb +0x14 poder: 1 a salvo, 2 leche, 3 frasco azul
+C 0xa5cf a poder: 1 a salvo, 2 leche, 3 frasco azul
+C 0xa5d0 +0x18 pelotas blancas
+C 0xa5d4 a pelotas blancas
+C 0xa5d5 +0x19 tiene una en el aire
+C 0xa5d9 a tiene una en el aire
+C 0xa5da +0x0B colores puestos
+C 0xa5de a colores puestos
+C 0xa5df +0x10 cuenta del estado
+C 0xa5e3 a cuenta del estado
+C 0xa5e4 +0x13 lleva la pelota
+C 0xa5e8 a lleva la pelota
+C 0xa5e9 +0x20 boton 2 del ordenador
+C 0xa5ee a boton 2 del ordenador
+C 0xa5ef +0x1F boton 1 del ordenador
+C 0xa5f3 a boton 1 del ordenador
+C 0xa5f4 +0x1E mando del ordenador
+C 0xa5f8 a mando del ordenador
+C 0xa5f9 +0x1D torpeza: siempre 0
+C 0xa5fd a torpeza: siempre 0
+C 0xa5fe +0x1A energia
+C 0xa602 energia = 0x20
+C 0xa604 +0x21 dibujo puesto
+C 0xa608 dibujo puesto = 0x00
+C 0xa60d +0x0E hacia donde mira
+C 0xa611 hacia donde mira = 0x01
+C 0xa613 +0x1B ha chocado
+C 0xa617 ha chocado = 0x01
+C 0xa6f6 0xCCF9 corredor 2: es del ordenador
+C 0xa6fb 0xD0A3 etapa
+C 0xa6ff 0?
+C 0xa703 0xCF21 es una demostracion
+C 0xa706 0?
+C 0xa70c niveles_t: Como corre el ordenador en cada etapa
+C 0xa715 0xCF24 nivel del ordenador
+C 0xa71b R#14
+C 0xa71d = 0x00
+C 0xa71e registro_vdp: R#E = A
+C 0xa721 con 0x00
+C 0xa723 0x1800 bytes
+C 0xa72c con 0x00
+C 0xa72e 0x1800 bytes
+C 0xa737 0x0020 bytes
+C 0xa73a 0xC045 la paleta en uso
+C 0xa73d paleta: Los 16 colores de los menus
+C 0xa746 blanco sobre negro
+C 0xa749 linea 10
+C 0xa74b columna 12
+C 0xa74d stage_txt: "STAGE"
+C 0xa754 blanco sobre negro
+C 0xa75a 0xD0A3 etapa
+C 0xa75d 0xD0A3 etapa
+C 0xa760 menos de 20?
+C 0xa76a A, a 16 bits
+C 0xa76d 2 cifras
+C 0xa76f columna 18
+C 0xa774 quita los parametros de la pila
+C 0xa776 blanco sobre negro
+C 0xa779 0xD0A3 etapa
+C 0xa77f 0xD0A3 etapa
+C 0xa782 por 2: la tabla es de palabras
+C 0xa783 nombres_t: Los nombres de las 21 etapas
+C 0xa787 la palabra a la que apunta
+C 0xa78b columna 12
+C 0xa78d linea 12
+C 0xa793 blanco sobre negro
+C 0xa799 0xCF12 X de la meta
+C 0xa79e b02 entre_hl: HL dividido por dos, B veces
+C 0xa7a1 4 cifras
+C 0xa7a3 columna 12
+C 0xa7a8 quita los parametros de la pila
+C 0xa7aa blanco sobre negro
+C 0xa7ad linea 14
+C 0xa7af columna 16
+C 0xa7b1 uft_txt: "UFT"
+C 0xa7b4 texto: Escribe HL
+C 0xa7b8 blanco sobre negro
+C 0xa7bb linea 16
+C 0xa7bd columna 12
+C 0xa7bf min_txt: "IN  MIN
+C 0xa7c2 texto: Escribe HL
+C 0xa7c6 blanco sobre negro
+C 0xa7cc 0xD0A3 etapa
+C 0xa7d1 minutos_t: Minutos de cada etapa
+C 0xa7d8 1 cifras
+C 0xa7da columna 15
+C 0xa7dc numero: HL en decimal con E cifras, en la columna C, linea y colores en la pil
+C 0xa7df quita los parametros de la pila
+C 0xa7e1 1: 0 se apaga, 1 aparece
+C 0xa7e7 0xC88C cuadros pasados
+C 0xa7ea 0xC88C cuadros pasados
+C 0xa7f2 0: 0 se apaga, 1 aparece
+C 0xa7fb menos de 3?
+C 0xa80c segundo 0x61
+C 0xa80e primer color 0x24
+C 0xa810 corredor o grupo 0
+C 0xa814 segundo 0x61
+C 0xa816 primer color 0x22
+C 0xa818 corredor o grupo 1
+C 0xa827 R#14
+C 0xa829 registro_vdp: R#E = A
+C 0xa82d menos de 16?
+C 0xa835 por 4
+C 0xa84b con 0x21
+C 0xa84d 0x0100 bytes
+C 0xa857 por 4
+C 0xa859 A, a 16 bits
+C 0xa85d la tabla de atributos, 0x1E00
+C 0xa865 se guarda el segundo parametro
+C 0xa877 0xD0A4 atributos
+C 0xa87f 0xD0A4 atributos
+C 0xa8cc blanco sobre negro
+C 0xa8cf linea 11
+C 0xa8d1 columna 0
+C 0xa8d3 marcador_1_txt: " STAGE   PL1"
+C 0xa8da blanco sobre negro
+C 0xa8dd linea 12
+C 0xa8df columna 0
+C 0xa8e1 marcador_2_txt: "   00
+C 0xa8e8 gris sobre negro: color 0x0B
+C 0xa8f2 0xCF14 etapa, desde 0
+C 0xa8f5 ROMA
+C 0xa8fe 0xCF14 etapa, desde 0
+C 0xa902 A, a 16 bits
+C 0xa908 quita los parametros de la pila
+C 0xa90a blanco sobre negro
+C 0xa910 columna 3
+C 0xa912 2 cifras
+C 0xa914 0xCF22 minutos
+C 0xa91d quita los parametros de la pila
+C 0xa91f gris sobre negro: color 0x0B
+C 0xa922 linea 11
+C 0xa924 columna 21
+C 0xa926 cero_txt: Los dos ceros fijos de la derecha de los puntos
+C 0xa92d gris sobre negro: color 0x0B
+C 0xa930 linea 12
+C 0xa932 columna 21
+C 0xa937 texto: Escribe HL
+C 0xa93e 0xCCBA corredor 1
+C 0xa941 suma 0x0000
+C 0xa947 0xCCDD corredor 2
+C 0xa94a suma 0x0000
+C 0xa950 0xCCBA corredor 1
+C 0xa953 suma 0x00, con signo
+C 0xa957 0xCCDD corredor 2
+C 0xa95a suma 0x00, con signo
+C 0xa95b energia: Suma A
+C 0xa963 con 0x01
+C 0xa965 0x0008 bytes
+C 0xa96e con 0x01
+C 0xa970 0x0008 bytes
+C 0xa976 llena: DE bytes de VRAM desde HL, con C
+C 0xa979 con 0x80
+C 0xa97b 0x0008 bytes
+C 0xa981 llena: DE bytes de VRAM desde HL, con C
+C 0xa984 con 0x80
+C 0xa986 0x0008 bytes
+C 0xa990 menos de 8?
+C 0xa994 por 8
+C 0xa997 A, a 16 bits
+C 0xa99f 4 bytes
+C 0xa9a1 regla_t: Una marca del recuadro
+C 0xa9a4 pon_c: C bytes de HL a VRAM
+C 0xa9a9 por 8
+C 0xa9ac A, a 16 bits
+C 0xa9b3 0x0003 bytes
+C 0xa9b6 con 0x41
+C 0xa9bd por 8
+C 0xa9c0 A, a 16 bits
+C 0xa9c7 0x0003 bytes
+C 0xa9ca con 0x21
+C 0xa9df compara HL con 0x0018
+C 0xa9ea menos de 16?
+C 0xa9f1 0xD0A8 fila
+C 0xa9f5 dibujo_casilla: El dibujo que toca
+C 0xa9f9 0xD0A8 fila
+C 0xa9fc por 16
+C 0xaa02 0xD0A6 columna
+C 0xaa05 por 16
+C 0xaa0e 0xD0A6 columna
+C 0xaa18 0xCF24 nivel del ordenador
+C 0xaa1e por 2: la tabla es de palabras
+C 0xaa1f ropa_t: El color del segundo corredor segun el nivel
+C 0xaa23 la palabra a la que apunta
+C 0xaa2a 1: 0 se apaga, 1 aparece
+C 0xaa31 0xCF91 musica pedida
+C 0xaa35 0xCD06 el que ha ganado
+C 0xaa3c se guarda el segundo parametro
+C 0xaa47 0xCF91 musica pedida
+C 0xaa4b +0x0A estado
+C 0xaa51 +0x10 cuenta del estado
+C 0xaa56 a cuenta del estado
+C 0xaa5a +0x08 Y
+C 0xaa60 0xCD02 el otro
+C 0xaa63 +0x0A estado
+C 0xaa6f 0xCF21 es una demostracion
+C 0xaa74 +0x1C es del ordenador
+C 0xaa7b 0xCF14 etapa, desde 0
+C 0xaa83 0xCCF9 corredor 2: es del ordenador
+C 0xaa88 0xCF14 etapa, desde 0
+C 0xaa9c +0x17 numero
+C 0xaaa4 columna 22
+C 0xaaa6 limpia_2_txt: Diez espacios
+C 0xaaa9 0xD0A9 linea del texto
+C 0xaab0 0xCF14 etapa, desde 0
+C 0xaab3 0xD0A9 linea del texto
+C 0xaab8 menos de 20?
+C 0xaabb +0x1C es del ordenador
+C 0xaac0 0?
+C 0xaac4 0xCF14 etapa, desde 0
+C 0xaacc 0xCCF9 corredor 2: es del ordenador
+C 0xaacf 0?
+C 0xaad3 1 si se cumple
+C 0xaad8 0 si no
+C 0xaadd gris sobre negro: color 0x0B
+C 0xaae3 columna 16
+C 0xaae5 5 cifras
+C 0xaae7 0xCCBE corredor 1: puntos
+C 0xaaed quita los parametros de la pila
+C 0xaaef gris sobre negro: color 0x0B
+C 0xaaf5 columna 16
+C 0xaaf7 5 cifras
+C 0xaaf9 0xCCE1 corredor 2: puntos
+C 0xaaff quita los parametros de la pila
+C 0xab02 0xD0AA el que ha ganado
+C 0xab06 0xC88C cuadros pasados
+C 0xab09 0xCF23 segundos
+C 0xab0d 0xCF23 segundos
+C 0xab14 0xCF22 minutos
+C 0xab18 0xCF22 minutos
+C 0xab1f 0xCF23 segundos
+C 0xab22 blanco sobre negro
+C 0xab28 columna 3
+C 0xab2a 2 cifras
+C 0xab2c 0xCF22 minutos
+C 0xab35 quita los parametros de la pila
+C 0xab37 0xD0AA el que ha ganado
+C 0xab3a dos bytes mas alla
+C 0xab3c dos bytes mas alla
+C 0xab3e la palabra a la que apunta
+C 0xab42 guarda la palabra
+C 0xab52 si no, 0x0000
+C 0xab55 0xCF88 sonidos pedidos, un bit cada uno
+C 0xab58 blanco sobre negro
+C 0xab5e columna 6
+C 0xab60 2 cifras
+C 0xab62 0xCF23 segundos
+C 0xab6b quita los parametros de la pila
+C 0xab70 0xC88C cuadros pasados
+C 0xac17 blanco sobre negro
+C 0xac1b 0xD0AD linea del texto
+C 0xac1f columna 22
+C 0xac21 pw_txt: " PW
+C 0xac24 0xD0AC hay clave
+C 0xac2b rojo sobre negro: color 4
+C 0xac2e 0xD0AC hay clave
+C 0xac31 0?
+C 0xac35 0xCF14 etapa, desde 0
+C 0xac3b por 2: la tabla es de palabras
+C 0xac3c claves_t: Las 20 claves
+C 0xac40 la palabra a la que apunta
+C 0xac47 interroga_txt: "????"
+C 0xac4a 0xD0AD linea del texto
+C 0xac4e columna 26
+C 0xacfc con 0x00
+C 0xacfe 0x1000 bytes
+C 0xad09 esconde_todos: Los 32 sprites de una tabla fuera de la vista, y los colores del conto
+C 0xad0d esconde_todos: Los 32 sprites de una tabla fuera de la vista, y los colores del conto
+C 0xad10 segundo 0x61
+C 0xad12 primer color 0x24
+C 0xad14 corredor o grupo 0
+C 0xad15 colores_corredor: Los dos colores del corredor A en sus cuatro sprites, en las dos tabla
+C 0xad18 segundo 0x61
+C 0xad1a primer color 0x22
+C 0xad1c corredor o grupo 1
+C 0xad1e colores_corredor: Los dos colores del corredor A en sus cuatro sprites, en las dos tabla
+C 0xad21 segundo 0x61
+C 0xad23 primer color 0x22
+C 0xad25 corredor o grupo 4
+C 0xad31 0xCCBE corredor 1: puntos
+C 0xad35 0xCCE1 corredor 2: puntos
+C 0xad38 compara dos numeros de 16 bits
+C 0xad3f 1 si se cumple
+C 0xad44 0 si no
+C 0xad45 A, a 16 bits
+C 0xad4a por 2
+C 0xad4d por 16
+C 0xad53 0xCCBA corredor 1
+C 0xad57 0xD0B6 el que tiene mas puntos
+C 0xad5d A, a 16 bits
+C 0xad62 por 2
+C 0xad65 por 16
+C 0xad6b 0xCCBA corredor 1
+C 0xad7b +0x16 X en la pantalla
+C 0xad7f X en la pantalla = 0x70
+C 0xad82 la palabra a la que apunta
+C 0xad8b 0xD0C0 corazon: X
+C 0xad90 0xD0BB corazon: Y
+C 0xad94 +0x02 X de su ventana
+C 0xad98 X de su ventana = 0x60
+C 0xad9d +0x16 X en la pantalla
+C 0xada1 X en la pantalla = 0x70
+C 0xadac 0xD0BE ella: X
+C 0xadb1 0xD0BA ella: Y
+C 0xadbc 0xCF91 musica pedida
+C 0xadc2 0xD0BC ella: dibujo
+C 0xadc9 HL es 0?
+C 0xadce 0xCF15 a que corredor le toca
+C 0xadd3 0xCF15 a que corredor le toca
+C 0xadd7 0xCD02 el otro
+C 0xadde 0xCD02 el otro
+C 0xade2 0xCD00 el corredor que se mueve
+C 0xade6 0xD0B6 el que tiene mas puntos
+C 0xadea se guarda el segundo parametro
+C 0xadf5 0xCF17 cuenta de pasos
+C 0xadfe la palabra a la que apunta
+C 0xae06 0xD0BE ella: X
+C 0xae0a compara dos numeros de 16 bits
+C 0xae1a 0xCF28 dibujo del corredor
+C 0xae20 ella_beso: Ella, dando el beso
+C 0xae23 0xD0BC ella: dibujo
+C 0xae26 son la misma ficha?
+C 0xae36 0xD0B8 el que tiene menos
+C 0xae3a 0xD0BE ella: X
+C 0xae4c si no, 0xa180
+C 0xae4f 0xCF28 dibujo del corredor
+C 0xae54 0xCD00 el corredor que se mueve
+C 0xae5b la palabra a la que apunta
+C 0xae63 0xD0BE ella: X
+C 0xae67 compara dos numeros de 16 bits
+C 0xae71 0xD0BE ella: X
+C 0xae74 0xCF17 cuenta de pasos
+C 0xae82 ella_2: El otro paso
+C 0xae85 0xD0BC ella: dibujo
+C 0xae8b 0xD0BB corazon: Y
+C 0xae94 0xCF17 cuenta de pasos
+C 0xae9e 0xD0BB corazon: Y
+C 0xaea4 se guarda el segundo parametro
+C 0xaea5 0xCF17 cuenta de pasos
+C 0xaea8 entre 2
+C 0xaead A, a 16 bits
+C 0xaeb0 por 2: la tabla es de palabras
+C 0xaeb1 aleteo_t: Lo que se mueve a los lados el corazon en cada paso
+C 0xaeb5 la palabra a la que apunta
+C 0xaeba 0xD0C0 corazon: X
+C 0xaebf 0xD0C0 corazon: X
+C 0xaec9 0xD0B2 ramos: Y
+C 0xaecc 0?
+C 0xaed9 0xD0BC ella: dibujo
+C 0xaedd 0xD0BA ella: Y
+C 0xaee1 0xD0BE ella: X
+C 0xaee9 0xCF17 cuenta de pasos
+C 0xaef3 es 35?
+C 0xaef8 es 40?
+C 0xaefd es 53?
+C 0xaf02 destello: Cuatro colores en blanco un cuadro, como el flas de una camara
+C 0xaf12 0xCF17 cuenta de pasos
+C 0xaf15 entre 8
+C 0xaf1f 0xCF17 cuenta de pasos
+C 0xaf27 b01 apaga_sonido: Todo a cero, y a tocar la musica 0x0A, que es silencio
+C 0xaf2a 0: 0 se apaga, 1 aparece
+C 0xaf30 0xC88C cuadros pasados
+C 0xaf33 0xC88C cuadros pasados
+C 0xaf36 0?
+C 0xaf3a 0x0777
+C 0xaf3d color 1
+C 0xaf3f color: Color A de la paleta = DE
+C 0xaf42 0x0777
+C 0xaf45 color 2
+C 0xaf47 color: Color A de la paleta = DE
+C 0xaf4a 0x0777
+C 0xaf4d color 4
+C 0xaf4f color: Color A de la paleta = DE
+C 0xaf52 0x0777
+C 0xaf55 color 14
+C 0xaf57 color: Color A de la paleta = DE
+C 0xaf5a 0xC88C cuadros pasados
+C 0xaf5d menos de 2?
+C 0xaf62 0xC047 color 1
+C 0xaf66 color 1
+C 0xaf6b 0xC049 color 2: la ropa del segundo corredor
+C 0xaf6f color 2
+C 0xaf71 color: Color A de la paleta = DE
+C 0xaf74 0xC04D color 4
+C 0xaf78 color 4
+C 0xaf7a color: Color A de la paleta = DE
+C 0xaf7d 0xC061 color 14
+C 0xaf81 color 14
+C 0xaf83 color: Color A de la paleta = DE
+C 0xafc9 blanco sobre negro
+C 0xafcc linea 11
+C 0xafce columna 0
+C 0xafd0 final_1_txt: " CONGRATURATIONS!!!"
+C 0xafd7 blanco sobre negro
+C 0xafda linea 12
+C 0xafdc columna 0
+C 0xafde final_2_txt: " YOU ARE A REAL SUPER RUNNER!!"
+C 0xafe8 0xD0B4 ramos: cuenta
+C 0xafed 0xD0B5 ramo 2: cuenta
+C 0xaff2 0xD0B3 ramo 2: Y
+C 0xaff5 0xD0B2 ramos: Y
+C 0xaff8 64 bytes
+C 0xaffa a la VRAM 0x3A80
+C 0xaffd ramo_1: Un ramo
+C 0xb003 64 bytes
+C 0xb005 a la VRAM 0x3AC0
+C 0xb008 ramo_2: El otro
+C 0xb00e tablas 1
+C 0xb013 sprite 20
+C 0xb018 tablas 2
+C 0xb01d sprite 22
+C 0xb01f colores_figura: Los 16 colores por linea de un sprite
+C 0xb022 tablas 1
+C 0xb027 sprite 22
+C 0xb029 colores_figura: Los 16 colores por linea de un sprite
+C 0xb02c tablas 2
+C 0xb031 sprite 20
+C 0xb033 colores_figura: Los 16 colores por linea de un sprite
+C 0xb036 tablas 1
+C 0xb03b sprite 28
+C 0xb03d colores_figura: Los 16 colores por linea de un sprite
+C 0xb040 tablas 2
+C 0xb045 sprite 30
+C 0xb047 colores_figura: Los 16 colores por linea de un sprite
+C 0xb04a tablas 1
+C 0xb04f sprite 30
+C 0xb051 colores_figura: Los 16 colores por linea de un sprite
+C 0xb054 tablas 2
+C 0xb059 sprite 28
+C 0xb05b colores_figura: Los 16 colores por linea de un sprite
+C 0xb062 menos de 2?
+C 0xb068 0xD0B4 ramos: cuenta
+C 0xb06d se guarda el segundo parametro
+C 0xb076 0xD0B4 ramos: cuenta
+C 0xb07f 0xD0B2 ramos: Y
+C 0xb085 e es 0?
+C 0xb097 por 2: la tabla es de palabras
+C 0xb098 0xD0AE ramos: X
+C 0xb09d guarda la palabra
+C 0xb0a3 menos de 16?
+C 0xb0ab 0xD0B2 ramos: Y
+C 0xb0b6 salto_t: El salto
+C 0xb0c0 por 2: la tabla es de palabras
+C 0xb0c1 0xD0AE ramos: X
+C 0xb0c6 0xD0C2 ramo
+C 0xb0c9 la palabra a la que apunta
+C 0xb0cd 0xD0C2 ramo
+C 0xb0d0 0?
+C 0xb0e0 guarda la palabra
+C 0xb0e3 recupera A de la pila
+C 0xb0e6 0xD0C2 ramo
+C 0xb0ea por 8
+C 0xb0f1 0xD0C2 ramo
+C 0xb0f7 0xD0C2 ramo
+C 0xb0fa por 2: la tabla es de palabras
+C 0xb0fb 0xD0AE ramos: X
+C 0xb0ff la palabra a la que apunta
+C 0xb102 0xCCBC corredor 1: X de su ventana
+C 0xb105 resta de 16 bits
+C 0xb10b se guarda el segundo parametro
+C 0xb10c 0xD0C2 ramo
+C 0xb113 0xD0B2 ramos: Y
+C 0xb118 0xCCC3 corredor 1: Y de su ventana
+C 0xb11c 0xCCCC corredor 1: primera linea de su ventana
+C 0xb122 por 2
+C 0xb12d por 8
+C 0xb138 0xD0C2 ramo
+C 0xb13b por 2: la tabla es de palabras
+C 0xb13c 0xD0AE ramos: X
+C 0xb140 la palabra a la que apunta
+C 0xb143 0xCCDF corredor 2: X de su ventana
+C 0xb146 resta de 16 bits
+C 0xb14c se guarda el segundo parametro
+C 0xb14d 0xD0C2 ramo
+C 0xb154 0xD0B2 ramos: Y
+C 0xb159 0xCCE6 corredor 2: Y de su ventana
+C 0xb15d 0xCCEF corredor 2: primera linea de su ventana
+C 0xb163 por 2
+C 0xb16f 0xD0B4 ramos: cuenta
+C 0xb17d 0xCCC3 corredor 1: Y de su ventana
+C 0xb180 0xD0C5 Y
+C 0xb184 0xCCCC corredor 1: primera linea de su ventana
+C 0xb189 0xCCBC corredor 1: X de su ventana
+C 0xb18d 0xD0C3 X
+C 0xb191 resta de 16 bits
+C 0xb197 sprite 28
+C 0xb1a0 0xD0C5 Y
+C 0xb1a3 0xCCE6 corredor 2: Y de su ventana
+C 0xb1a7 0xCCEF corredor 2: primera linea de su ventana
+C 0xb1ac 0xCCDF corredor 2: X de su ventana
+C 0xb1b0 0xD0C3 X
+C 0xb1b4 resta de 16 bits
+C 0xb1ba sprite 30
+C 0xb1c1 0xD0C7 Y
+C 0xb1c5 0xD0C6 sprite
+C 0xb1c8 compara DE con 0x0101
+C 0xb1d3 0xD0C7 Y
+C 0xb1d7 se guarda el segundo parametro
+C 0xb1d8 R#14
+C 0xb1da = 0x02
+C 0xb1dc registro_vdp: R#E = A
+C 0xb1df 0xD0C7 Y
+C 0xb1e4 se guarda el segundo parametro
+C 0xb1e8 el parametro de la pila, 0x0006
+C 0xb1ed 0xD0C6 sprite
+C 0xb1f0 0xD0C6 sprite
+C 0xb1f3 por 4
+C 0xb1f5 A, a 16 bits
+C 0xb1f9 la tabla de atributos, 0x1E00
+C 0xb1ff R#14
+C 0xb201 = 0x00
+C 0xb202 registro_vdp: R#E = A
+C 0xb209 el parametro de la pila, 0x0002
+C 0xb20e 0xD0C6 sprite
+C 0xb211 entre 2
+C 0xb216 por 8
+C 0xb219 A, a 16 bits
+C 0xb21d la tabla de atributos, 0x1E00
+C 0xb224 64 bytes
+C 0xb226 a la VRAM 0x3BC0
+C 0xb229 corazon: El corazon
+C 0xb22f tablas 3
+C 0xb234 sprite 28
+C 0xb239 tablas 3
+C 0xb23e sprite 30
+C 0xb240 colores_figura: Los 16 colores por linea de un sprite
+C 0xb246 0xD0C8 X
+C 0xb24a a la VRAM 0x3900
+C 0xb24d 128 bytes
+C 0xb252 recupera A de la pila
+C 0xb255 0xCCC3 corredor 1: Y de su ventana
+C 0xb25a 0xCCCC corredor 1: primera linea de su ventana
+C 0xb25f 0xCCBC corredor 1: X de su ventana
+C 0xb263 0xD0C8 X
+C 0xb268 0xD0C8 X
+C 0xb26c resta de 16 bits
+C 0xb278 0xCCE6 corredor 2: Y de su ventana
+C 0xb27c 0xCCEF corredor 2: primera linea de su ventana
+C 0xb281 0xCCDF corredor 2: X de su ventana
+C 0xb285 0xD0C8 X
+C 0xb289 resta de 16 bits
+C 0xb295 0xD0CA sprite
+C 0xb298 0xD0CB Y
+C 0xb29d menos de 1?
+C 0xb2a2 0xD0CA sprite
+C 0xb2a9 se guarda el segundo parametro
+C 0xb2aa R#14
+C 0xb2ac = 0x02
+C 0xb2ae registro_vdp: R#E = A
+C 0xb2b1 0xD0CA sprite
+C 0xb2b4 por 4
+C 0xb2bb 0xD0CB Y
+C 0xb2c0 se guarda el segundo parametro
+C 0xb2c6 0xD0CC atributos
+C 0xb2cc R#14
+C 0xb2ce = 0x00
+C 0xb2cf registro_vdp: R#E = A
+C 0xb2d6 0xD0CC atributos
+C 0xb2e0 espera_orden: Espera a que el VDP acabe la orden
+C 0xb2e4 el puerto de datos
+C 0xb2e9 al VDP
+C 0xb2ed al VDP
+C 0xb2f2 al VDP
+C 0xb2f4 al VDP
+C 0xb2f6 al VDP
+C 0xb2f8 al VDP
+C 0xb2fe al VDP
+C 0xb302 al VDP
+C 0xb306 al VDP
+C 0xb309 al VDP
+C 0xb30e al VDP
+C 0xb314 estado_vdp: Lee el registro de estado A
+C 0xb319 espera_orden: Espera a que el VDP acabe la orden
+C 0xb31d estado_vdp: Lee el registro de estado A
+C 0xb322 el puerto de datos
+C 0xb325 al VDP
+C 0xb329 al VDP

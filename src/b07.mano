@@ -1,0 +1,7 @@
+# Banco 0x07: datos, leidos en 0xA000.
+D 0xa000 0xa5eb mapa_tasman  Mapa de la etapa 11, TASMAN, comprimido: 772 columnas de 8 casillas
+D 0xa5eb 0xa78d mapa_gujarat  Mapa de la etapa 12, GUJARAT, comprimido: 605 columnas de 8 casillas
+D 0xa78d 0xb450 mapa_yaounde  Mapa de la etapa 13, YAOUNDE, comprimido: 545 columnas de 8 casillas
+D 0xb450 0xba32 mapa_beira  Mapa de la etapa 14, BEIRA, comprimido: 1003 columnas de 8 casillas
+D 0xba32 0xc000 relleno_b07  Sin uso: restos de la memoria del grabador, casi todo 0x00 y 0xFF alternos
+F 0xba32 16

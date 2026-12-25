@@ -1,0 +1,10 @@
+# Banco 0x0D: datos, leidos en 0xA000.
+D 0xa000 0xa22d dibujos_final  Letras de la pantalla del final: los dos largos y los dibujos comprimidos
+F 0xa000 w2,16
+D 0xa22d 0xa309 colores_final  Sus colores, comprimidos
+D 0xa309 0xa478 dibujos_uttar_2  Sin uso: los mismos 72 dibujos de UTTAR (06:BABA), comprimidos otra vez
+F 0xa309 w2,16
+D 0xa478 0xa56e colores_uttar_2  Sin uso: y sus colores
+D 0xa56e 0xc000 relleno_b0D  Sin uso: restos de la memoria del grabador, casi todo 0x00 y 0xFF alternos
+F 0xa56e 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

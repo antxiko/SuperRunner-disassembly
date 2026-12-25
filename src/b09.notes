@@ -1,0 +1,9 @@
+# Banco 0x09: datos, leidos en 0xA000.
+D 0xa000 0xa77b mapa_hartoon  Mapa de la etapa 19, HARTOON, comprimido: 997 columnas de 8 casillas
+D 0xa77b 0xacc2 mapa_sofia  Mapa de la etapa 20, SOFIA, comprimido: 993 columnas de 8 casillas
+D 0xacc2 0xae4b mapa_mosul_2  Sin uso: un mapa de 532 columnas, justo delante del de MOSUL
+D 0xae4b 0xaff3 mapa_mosul  Mapa de la etapa 2, MOSUL, comprimido: 757 columnas de 8 casillas
+D 0xaff3 0xb8fc mapa_roma  Mapa de la etapa 21, ROMA, comprimido: 1000 columnas de 8 casillas
+D 0xb8fc 0xc000 relleno_b09  Sin uso: restos de la memoria del grabador, casi todo 0x00 y 0xFF alternos
+F 0xb8fc 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

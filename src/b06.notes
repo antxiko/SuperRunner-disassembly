@@ -1,0 +1,22 @@
+# Banco 0x06: datos, leidos en 0xA000.
+D 0xa000 0xa49e dibujos_rajasthan  Letras de RAJASTHAN: los dos largos y los dibujos comprimidos
+F 0xa000 w2,16
+D 0xa49e 0xa62c colores_rajasthan  Sus colores, comprimidos
+D 0xa62c 0xab16 dibujos_abeba  Letras de ABEBA, LAGOS: los dos largos y los dibujos comprimidos
+F 0xa62c w2,16
+D 0xab16 0xac0a colores_abeba  Sus colores, comprimidos
+D 0xac0a 0xb00b dibujos_padan  Letras de PADAN, BENGELA: los dos largos y los dibujos comprimidos
+F 0xac0a w2,16
+D 0xb00b 0xb0b9 colores_padan  Sus colores, comprimidos
+D 0xb0b9 0xb44a dibujos_goby  Letras de GOBY, HARTOON: los dos largos y los dibujos comprimidos
+F 0xb0b9 w2,16
+D 0xb44a 0xb50f colores_goby  Sus colores, comprimidos
+D 0xb50f 0xb936 dibujos_kinsha  Letras de KINSHA, SOFIA: los dos largos y los dibujos comprimidos
+F 0xb50f w2,16
+D 0xb936 0xbaba colores_kinsha  Sus colores, comprimidos
+D 0xbaba 0xbc29 dibujos_uttar  Letras de UTTAR: los dos largos y los dibujos comprimidos
+F 0xbaba w2,16
+D 0xbc29 0xbd1f colores_uttar  Sus colores, comprimidos
+D 0xbd1f 0xc000 relleno_b06  Sin uso: restos de la memoria del grabador, casi todo 0x00 y 0xFF alternos
+F 0xbd1f 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

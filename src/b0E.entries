@@ -1,0 +1,31 @@
+0xA023  # vuelta metida en la pila en b0E:A000: un ret
+0xb6c3  # sin llamar: como b00:4D7D
+0xb762  # sin llamar: como b00:4E1C
+0xb79d  # sin llamar: como b00:4E57
+0xb7cf  # sin llamar: como b00:4E89
+0xb7df  # sin llamar: llamada al DOS (0x0005) de la biblioteca de C
+0xb7f6  # sin llamar: el arranque del cartucho, enlazado otra vez
+0xb803  # sin llamar: parte de lo mismo
+0xb864  # sin llamar: como b00:407E
+0xb89e  # sin llamar: como b00:40B8
+0xb8d4  # sin llamar: como b00:40EE
+0xb8ec  # sin llamar: como b00:4106
+0xb902  # sin llamar: como b00:411C
+0xb916  # sin llamar: como b00:4130
+0xb938  # sin llamar: como b00:4152
+0xb946  # sin llamar: como b00:4160
+0xb953  # sin llamar: como b00:416D
+0xb957  # sin llamar: como b00:4171
+0xb95b  # sin llamar: como b00:4175
+0xb95f  # sin llamar: como b00:4179
+0xb96c  # sin llamar: como b00:4186
+0xb970  # sin llamar: como b00:418A
+0xb97d  # sin llamar: como b00:4197
+0xb97e  # sin llamar: como la interrupcion de b00:4198, sin enlazar
+0xb982  # sin llamar: como b00:419C
+0xb984  # sin llamar: como b00:419E
+0xb986  # sin llamar: como b00:41A0
+0xb9a3  # sin llamar: como b00:41BD
+0xb9ac  # sin llamar: como b00:41C6
+0xb9b6  # sin llamar: como b00:41D0
+0xba48  # sin llamar: como b02:9E6E

@@ -1,0 +1,605 @@
+# Banco 0x02: fijo en 0x8000. La pelota, los objetos, los enemigos, el pintado de las cosas, el corredor del ordenador, los bloques y la
+# aritmetica del compilador de C.
+B 0x8000 ===== LA PELOTA =====
+L 0x8000 pelota_2  Sigue el banco 1: segun el estado, 1 bota, 2 cae, 3 salta, 4 la lleva un corredor, 5 la lleva un enemigo
+L 0x801B pelota_bota  Estado 1: rueda a la izquierda, un punto por paso
+C 0x8021 cinco dibujos
+C 0x8041 un punto a la izquierda
+L 0x8048 pelota_cae  Estado 2: cae a un lado
+L 0x8065 pelota_salta  Estado 3: 16 pasos hacia arriba y 16 hacia abajo, siempre hacia la izquierda
+C 0x8086 los 16 primeros
+C 0x8089 sube 9
+C 0x808F baja 9
+C 0x80AD 9 atras
+L 0x80B4 pelota_llevada  Estado 4: va con el corredor (b00:52AB)
+L 0x80BB pelota_robada  Estado 5: va con el enemigo
+C 0x80C9 si el enemigo ya no la lleva, a botar
+B 0x80ED ===== LOS OBJETOS =====
+L 0x80ED blanca  Cosa 0x17: pelota blanca. En el suelo, da diez; lanzada, 12 puntos por paso
+C 0x8105 diez tiros
+C 0x8114 a la izquierda
+C 0x811A a la derecha
+C 0x8145 mata lo que toca
+C 0x814E el corredor al que da
+C 0x8162 golpeado
+C 0x8168 mirando al que ha tirado
+C 0x8197 el bloque se rompe
+L 0x81B1 en_el_suelo  Estados 1 a 3 de los objetos que van a por el primero (0x18 a 0x1C): quien lo coge
+C 0x81CB lo ha cogido el que va el primero
+C 0x81D8 4: le cae a el
+C 0x81E6 2: sale volando hacia el primero
+C 0x81FA quien lo ha cogido
+C 0x8207 256 puntos mas alla de su ventana
+C 0x8215 3: ya aparece en la ventana del primero
+C 0x823A platano y bulto se posan en el suelo
+C 0x8290 4: le ha alcanzado
+L 0x82A4 hacia_el_primero  8 puntos adelante, y 4 arriba o abajo buscandolo
+L 0x82D1 suelo_de  La Y de la primera casilla libre de la columna HL, de abajo arriba
+L 0x82E5 cohete  Cosa 0x18: va a por el primero y explota
+L 0x833B explota_cohete  Tumba al primero (menos 3) y rompe nueve bloques a la redonda
+C 0x8352 el que lleva leche o frasco azul aguanta
+C 0x8367 hacia atras
+C 0x8388 tres columnas
+C 0x838B de tres casillas
+L 0x83E2 aro  Cosa 0x19: 150 pasos sobre la cabeza del primero, que no pasa de velocidad 1
+C 0x8401 150
+C 0x841F 8 puntos mas arriba
+L 0x8427 iman  Cosa 0x1A: igual, tirando de la espalda del primero
+C 0x8434 150
+L 0x8468 platano  Cosa 0x1B: el primero que lo pisa resbala
+C 0x848C 5: pisado
+C 0x849F 0x0D: resbala
+L 0x84DB bulto  Cosa 0x1C: igual que el aro, a los pies
+C 0x84F2 150
+L 0x8526 pegado  Mientras no pasen E pasos y siga siendo el primero, su velocidad es 1; si no, se borra
+B 0x855B ===== LOS ENEMIGOS =====
+L 0x855B saltarin  Cosa 2: anda, bota con la tabla del salto y da la vuelta al chocar
+C 0x856B ocho pasos parado
+C 0x85FA en los decorados que disparan, cada 64 pasos
+C 0x8615 cosa 4: el disparo
+L 0x8622 rodador  Cosa 3: rueda a la izquierda 3 puntos por paso y revienta contra lo que encuentra
+C 0x8652 0x0C: explota
+L 0x8660 disparo  Cosa 4: en linea recta, 3 puntos por paso
+B 0x8684 ===== PINTAR LAS COSAS =====
+L 0x8684 pinta_cosa  La cosa HL en las dos ventanas, si se ve
+C 0x86A0 las comunes, del banco 0x0F
+C 0x86C3 ventana 1
+C 0x86DA ventana 2
+L 0x86E7 pinta_en  La cosa HL en la ventana del corredor DE; BC, lo apuntado de esa ventana
+C 0x8711 fuera de la vista
+C 0x8786 la primera linea de su ventana
+C 0x87AE mide dos cuadros?
+L 0x87F0 quita_sprites  Deja libres sus sprites en esa ventana
+L 0x883D sus_sprites  Numero de sprite y tablas de cada cuadro
+L 0x886F carga_dibujo  Patrones y colores, solo si el dibujo ha cambiado
+L 0x894B en_que_tabla  1, 2 o las dos, segun si el sprite de la otra tabla esta en uso: solo parpadea lo que no cabe
+L 0x8983 que_mitades  Bit 0, la de arriba se ve; bit 1, la de abajo
+L 0x89C3 pide_sprites  Reserva E sprites libres
+B 0x89F3 ===== LOS ENEMIGOS DE CADA DECORADO =====
+L 0x89F3 al_acecho  Cosa 0 de SIND y GOBY (y TASMAN y HARTOON): espera quieta y, cuando un corredor le da la espalda, corre a por el
+C 0x8A01 mira a un lado y a otro cada 32 pasos
+C 0x8A72 2: a correr
+L 0x8B04 volador  Cosa 1: vuela en linea recta y cada 16 pasos corrige la altura hacia el corredor
+C 0x8B0A en KANO, mas despacio
+C 0x8B2F a quien sigue
+L 0x8BC3 ladron  Cosa 0 de MOSUL y UTTAR: roba la pelota al primero y se la da al que va detras
+C 0x8BE5 contra el ordenador, o con uno solo en pie, los bloques no lo matan
+C 0x8C3D la lleva el primero
+C 0x8C4A se la quita
+C 0x8C5F 9: la tiene el
+C 0x8C77 se la da al otro
+L 0x8CA8 balon_playa  Cosa 5 de MOSUL: bota hacia la izquierda con la tabla del bote
+L 0x8D04 andador  Cosa 0 de SHABA: anda sin parar y explota al chocar
+L 0x8D71 mirador  Cosa 1 de SHABA: sube y baja en el sitio y dispara cada 64 pasos
+L 0x8DE1 lapa  Cosa 0 de ALMATA y KINSHA: persigue al primero y se le cuelga; lo frena hasta 254 pasos
+C 0x8DF3 cada ocho pasos mira donde esta
+C 0x8E70 colgada
+C 0x8E8A 254 pasos
+L 0x8EFF asoma  Cosa 5 de ALMATA: sale de la arena, sube y baja en el sitio
+L 0x8F87 tirador  Cosa 0 de KANO: anda y tira una cosa 3 cada 64 pasos con la capa abierta
+C 0x9008 cosa 3
+D 0x900F 0x9013 zigzag_t  Lo que sube o baja en cada cuarto
+L 0x9013 zigzag  Cosa 1 de UTTAR: 52 pasos en zigzag
+L 0x9079 bumeranero  Cosa 0 de ABEBA: va y viene, y cada 128 pasos tira un bumeran
+C 0x910F cosa 5
+C 0x911E el bumeran se acuerda de quien lo ha tirado
+L 0x9137 bumeran  Cosa 5 de ABEBA: 22 pasos de ida, cada vez mas despacio, y vuelta
+C 0x91D4 lo ha recogido
+L 0x91DC tambaleo  Cosa 0 de PADAN: cuatro pasos adelante por cada uno atras
+D 0x9279 0x928F patinador_t  El salto del patinador
+F 0x9279 22
+D 0x928F 0x929F patinador_2_t  Su segundo salto
+F 0x928F 16
+L 0x929F patinador  Cosa 1 de GOBY: tres saltos distintos y vuelta a empezar. Tambien esta apuntada como cosa 5 de UTTAR, pero ningun mapa la lleva
+L 0x93D9 carambano  Cosa 5 de GOBY: cae del techo, 6 puntos por paso, y vuelve a caer
+B 0x9405 ===== EL CORREDOR DEL ORDENADOR =====
+L 0x9405 ordenador  Decide el mando y los botones del corredor HL; E, la cuenta de pasos
+C 0x942D cada cuanto piensa: mas a menudo en los niveles 2 y 3
+C 0x943E nivel 2: decide el rumbo el doble de veces
+C 0x944B nivel 3: mira a los enemigos el doble de veces
+C 0x9474 con leche o frasco azul no le hacen falta
+C 0x94C8 el otro ya esta en el suelo
+C 0x94EB con pelotas blancas tira desde 128 puntos
+C 0x94F4 sin ellas, a menos de 48
+C 0x9504 a menos de 24, patada
+C 0x9543 mas lejos, salta
+C 0x9561 5: abajo, a coger la pelota
+C 0x9583 nivel 2: a por el otro, si esta a menos de 80 puntos por detras
+C 0x95B3 7: izquierda
+C 0x95B9 3: derecha
+C 0x95DB ha chocado: salta
+C 0x9618 si hay sitio, patada
+L 0x961B ordenador_huecos  Corriendo a la derecha, salta si delante hay un hueco sin suelo
+L 0x9675 mira_derecha  Hay un enemigo delante, yendo a la derecha: a menos de 30, patada; hasta 64, salto
+L 0x975B mira_izquierda  Lo mismo yendo a la izquierda
+B 0x982C ===== LOS BLOQUES =====
+L 0x982C empuja  Empuja el bloque de delante, si al otro lado no hay nada
+L 0x989D suelta  Saca del mapa el bloque (columna HL, fila E) y lo pone en marcha: C, 1 cae, 0x81 empujado, 2 roto
+C 0x98AB doce como mucho
+C 0x98C9 un sitio libre
+L 0x9961 mueve_bloques  Una pasada por los doce bloques
+C 0x9985 uno de cada dos pasos
+C 0x99D9 choca con alguien?
+C 0x99FD sin suelo: baja 8 por paso
+C 0x9A5C se queda: otra vez en el mapa
+C 0x9B35 sale lo que llevaba dentro
+C 0x9B52 el sonido de romperse
+C 0x9B65 cosas 0x1D y 0x1E en estado 0x0A: los cascotes
+L 0x9BA4 cae_el_de_encima  Libera el sitio y suelta el bloque que habia encima
+L 0x9BBF bloque_choca  El bloque contra los corredores y las cosas; contra algo duro se rompe
+C 0x9C54 2: roto
+L 0x9C62 bloque_y_corredor  1 si solo lo para, 2 si lo golpea
+C 0x9D23 golpeado
+L 0x9D4E bloque_debajo  1 si un bloque en marcha sostiene (HL, E)
+L 0x9D9A bloque_delante  1 si un bloque en marcha estorba en (HL, E)
+B 0x9DE3 ===== ARITMETICA =====
+L 0x9DE3 copia_corta  BC bytes de HL a DE
+L 0x9DEE entre_a  A dividido por dos, B veces
+L 0x9DF6 entre_hl  HL dividido por dos, B veces
+L 0x9E03 por_hl  HL por dos, B veces
+L 0x9E0A divide_a  A entre B: cociente en A, resto en B
+L 0x9E22 divide  HL entre DE: cociente en HL, resto en DE
+L 0x9E48 multiplica  HL por DE
+L 0x9E5C de_la_pila_8  El parametro de 8 bytes mas arriba
+L 0x9E62 de_la_pila_6  El de 6
+L 0x9E68 de_la_pila_4  El de 4
+L 0x9E6E de_la_pila_n  El que diga la palabra de detras de la llamada (nadie la llama)
+D 0x9E7B 0x9E7C suelto_b02  Un byte suelto entre dos objetos del enlazador
+B 0x9E7C ===== LAS TECLAS SECRETAS Y LOS FUNDIDOS =====
+L 0x9E7C teclas_secretas  En pausa: mira la fila 6 del teclado y devuelve 1 (etapa siguiente), 2 (el final) o 0
+C 0x9E7E la fila 6 entera
+C 0x9E84 ninguna tecla
+C 0x9E8B CTRL + CODE + F3: energia para los dos
+C 0x9EA3 SHIFT + F2: un segundo mas de reloj, hasta 59
+C 0x9ECF GRAPH + CODE + F1: a la etapa siguiente
+C 0x9EDC una mas
+C 0x9EE6 CAPS + F1 + F2 + F3: al final del juego
+L 0x9EF0 funde  A = 1, los colores suben desde el negro; A = 0, bajan
+C 0x9EFD 15
+C 0x9F04 16 pasos
+C 0x9F11 cada tres cuadros
+C 0x9F37 el rojo y el azul, por separado
+D 0x9F92 0x9F96 modos_t  Las dos lineas del primer menu
+F 0x9F92 w2
+D 0x9F96 0x9FBD modos_txt  "PLAYER1 VS COMPUTER" y "PLAYER1 VS PLAYER2"
+D 0x9FBD 0x9FC3 empezar_t  Las tres del segundo
+F 0x9FBD w3
+D 0x9FC3 0x9FEE empezar_txt  "START", "CONTINUE" y "PASSWORD"
+D 0x9FEE 0x9FFA elige_txt  "SELECT MODE"
+D 0x9FFA 0xA000 comillas_txt  Las comillas donde se escribe la clave; el 0 final es el primer byte del banco 3
+C 0x8044 y resbala un punto
+C 0x8061 a un lado, y a botar cuando se pare
+C 0x80A0 ha topado arriba o abajo
+C 0x80A6 32 pasos
+C 0x80A9 1: a botar
+C 0x80B0 y nueve a la izquierda
+C 0x80CE 1: a botar
+C 0x80DD en las manos del enemigo
+C 0x80E9 y en su X
+C 0x80F8 sigue ahi
+C 0x80FB cogida
+C 0x8123 avanza
+C 0x8129 se ha salido
+C 0x814B aun esta saliendo
+C 0x8157 no ha dado a nadie
+C 0x8172 se acabo la pelota
+C 0x819B no lo habia
+C 0x819E explota
+C 0x81BF sigue ahi
+C 0x8212 aun va por delante
+C 0x8234 aparece en el borde de la ventana
+C 0x823C los demas, por el aire
+C 0x8253 y ahi se queda
+C 0x826F cae
+C 0x827A y avanza ocho
+C 0x828D aun no ha llegado
+C 0x82AF misma altura, mas o menos
+C 0x82CD ocho adelante
+C 0x82DC hasta que haya una casilla libre
+C 0x82ED la llama, cada cuatro pasos
+C 0x8320 no es el primero
+C 0x8326 explota
+C 0x8330 4: ha fallado
+C 0x8337 en el suelo o volando
+C 0x8354 aguanta la explosion
+C 0x8369 tres menos
+C 0x838E la fila
+C 0x83AD los enemigos de alrededor
+C 0x83C2 y los bloques
+C 0x83D7 y el cohete explota
+C 0x83F9 aun no lo lleva nadie
+C 0x8409 se ha acabado
+C 0x8425 sobre la cabeza
+C 0x842A aun no lo lleva nadie
+C 0x843C se ha acabado
+C 0x8446 doce puntos atras
+C 0x845C ocho lineas mas abajo
+C 0x847E esperando al que lo pise
+C 0x8489 no lo pisa nadie
+C 0x84AC se queda en el suelo
+C 0x84B3 21 pasos pisado
+C 0x84D1 se va con el
+C 0x84EA aun no lo lleva nadie
+C 0x84FA se ha acabado
+C 0x851E a los pies
+C 0x8529 se acabo el tiempo
+C 0x853D ya no es el primero: se libra
+C 0x8556 no pasa de 1
+C 0x8570 24 pasos de salto
+C 0x8582 sube y baja con la tabla
+C 0x858A y luego cae
+C 0x8598 en el suelo: a esperar otra vez
+C 0x85B3 tres puntos
+C 0x85BE en el aire no se da la vuelta
+C 0x85CF ha chocado: se da la vuelta
+C 0x85D1 el dibujo cambia cada cuatro pasos
+C 0x85E9 agachado
+C 0x85F1 a quien toque
+C 0x8603 el tercer paso
+C 0x8617 sale de el
+C 0x861B con la boca abierta
+C 0x863D cae si no hay suelo
+C 0x864A tres a la izquierda
+C 0x865C a quien toque
+C 0x867C tres a la izquierda
+C 0x86A8 las explosiones tambien
+C 0x86C6 la ventana 1
+C 0x86DD la ventana 2
+C 0x870C la X dentro de la ventana
+C 0x872C que mitades se ven
+C 0x8737 ninguna
+C 0x8746 ya tiene sprites
+C 0x8752 los pide
+C 0x8768 cuales son
+C 0x8770 el dibujo, si ha cambiado
+C 0x8779 la de arriba no se ve
+C 0x8798 pone sus dos sprites
+C 0x87A7 los quita
+C 0x87B0 una baja ya esta
+C 0x87D5 la mitad de abajo
+C 0x87E2 la quita
+C 0x87EB no tenia
+C 0x87EC los suelta
+C 0x8816 fuera de la vista
+C 0x881F una baja ya esta
+C 0x8839 la mitad de abajo
+C 0x8848 el sprite: 16 y dos por numero
+C 0x8858 una baja ya esta
+C 0x8883 el mismo de antes
+C 0x8895 los patrones
+C 0x88A9 y los colores
+C 0x88B2 una baja ya esta
+C 0x88C6 los patrones de la de abajo
+C 0x88E2 y sus colores
+C 0x8919 los colores, donde aun no estaban
+C 0x892C en las mismas tablas
+C 0x8947 los colores, donde aun no estaban
+C 0x894D mira el sprite gemelo de la otra tabla
+C 0x895B libre: puede estar en las dos
+C 0x8993 se ve
+C 0x89AD la mitad de abajo
+C 0x89D2 ocupado
+C 0x89D7 lo ocupa
+C 0x89E1 y apunta su numero
+C 0x89EE ya estan todos
+C 0x8A1F no hay nadie corriendo
+C 0x8A27 los ocho primeros pasos no se mueve
+C 0x8A48 lejos
+C 0x8A56 a que lado esta
+C 0x8A6F no le mira de espaldas
+C 0x8ABA cae si no hay suelo
+C 0x8AC6 cayendo no avanza
+C 0x8ACF tres puntos a la derecha
+C 0x8AD5 tres a la izquierda
+C 0x8AE0 ha podido
+C 0x8AED choca: se da la vuelta
+C 0x8AEF a quien toque
+C 0x8B14 KANO
+C 0x8B28 solo cada 16 pasos
+C 0x8B44 lo tiene por encima
+C 0x8B47 bajara uno
+C 0x8B4D subira uno
+C 0x8B74 a la derecha, 1 o 3 puntos
+C 0x8B7F a la izquierda, 1 o 3 puntos
+C 0x8B96 vuela
+C 0x8BA5 el aleteo
+C 0x8BBF a quien toque
+C 0x8BF1 quedan los dos
+C 0x8C06 cae si no hay suelo
+C 0x8C0C cayendo no avanza
+C 0x8C12 tres a la izquierda
+C 0x8C24 toca a alguien?
+C 0x8C3A no es el primero
+C 0x8C43 el primero no lleva la pelota
+C 0x8C51 la pelota se queda donde esta el
+C 0x8C65 y ademas le pega
+C 0x8C6F no la tiene
+C 0x8C70 3: se va sin ella
+C 0x8C81 ya esta en otra cosa
+C 0x8C87 la pelota ya la lleva otro
+C 0x8C96 toca la pelota suelta?
+C 0x8CB7 los primeros ocho puntos, hacia abajo
+C 0x8CBC sigue cayendo
+C 0x8CC3 en el suelo: a empezar
+C 0x8CCD aplastado, cuatro pasos
+C 0x8CDD y un punto a la izquierda
+C 0x8D00 a quien toque
+C 0x8D3A cae si no hay suelo
+C 0x8D46 cayendo no avanza
+C 0x8D4F uno a la derecha
+C 0x8D55 uno a la izquierda
+C 0x8D60 ha podido
+C 0x8D63 choca: explota
+C 0x8D6D a quien toque
+C 0x8D78 ciclos de 96 pasos
+C 0x8D86 medio ciclo sube
+C 0x8D98 sin mirar nada
+C 0x8DA9 uno de cada 64
+C 0x8DBD el disparo
+C 0x8DC4 ocho pasos con el ojo abierto
+C 0x8DDD a quien toque
+C 0x8DEA colgada del primero
+C 0x8E07 a que lado lo tiene
+C 0x8E24 cae si no hay suelo
+C 0x8E40 tres puntos hacia el
+C 0x8E46 ya colgada
+C 0x8E57 lo toca?
+C 0x8E6D no es el primero
+C 0x8E8C lo frena
+C 0x8E91 se ha cansado
+C 0x8EA0 a su altura
+C 0x8EB3 ocho atras
+C 0x8EC9 3: se va
+C 0x8ED0 a la izquierda
+C 0x8F07 ya esta fuera
+C 0x8F0E en el suelo
+C 0x8F2A aun sale
+C 0x8F31 ya esta
+C 0x8F36 saca la lengua
+C 0x8F64 medio ciclo baja
+C 0x8F79 flota
+C 0x8F83 a quien toque
+C 0x8F9C cae si no hay suelo
+C 0x8FA2 cayendo no avanza
+C 0x8FAE dos a la derecha
+C 0x8FB4 dos a la izquierda
+C 0x8FBB si cabe
+C 0x8FC9 choca: se da la vuelta
+C 0x8FCB a quien toque
+C 0x8FEA con la capa cerrada no tira
+C 0x8FF8 uno de cada 64
+C 0x900A sale de el
+C 0x9015 52 pasos
+C 0x9042 lo que sube o baja
+C 0x9058 la primera mitad
+C 0x9071 dos puntos a cada lado
+C 0x9075 a quien toque
+C 0x90B0 cae si no hay suelo
+C 0x90BF cayendo no avanza
+C 0x90C5 72 pasos para un lado
+C 0x90E2 56 para el otro
+C 0x90FC uno de cada 128
+C 0x9111 sale de el
+C 0x9117 no cabian mas
+C 0x9133 a quien toque
+C 0x9150 de ida
+C 0x9168 hacia la izquierda
+C 0x9177 cada paso avanza menos
+C 0x918E como mucho diez
+C 0x919A de vuelta, al reves
+C 0x91AA cada paso avanza mas
+C 0x91D1 no esta con su dueno
+C 0x91D8 a quien toque
+C 0x9218 cae si no hay suelo
+C 0x9225 cayendo no avanza
+C 0x922B 24 pasos adelante
+C 0x9235 y ocho atras
+C 0x9242 atras
+C 0x924D dos a la derecha
+C 0x9253 dos a la izquierda
+C 0x925B adelante
+C 0x9260 ha podido
+C 0x926D choca: se da la vuelta
+C 0x9275 a quien toque
+C 0x92B7 en otro estado
+C 0x92BC la tabla dura 22 pasos
+C 0x92CB sube y baja
+C 0x92D6 y luego cae
+C 0x92DD aun no hay suelo
+C 0x92EB en el suelo
+C 0x92FC dos a la derecha
+C 0x9302 dos a la izquierda
+C 0x9308 avanza
+C 0x930E ha podido
+C 0x9316 en el aire no se da la vuelta
+C 0x9320 choca: se da la vuelta
+C 0x932B tres pasos agachado
+C 0x933B a los dos saltos altos, 1
+C 0x9341 3: salto corto
+C 0x934D el dibujo de agachado
+C 0x935D la tabla dura 16 pasos
+C 0x9375 y luego cae
+C 0x938A un salto mas
+C 0x9392 uno atras
+C 0x9398 o al reves
+C 0x939D avanza
+C 0x93D5 a quien toque
+C 0x93F4 cae
+C 0x93FE en el suelo: arriba otra vez
+C 0x9401 a quien toque
+C 0x9451 31, 15 o 3 segun el nivel
+C 0x945E no le toca mirar a los enemigos
+C 0x9476 con poder, ni los mira
+C 0x9481 corre a la izquierda
+C 0x9499 hay uno: ya sabe que hacer
+C 0x94A0 y el rumbo, la mitad de veces
+C 0x94AA no le toca mirar al otro
+C 0x94D3 cuanto le saca
+C 0x94DA mira a la derecha
+C 0x94E4 mirando a la izquierda, al reves
+C 0x94FB lejos
+C 0x9509 a mas de 24
+C 0x951A no esta a su altura
+C 0x9525 patada o pelota blanca
+C 0x9538 no esta a su altura
+C 0x954F tampoco le toca pensar el rumbo
+C 0x9557 la pelota la lleva alguien
+C 0x955E no la tiene al lado
+C 0x9576 el otro
+C 0x9588 lejos
+C 0x9595 el otro sigue en pie: a por el
+C 0x95A1 la lleva: a la meta
+C 0x95B0 la pelota esta mas adelante
+C 0x95C5 el rumbo
+C 0x95CD suelta el boton 1
+C 0x95D4 no ha chocado
+C 0x95EE recien saltado
+C 0x95F5 patada en el aire
+C 0x960C hay algo a la altura de la cabeza?
+C 0x9611 no
+C 0x9620 uno si y otro no
+C 0x962C solo corriendo a la derecha
+C 0x9636 en el fondo no
+C 0x963E la casilla de debajo de los pies
+C 0x964D hay suelo?
+C 0x9652 si
+C 0x965A salta
+C 0x9663 no iba a saltar
+C 0x966B aguanta ocho pasos el boton
+C 0x9673 y lo suelta
+C 0x9692 miradas todas
+C 0x9698 esa ya no cuenta
+C 0x96A2 los objetos y los muelles, aparte
+C 0x96BB a mas de 64 puntos
+C 0x96D0 por encima de el
+C 0x96D9 a mas de 30
+C 0x96E1 o mucho mas arriba
+C 0x96E4 patada
+C 0x96F6 salta
+C 0x96FA los objetos, solo si va el primero
+C 0x9708 va detras: que los pise
+C 0x9716 cohetes, aros, imanes, platanos, bultos y ladrillos
+C 0x9720 y muelles
+C 0x9739 a mas de 40
+C 0x974B por encima de el
+C 0x9755 salta
+C 0x9759 no hay nada
+C 0x977A miradas todas
+C 0x9780 esa ya no cuenta
+C 0x97A3 a mas de 64 puntos
+C 0x97C1 a mas de 30
+C 0x97CC patada
+C 0x97DE salta
+C 0x980E a mas de 40
+C 0x9826 salta
+C 0x9845 16 delante
+C 0x984B uno detras
+C 0x9851 la columna del bloque
+C 0x9863 a media altura
+C 0x9875 la casilla de detras del bloque
+C 0x9885 libre?
+C 0x988C no hay sitio
+C 0x9891 lo empuja
+C 0x98AC ya hay doce en marcha
+C 0x98B0 hay un bloque?
+C 0x98B8 no
+C 0x98C6 casilla vacia
+C 0x98D4 ocupado
+C 0x98DB el modo, sin el bit 7
+C 0x98E1 no lo ha empujado nadie
+C 0x990E una fila menos: para soltar luego la de encima
+C 0x9925 ocho por paso a la derecha
+C 0x992B ocho a la izquierda
+C 0x9940 lleva algo dentro
+C 0x9943 la casilla de un bloque normal
+C 0x9979 sitio libre
+C 0x99C7 roto: espera
+C 0x99E0 se ha roto al chocar
+C 0x99E3 el primer paso
+C 0x99ED hay suelo debajo?
+C 0x9A14 cayendo
+C 0x9A28 a la derecha?
+C 0x9A3C hay sitio delante?
+C 0x9A46 no se ha movido
+C 0x9A6A se queda pintado
+C 0x9A6F y cae el de encima
+C 0x9A75 choca: ahora cae
+C 0x9AA6 el fondo donde estaba
+C 0x9ABE lo borra
+C 0x9AD4 baja
+C 0x9AF3 avanza
+C 0x9AFA y lo pinta donde esta ahora
+C 0x9B03 a los cuatro pasos
+C 0x9B1E no llevaba nada
+C 0x9B3F la casilla queda vacia
+C 0x9B43 y cae el de encima
+C 0x9B4B solo la primera vez
+C 0x9B8A y pinta el fondo
+C 0x9BB9 1: cae
+C 0x9BF5 contra el corredor 1
+C 0x9C18 contra el corredor 2
+C 0x9C1E algun bit de los dos
+C 0x9C2A por cuenta de quien lo empujo
+C 0x9C3B contra las cosas
+C 0x9C43 no ha chocado
+C 0x9C51 no lo ha parado nada duro
+C 0x9C6B el bloque cae: no empuja
+C 0x9C81 agachado o caido
+C 0x9C8F le viene de frente?
+C 0x9CCE y a su altura
+C 0x9CD1 1: lo para
+C 0x9CED no lo toca
+C 0x9CFF ni por la altura
+C 0x9D0C con frasco azul, nada
+C 0x9D19 ya esta caido
+C 0x9D2C sale despedido hacia el otro lado
+C 0x9D49 2: le ha dado
+C 0x9D60 miradas todas
+C 0x9D92 no esta debajo
+C 0x9DAC miradas todas
+C 0x9DCB lejos a lo ancho
+C 0x9DDB o a lo alto
+C 0x9E0F ocho bits, uno a uno
+C 0x9E14 cabe?
+C 0x9E1C otro bit
+C 0x9E29 dieciseis bits
+C 0x9E38 no cabe
+C 0x9E44 otro bit
+C 0x9E51 el multiplicador, bit a bit
+C 0x9E56 suma
+C 0x9E75 el parametro, contando desde la pila
+C 0x9E95 32 mas al corredor 1
+C 0x9E9D y al 2
+C 0x9EAD ya esta a 59
+C 0x9EC4 y lo pinta
+C 0x9ED9 en la ultima no
+C 0x9EF7 empieza apagado
+C 0x9F1D los dieciseis
+C 0x9F33 el verde ya es menor
+C 0x9F40 el azul ya es menor
+C 0x9F57 y el rojo
+C 0x9F6B el color rebajado
+C 0x9F78 apagandose
+C 0x9F7E un paso mas
+C 0x9F88 un paso menos
+C 0x9F8E faltan pasos

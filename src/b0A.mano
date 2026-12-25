@@ -1,0 +1,149 @@
+# Banco 0x0A: datos, leidos en 0xA000.
+D 0xa000 0xa038 figuras_0_t  Decorado 0 (SIND): donde esta cada dibujo de sus cosas; 0, no se usa
+F 0xa000 w4
+D 0xa038 0xa070 figuras_1_t  Decorado 1 (MOSUL): donde esta cada dibujo de sus cosas; 0, no se usa
+F 0xa038 w4
+D 0xa070 0xa0a8 figuras_2_t  Decorado 2 (SHABA): donde esta cada dibujo de sus cosas; 0, no se usa
+F 0xa070 w4
+D 0xa0a8 0xa0e0 figuras_3_t  Decorado 3 (ALMATA): donde esta cada dibujo de sus cosas; 0, no se usa
+F 0xa0a8 w4
+D 0xa0e0 0xa118 figuras_4_t  Decorado 4 (KANO): donde esta cada dibujo de sus cosas; 0, no se usa
+F 0xa0e0 w4
+D 0xa118 0xa1b8 cosa_0_0_0  SIND, cosa 0, dibujo 0: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xa118 16
+D 0xa1b8 0xa258 cosa_0_0_1  SIND, cosa 0, dibujo 1: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xa1b8 16
+D 0xa258 0xa2a8 cosa_0_1_0  SIND, cosa 1, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa258 16
+D 0xa2a8 0xa2f8 cosa_0_1_1  SIND, cosa 1, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa2a8 16
+D 0xa2f8 0xa348 cosa_0_2_0  SIND, cosa 2, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa2f8 16
+D 0xa348 0xa398 cosa_0_2_1  SIND, cosa 2, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa348 16
+D 0xa398 0xa3e8 cosa_0_2_2  SIND, cosa 2, dibujo 2: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa398 16
+D 0xa3e8 0xa438 cosa_0_4_0  SIND, cosa 4, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa3e8 16
+D 0xa438 0xa488 cosa_0_4_1  SIND, cosa 4, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa438 16
+D 0xa488 0xa4d8 cosa_0_3_0  SIND, cosa 3, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa488 16
+D 0xa4d8 0xa528 cosa_0_3_1  SIND, cosa 3, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa4d8 16
+D 0xa528 0xa578 cosa_0_3_2  SIND, cosa 3, dibujo 2: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa528 16
+D 0xa578 0xa5c8 cosa_0_3_3  SIND, cosa 3, dibujo 3: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa578 16
+D 0xa5c8 0xa668 cosa_1_0_0  MOSUL, cosa 0, dibujo 0: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xa5c8 16
+D 0xa668 0xa708 cosa_1_0_1  MOSUL, cosa 0, dibujo 1: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xa668 16
+D 0xa708 0xa758 cosa_1_1_0  MOSUL, cosa 1, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa708 16
+D 0xa758 0xa7a8 cosa_1_1_1  MOSUL, cosa 1, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa758 16
+D 0xa7a8 0xa7f8 cosa_1_2_0  MOSUL, cosa 2, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa7a8 16
+D 0xa7f8 0xa848 cosa_1_2_1  MOSUL, cosa 2, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa7f8 16
+D 0xa848 0xa898 cosa_1_3_0  MOSUL, cosa 3, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa848 16
+D 0xa898 0xa8e8 cosa_1_3_1  MOSUL, cosa 3, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa898 16
+D 0xa8e8 0xa938 cosa_1_5_0  MOSUL, cosa 5, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa8e8 16
+D 0xa938 0xa988 cosa_1_5_1  MOSUL, cosa 5, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa938 16
+D 0xa988 0xa9d8 cosa_1_5_2  MOSUL, cosa 5, dibujo 2: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa988 16
+D 0xa9d8 0xaa28 cosa_1_5_3  MOSUL, cosa 5, dibujo 3: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa9d8 16
+D 0xaa28 0xaa78 cosa_1_5_4  MOSUL, cosa 5, dibujo 4: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xaa28 16
+D 0xaa78 0xaac8 cosa_2_2_0  SHABA, cosa 2, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xaa78 16
+D 0xaac8 0xab18 cosa_2_2_2  SHABA, cosa 2, dibujo 2: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xaac8 16
+D 0xab18 0xab68 cosa_2_2_1  SHABA, cosa 2, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xab18 16
+D 0xab68 0xabb8 cosa_2_4_0  SHABA, cosa 4, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xab68 16
+D 0xabb8 0xac08 cosa_2_4_1  SHABA, cosa 4, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xabb8 16
+D 0xac08 0xaca8 cosa_2_0_0  SHABA, cosa 0, dibujo 0: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xac08 16
+D 0xaca8 0xad48 cosa_2_0_1  SHABA, cosa 0, dibujo 1: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xaca8 16
+D 0xad48 0xad98 cosa_2_3_0  SHABA, cosa 3, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xad48 16
+D 0xad98 0xade8 cosa_2_3_1  SHABA, cosa 3, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xad98 16
+D 0xade8 0xae38 cosa_2_3_2  SHABA, cosa 3, dibujo 2: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xade8 16
+D 0xae38 0xae88 cosa_2_3_3  SHABA, cosa 3, dibujo 3: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xae38 16
+D 0xae88 0xaed8 cosa_2_1_0  SHABA, cosa 1, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xae88 16
+D 0xaed8 0xaf28 cosa_2_1_1  SHABA, cosa 1, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xaed8 16
+D 0xaf28 0xaf78 figura_suelta_1  Sin uso: otro dibujo de caracol, delante de los de ALMATA
+F 0xaf28 16
+D 0xaf78 0xafc8 cosa_3_1_0  ALMATA, cosa 1, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xaf78 16
+D 0xafc8 0xb018 cosa_3_1_1  ALMATA, cosa 1, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xafc8 16
+D 0xb018 0xb0b8 cosa_3_0_0  ALMATA, cosa 0, dibujo 0: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xb018 16
+D 0xb0b8 0xb158 cosa_3_0_1  ALMATA, cosa 0, dibujo 1: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xb0b8 16
+D 0xb158 0xb1a8 cosa_3_3_0  ALMATA, cosa 3, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb158 16
+D 0xb1a8 0xb1f8 cosa_3_3_1  ALMATA, cosa 3, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb1a8 16
+D 0xb1f8 0xb248 cosa_3_3_2  ALMATA, cosa 3, dibujo 2: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb1f8 16
+D 0xb248 0xb298 cosa_3_3_3  ALMATA, cosa 3, dibujo 3: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb248 16
+D 0xb298 0xb2e8 cosa_3_5_0  ALMATA, cosa 5, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb298 16
+D 0xb2e8 0xb338 cosa_3_5_1  ALMATA, cosa 5, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb2e8 16
+D 0xb338 0xb388 cosa_3_5_2  ALMATA, cosa 5, dibujo 2: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb338 16
+D 0xb388 0xb3d8 cosa_3_5_3  ALMATA, cosa 5, dibujo 3: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb388 16
+D 0xb3d8 0xb428 cosa_3_5_4  ALMATA, cosa 5, dibujo 4: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb3d8 16
+D 0xb428 0xb478 cosa_3_2_0  ALMATA, cosa 2, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb428 16
+D 0xb478 0xb4c8 cosa_3_2_1  ALMATA, cosa 2, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb478 16
+D 0xb4c8 0xb518 cosa_3_2_2  ALMATA, cosa 2, dibujo 2: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb4c8 16
+D 0xb518 0xb568 cosa_4_3_0  KANO, cosa 3, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb518 16
+D 0xb568 0xb5b8 cosa_4_3_1  KANO, cosa 3, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb568 16
+D 0xb5b8 0xb658 cosa_4_0_0  KANO, cosa 0, dibujo 0: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xb5b8 16
+D 0xb658 0xb6f8 cosa_4_0_1  KANO, cosa 0, dibujo 1: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xb658 16
+D 0xb6f8 0xb748 cosa_4_2_0  KANO, cosa 2, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb6f8 16
+D 0xb748 0xb798 cosa_4_2_1  KANO, cosa 2, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb748 16
+D 0xb798 0xb7e8 cosa_4_2_2  KANO, cosa 2, dibujo 2: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb798 16
+D 0xb7e8 0xb838 cosa_4_4_0  KANO, cosa 4, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb7e8 16
+D 0xb838 0xb888 cosa_4_4_1  KANO, cosa 4, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb838 16
+D 0xb888 0xb8d8 cosa_4_1_0  KANO, cosa 1, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb888 16
+D 0xb8d8 0xb928 cosa_4_1_1  KANO, cosa 1, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb8d8 16
+D 0xb928 0xb978 cosa_4_1_2  KANO, cosa 1, dibujo 2: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb928 16
+D 0xb978 0xc000 relleno_b0A  Sin uso: restos de la memoria del grabador, casi todo 0x00 y 0xFF alternos
+F 0xb978 16

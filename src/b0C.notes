@@ -1,0 +1,14 @@
+# Banco 0x0C: datos, leidos en 0xA000.
+D 0xa000 0xa10e mapa_sind  Mapa de la etapa 1, SIND, comprimido: 211 columnas de 8 casillas
+D 0xa10e 0xa232 mapa_mosul_1  Sin uso: un mapa de 342 columnas entre el de la etapa 1 y el de la 3
+D 0xa232 0xa7f7 mapa_shaba  Mapa de la etapa 3, SHABA, comprimido: 269 columnas de 8 casillas
+D 0xa7f7 0xa90e mapa_almata  Mapa de la etapa 4, ALMATA, comprimido: 282 columnas de 8 casillas
+D 0xa90e 0xab2b mapa_kano  Mapa de la etapa 5, KANO, comprimido: 252 columnas de 8 casillas
+D 0xab2b 0xad53 mapa_uttar  Mapa de la etapa 6, UTTAR, comprimido: 350 columnas de 8 casillas
+D 0xad53 0xae48 mapa_abeba  Mapa de la etapa 7, ABEBA, comprimido: 312 columnas de 8 casillas
+D 0xae48 0xb0c8 mapa_padan  Mapa de la etapa 8, PADAN, comprimido: 372 columnas de 8 casillas
+D 0xb0c8 0xb1d8 mapa_goby  Mapa de la etapa 9, GOBY, comprimido: 273 columnas de 8 casillas
+D 0xb1d8 0xb39b mapa_kinsha  Mapa de la etapa 10, KINSHA, comprimido: 335 columnas de 8 casillas
+D 0xb39b 0xc000 relleno_b0C  Sin uso: restos de la memoria del grabador, casi todo 0x00 y 0xFF alternos
+F 0xb39b 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

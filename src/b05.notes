@@ -1,0 +1,22 @@
+# Banco 0x05: datos, leidos en 0xA000.
+D 0xa000 0xa431 dibujos_sind  Letras de SIND, TASMAN, ROMA: los dos largos y los dibujos comprimidos
+F 0xa000 w2,16
+D 0xa431 0xa5a7 colores_sind  Sus colores, comprimidos
+D 0xa5a7 0xa9dd dibujos_mosul  Letras de MOSUL, GUJARAT: los dos largos y los dibujos comprimidos
+F 0xa5a7 w2,16
+D 0xa9dd 0xab5b colores_mosul  Sus colores, comprimidos
+D 0xab5b 0xae55 dibujos_shaba  Letras de SHABA, YAOUNDE: los dos largos y los dibujos comprimidos
+F 0xab5b w2,16
+D 0xae55 0xb00a colores_shaba  Sus colores, comprimidos
+D 0xb00a 0xb3ad dibujos_almata  Letras de ALMATA, BEIRA: los dos largos y los dibujos comprimidos
+F 0xb00a w2,16
+D 0xb3ad 0xb5bf colores_almata  Sus colores, comprimidos
+D 0xb5bf 0xb943 dibujos_mifua  Letras de MIFUA: los dos largos y los dibujos comprimidos
+F 0xb5bf w2,16
+D 0xb943 0xb9c0 colores_mifua  Sus colores, comprimidos
+D 0xb9c0 0xbbbe dibujos_kano  Letras de KANO: los dos largos y los dibujos comprimidos
+F 0xb9c0 w2,16
+D 0xbbbe 0xbd59 colores_kano  Sus colores, comprimidos
+D 0xbd59 0xc000 relleno_b05  Sin uso: restos de la memoria del grabador, casi todo 0x00 y 0xFF alternos
+F 0xbd59 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

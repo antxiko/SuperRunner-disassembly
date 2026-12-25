@@ -1,0 +1,120 @@
+# Banco 0x0B: datos, leidos en 0xA000.
+D 0xa000 0xa038 figuras_5_t  Decorado 5 (UTTAR): donde esta cada dibujo de sus cosas; 0, no se usa
+F 0xa000 w4
+D 0xa038 0xa070 figuras_6_t  Decorado 6 (ABEBA): donde esta cada dibujo de sus cosas; 0, no se usa
+F 0xa038 w4
+D 0xa070 0xa0a8 figuras_7_t  Decorado 7 (PADAN): donde esta cada dibujo de sus cosas; 0, no se usa
+F 0xa070 w4
+D 0xa0a8 0xa0e0 figuras_8_t  Decorado 8 (GOBY): donde esta cada dibujo de sus cosas; 0, no se usa
+F 0xa0a8 w4
+D 0xa0e0 0xa118 figuras_9_t  Decorado 9 (KINSHA): donde esta cada dibujo de sus cosas; 0, no se usa
+F 0xa0e0 w4
+D 0xa118 0xa1b8 cosa_5_0_0  UTTAR, cosa 0, dibujo 0: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xa118 16
+D 0xa1b8 0xa258 cosa_5_0_1  UTTAR, cosa 0, dibujo 1: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xa1b8 16
+D 0xa258 0xa2a8 cosa_5_1_0  UTTAR, cosa 1, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa258 16
+D 0xa2a8 0xa2f8 cosa_5_1_1  UTTAR, cosa 1, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa2a8 16
+D 0xa2f8 0xa348 cosa_5_2_0  UTTAR, cosa 2, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa2f8 16
+D 0xa348 0xa398 cosa_5_2_1  UTTAR, cosa 2, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa348 16
+D 0xa398 0xa3e8 cosa_5_3_0  UTTAR, cosa 3, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa398 16
+D 0xa3e8 0xa438 cosa_5_3_1  UTTAR, cosa 3, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa3e8 16
+D 0xa438 0xa488 cosa_5_3_2  UTTAR, cosa 3, dibujo 2: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa438 16
+D 0xa488 0xa4d8 cosa_5_3_3  UTTAR, cosa 3, dibujo 3: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa488 16
+D 0xa4d8 0xa528 cosa_6_1_0  ABEBA, cosa 1, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa4d8 16
+D 0xa528 0xa578 cosa_6_1_1  ABEBA, cosa 1, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa528 16
+D 0xa578 0xa5c8 cosa_6_2_0  ABEBA, cosa 2, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa578 16
+D 0xa5c8 0xa618 cosa_6_2_2  ABEBA, cosa 2, dibujo 2: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa5c8 16
+D 0xa618 0xa668 cosa_6_3_0  ABEBA, cosa 3, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa618 16
+D 0xa668 0xa6b8 cosa_6_3_1  ABEBA, cosa 3, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa668 16
+D 0xa6b8 0xa758 cosa_6_0_0  ABEBA, cosa 0, dibujo 0: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xa6b8 16
+D 0xa758 0xa7f8 cosa_6_0_1  ABEBA, cosa 0, dibujo 1: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xa758 16
+D 0xa7f8 0xa848 cosa_6_5_0  ABEBA, cosa 5, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa7f8 16
+D 0xa848 0xa898 cosa_6_5_1  ABEBA, cosa 5, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa848 16
+D 0xa898 0xa8e8 cosa_6_5_2  ABEBA, cosa 5, dibujo 2: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa898 16
+D 0xa8e8 0xa938 cosa_6_5_3  ABEBA, cosa 5, dibujo 3: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa8e8 16
+D 0xa938 0xa988 cosa_7_2_0  PADAN, cosa 2, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa938 16
+D 0xa988 0xa9d8 cosa_7_2_1  PADAN, cosa 2, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa988 16
+D 0xa9d8 0xaa28 cosa_7_3_0  PADAN, cosa 3, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xa9d8 16
+D 0xaa28 0xaa78 cosa_7_3_1  PADAN, cosa 3, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xaa28 16
+D 0xaa78 0xaac8 cosa_7_1_0  PADAN, cosa 1, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xaa78 16
+D 0xaac8 0xab18 cosa_7_1_1  PADAN, cosa 1, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xaac8 16
+D 0xab18 0xabb8 cosa_7_0_2  PADAN, cosa 0, dibujo 2: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xab18 16
+D 0xabb8 0xac58 cosa_7_0_0  PADAN, cosa 0, dibujo 0: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xabb8 16
+D 0xac58 0xacf8 cosa_7_0_1  PADAN, cosa 0, dibujo 1: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xac58 16
+D 0xacf8 0xad48 cosa_7_4_0  PADAN, cosa 4, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xacf8 16
+D 0xad48 0xad98 cosa_7_4_1  PADAN, cosa 4, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xad48 16
+D 0xad98 0xade8 cosa_8_5_0  GOBY, cosa 5, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xad98 16
+D 0xade8 0xae38 cosa_8_5_1  GOBY, cosa 5, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xade8 16
+D 0xae38 0xae88 cosa_8_1_0  GOBY, cosa 1, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xae38 16
+D 0xae88 0xaed8 cosa_8_1_1  GOBY, cosa 1, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xae88 16
+D 0xaed8 0xaf28 cosa_8_1_2  GOBY, cosa 1, dibujo 2: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xaed8 16
+D 0xaf28 0xaf78 cosa_8_3_0  GOBY, cosa 3, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xaf28 16
+D 0xaf78 0xafc8 figura_suelta_2  Sin uso: otro dibujo de la bota con patin de GOBY
+F 0xaf78 16
+D 0xafc8 0xb068 cosa_8_0_1  GOBY, cosa 0, dibujo 1: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xafc8 16
+D 0xb068 0xb108 cosa_8_0_0  GOBY, cosa 0, dibujo 0: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xb068 16
+D 0xb108 0xb158 cosa_9_2_0  KINSHA, cosa 2, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb108 16
+D 0xb158 0xb1a8 cosa_9_2_2  KINSHA, cosa 2, dibujo 2: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb158 16
+D 0xb1a8 0xb1f8 cosa_9_3_0  KINSHA, cosa 3, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb1a8 16
+D 0xb1f8 0xb248 cosa_9_3_1  KINSHA, cosa 3, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb1f8 16
+D 0xb248 0xb298 cosa_9_3_2  KINSHA, cosa 3, dibujo 2: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb248 16
+D 0xb298 0xb2e8 cosa_9_3_3  KINSHA, cosa 3, dibujo 3: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb298 16
+D 0xb2e8 0xb388 cosa_9_0_0  KINSHA, cosa 0, dibujo 0: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xb2e8 16
+D 0xb388 0xb428 cosa_9_0_1  KINSHA, cosa 0, dibujo 1: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xb388 16
+D 0xb428 0xb4c8 cosa_9_0_2  KINSHA, cosa 0, dibujo 2: 16 x 32 (dibujo, colores por linea y contorno; dos mitades)
+F 0xb428 16
+D 0xb4c8 0xb518 cosa_9_1_0  KINSHA, cosa 1, dibujo 0: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb4c8 16
+D 0xb518 0xb568 cosa_9_1_1  KINSHA, cosa 1, dibujo 1: 16 x 16 (dibujo, colores por linea y contorno)
+F 0xb518 16
+D 0xb568 0xc000 relleno_b0B  Sin uso: restos de la memoria del grabador, casi todo 0x00 y 0xFF alternos
+F 0xb568 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

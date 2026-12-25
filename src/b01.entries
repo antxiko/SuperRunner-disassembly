@@ -1,0 +1,4 @@
+0x7673  # vuelta metida en la pila en b01:764A
+0x7725  # vuelta metida en la pila en b01:7702
+0x6001  # sigue el banco 0: b00:5FFE es un `ld a,(CF19)` partido entre los dos
+0x7da4  # la primera mitad de lo que hay detras

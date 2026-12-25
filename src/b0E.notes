@@ -1,0 +1,962 @@
+# Banco 0x0E: en 0xA000. La presentacion, el titulo y los creditos. Enlazado aparte, con su propia copia de la biblioteca: por eso trae
+# otra vez el arranque del cartucho y rutinas que no llama nadie.
+B 0xA000 ===== LAS TRES ESCENAS =====
+L 0xA000 escena  Segun A: 0 la presentacion, 1 los creditos, 2 el titulo. DE, el contador de cuadros; BC, 0xCF91, la musica pedida; en la pila, 0xCF88, los sonidos pedidos
+C 0xA000 la vuelta
+C 0xA00F la tabla
+L 0xA023 escena_vuelta  Un `ret`
+D 0xA024 0xA02A escenas_t  Las tres
+F 0xA024 w3
+D 0xA02A 0xA04A blancos  La paleta del titulo: negro y quince blancos
+F 0xA02A w8
+D 0xA04A 0xA059 rampa_fuerte  Una rampa de 15 pasos: 7 siete veces y baja
+F 0xA04A 15
+D 0xA059 0xA068 rampa_floja  Otra, que sube y baja
+F 0xA059 15
+D 0xA068 0xA077 rampa_apagada  Y otra, casi todo cero
+F 0xA068 15
+D 0xA077 0xA083 colores_logo_t  Colores de un golpe para el logotipo, y 0xFFFF
+F 0xA077 w6
+D 0xA083 0xA091 pony_txt  "# PONY CANYON" (el # se dibuja como la C de copyright)
+D 0xA091 0xA0A5 push_txt  "PUSH SPACE TO START"
+L 0xA0A5 titulo  El trazo del logotipo, los dos letreros y los colores que corren por el; devuelve 0 si pulsan y 1 si se cansa
+C 0xA0AD la paleta
+C 0xA0CA la lista de puntos del trazo: X e Y
+C 0xA0E3 han pulsado
+C 0xA0FA los colores del 1 al 15, uno por punto
+C 0xA123 musica 4
+C 0xA12D ya no hay mas colores de golpe
+L 0xA147 titulo_colores  Tres rampas que se persiguen: rojo, verde y azul se cambian el papel
+L 0xA1A8 rampas  Junta tres rampas en 15 colores y las hace correr 105 veces por la paleta
+C 0xA1BF la primera, al rojo
+C 0xA1D3 la segunda, al verde
+C 0xA1DA la tercera, al azul
+C 0xA1FA 105 pasos
+C 0xA223 el ultimo color pasa al primero
+C 0xA22E tres cuadros por paso
+C 0xA23A 1: han pulsado
+C 0xA245 2: ha acabado la musica
+L 0xA254 un_color  Los 15 colores iguales durante 60 cuadros
+D 0xA299 0xA2A3 circulo_x  El pincel redondo: donde empieza cada linea
+F 0xA299 10
+D 0xA2A3 0xA2AD circulo_n  Y cuantos puntos mide
+F 0xA2A3 10
+L 0xA2AD pincel  Un circulo de 10 lineas en (A, E), punto a punto, del color C
+D 0xA302 0xA30B presents_txt  "PRESENTS"
+D 0xA30B 0xA31B miki_txt  "MIKI & FUJIWARA"
+D 0xA31B 0xA326 production_txt  "PRODUCTION"
+L 0xA326 presentacion  El emblema de Pony Canyon con PRESENTS, y MIKI & FUJIWARA PRODUCTION: cada una aparece, se queda 255 cuadros y se apaga
+D 0xA3A3 0xA3B5 emblema_t  Donde va cada una de las nueve casillas del emblema
+F 0xA3A3 w3
+D 0xA3B5 0xA3C1 hueco_txt  Once espacios: debajo va el letrero de Pony Canyon
+L 0xA3C1 emblema  El emblema: nueve casillas y, debajo, once letras dibujadas
+L 0xA43C funde_escena  Como b02:9EF0: A = 1, aparece; 0, se apaga
+L 0xA4E2 pantalla_titulo  SCREEN 5 en blanco
+C 0xA51C SCREEN 5
+L 0xA522 pantalla_letras  SCREEN 4 en blanco
+C 0xA541 SCREEN 4
+L 0xA555 espera_a  Hasta que el contador llegue a A
+L 0xA55C texto_4  Como b00:4A49, en SCREEN 4
+L 0xA5CC texto_5  Letras en SCREEN 5: cada punto, dos bytes del color de la linea
+B 0xA69C ===== LOS CREDITOS =====
+L 0xA69C creditos  Diez pantallas de tres lineas; las letras se deforman al entrar y al salir. Al final se queda el emblema, para siempre
+C 0xA6A9 la paleta
+C 0xA6B3 las tablas de la deformacion
+C 0xA6FA diez pantallas
+C 0xA70D 96 bytes por pantalla
+C 0xA752 el sonido del bit 7: las letras llegan
+C 0xA75C 38 pasos cada una
+C 0xA7AE en la mitad se queda quieta
+C 0xA7C3 0xEC4E vale siempre 0: el boton no la adelanta
+L 0xA806 fin  Se queda aqui: para volver a jugar hay que apagar
+L 0xA809 deforma  Pinta las tres lineas del paso A: cada columna de puntos sale de donde dice la tabla
+D 0xA8CE 0xA8F4 seno_t  19 anchos, de 100 a 0
+F 0xA8CE w10
+D 0xA8F4 0xA8F7 tramo_t  En que paso empieza cada linea
+D 0xA8F7 0xA8FD largo_t  Lo que se desplaza cada una
+F 0xA8F7 w3
+D 0xA8FD 0xA930 orden_t  El orden de los anchos: de fuera adentro y vuelta
+F 0xA8FD 19
+L 0xA930 prepara_deforma  Calcula las 19 tablas de 256 columnas y los desplazamientos de las tres lineas
+L 0xAA16 linea_a_puntos  Una linea de texto, a un byte por punto
+D 0xAA83 0xAE43 creditos_txt  Las diez pantallas: 30 lineas de 32 letras
+F 0xAA83 32
+D 0xAE43 0xB08F trazo  El trazo de "Super Runner": 293 parejas X, Y y un 0xFF
+F 0xAE43 16
+L 0xB08F reparte_puntos  Copia los puntos de una linea a las columnas de la tabla
+L 0xB0B6 junta_puntos  De un byte por punto a letras de 8 x 8
+L 0xB103 punto_vdp  Un punto en SCREEN 5 con la orden PSET del V9938: X en HL, Y en DE, color en C
+C 0xB10B R#36
+C 0xB120 R#44
+C 0xB12F PSET
+L 0xB136 espera_vdp_2  Espera a que el VDP acabe la orden
+C 0xB13B bit 0 del registro de estado 2
+L 0xB145 estado_vdp_2  Lee el registro de estado A
+D 0xB153 0xB32B letras  El juego de letras, del espacio a la Z
+F 0xB153 8
+D 0xB32B 0xB44B emblema_dib  Los dibujos del emblema: 36 letras
+F 0xB32B 8
+D 0xB44B 0xB56B emblema_col  Sus colores
+F 0xB44B 8
+D 0xB56B 0xB5C3 rotulo_dib  PONY CANYON, dibujado en once letras
+F 0xB56B 8
+D 0xB5C3 0xB692 paleta_letras  La paleta de las pantallas de letras; detras, sin uso
+F 0xB5C3 w8
+B 0xB692 ===== LA BIBLIOTECA, OTRA VEZ =====
+L 0xB692 pon_c_2  Como b00:4D4C
+L 0xB6A4 pon_bc_2  Como b00:4D5E
+L 0xB6C3 colores_4_2  Como b00:4D7D (nadie la llama)
+L 0xB6EC pon_casilla_2  Como b00:4DA6
+L 0xB73F colores_c_2  C colores seguidos desde el E
+L 0xB751 color_2  Como b00:4E0B
+L 0xB762 letras_tercios_2  Como b00:4E1C (nadie la llama)
+L 0xB79D descomprime_vram_2  Como b00:4E57 (nadie la llama)
+L 0xB7CF al_reves_2  Como b00:4E89 (nadie la llama)
+L 0xB7D9 copia_2  `ldir`
+L 0xB7DC copia_atras_2  `lddr`
+L 0xB7DF dos_2  Como b00:4E99 (nadie la llama)
+D 0xB7E6 0xB7F6 cabecera_2  Otra cabecera "AB" de cartucho, con INIT = 0xB7F6: la del modulo comun, que aqui no pinta nada
+F 0xB7E6 2,w4,6
+L 0xB7F6 arranque_2  El arranque enlazado otra vez; al acabar saltaria a 0x0000 (nadie la llama)
+L 0xB7FD arranque_2c  Sigue
+L 0xB803 prepara_2  Como b00:401D, con los registros 0x6800, 0x7000 y 0x7800 del mapper (nadie la llama)
+C 0xB83D el mismo codigo que b00:4057: aqui tambien ASCII de 8 KB
+L 0xB84A espera_vdp_3  Como b00:4064
+L 0xB84D pon_colores_2  Como b00:4067
+L 0xB864 pon_colores_solo_2  Como b00:407E (nadie la llama)
+L 0xB878 vacia_pantalla_2  Como b00:4092
+L 0xB89E lee_byte_2  Como b00:40B8 (nadie la llama)
+L 0xB8AC pon_byte_2  Como b00:40C6
+L 0xB8BD llena_2  Como b00:40D7
+L 0xB8D4 copia_a_vram_2  Como b00:40EE (nadie la llama)
+L 0xB8EC copia_de_vram_2  Como b00:4106 (nadie la llama)
+L 0xB902 mando_2  Como b00:411C (nadie la llama)
+L 0xB916 mando_cualquiera_2  Como b00:4130 (nadie la llama)
+L 0xB924 boton_2b  Como b00:413E
+L 0xB938 boton_cualquiera_2  Como b00:4152 (nadie la llama)
+L 0xB946 calla_psg_2  Como b00:4160 (nadie la llama)
+L 0xB953 inicia_psg_2  Como b00:416D (nadie la llama)
+L 0xB957 psg_2  Como b00:4171 (nadie la llama)
+L 0xB95B lee_psg_2  Como b00:4175 (nadie la llama)
+L 0xB95F psg_pon_y_lee_2  Como b00:4179 (nadie la llama)
+L 0xB96C fila_teclas_2  Como b00:4186 (nadie la llama)
+L 0xB970 tecla_pulsada_2  Como b00:418A (nadie la llama)
+D 0xB97C 0xB97D nada_3  Un `ret` detras de un salto
+L 0xB97D nada_4  Otro
+L 0xB97E gancho_2  Como b00:4198, con la llamada sin enlazar: a 0x0000 (nadie la llama)
+L 0xB982 abre_int_2  `ei` (nadie la llama)
+L 0xB984 cierra_int_2  `di` (nadie la llama)
+L 0xB986 color_suelto_2  Como b00:41A0 (nadie la llama)
+L 0xB995 registro_vdp_2  Como b00:41AF
+L 0xB99F pon_modo_2  CHGMOD
+L 0xB9A3 banco_casa_2  Como b00:41BD (nadie la llama)
+L 0xB9AC bancos_14_15_2  Como b00:41C6 (nadie la llama)
+L 0xB9B6 banco_y_casa_2  Como b00:41D0 (nadie la llama)
+L 0xB9BF llena_ram_2  Como b01:6C50
+L 0xB9C9 entre_hl_2  Como b02:9DF6
+L 0xB9D6 divide_signo  HL entre DE, con signo
+L 0xB9F1 sin_signo  HL en positivo
+L 0xB9F4 cambia_signo  HL cambiado de signo
+L 0xB9FC divide_2  Como b02:9E22
+L 0xBA22 multiplica_2  Como b02:9E48
+L 0xBA36 de_la_pila_10  El parametro de 10 bytes mas arriba
+L 0xBA3C de_la_pila_6b  El de 6
+L 0xBA42 de_la_pila_4b  El de 4
+L 0xBA48 de_la_pila_nb  Como b02:9E6E (nadie la llama)
+D 0xBA55 0xC000 vacio_b0E  Ceros: sin uso
+C 0xA018 el quinto parametro
+C 0xA0A7 SCREEN 5
+C 0xA0D7 0xFF: el trazo entero
+C 0xA0E8 la Y
+C 0xA0F3 un punto del trazo
+C 0xA0FF vuelve al color 1
+C 0xA13C un golpe de color
+C 0xA141 nadie ha pulsado
+C 0xA15C un orden de los colores
+C 0xA178 otro
+C 0xA18E y el tercero
+C 0xA1A2 se apaga
+C 0xA1A6 1 pasa a 0 y 2 a 1
+C 0xA1DB verde y azul no se pisan
+C 0xA1FF el contador, a cero
+C 0xA204 el siguiente cuadro
+C 0xA213 los quince de golpe
+C 0xA230 aun no
+C 0xA236 han pulsado
+C 0xA242 la musica sigue
+C 0xA24F otro paso
+C 0xA25A los quince
+C 0xA272 que empiece el cuadro
+C 0xA27F los quince de golpe
+C 0xA288 ha pasado un segundo
+C 0xA291 nadie ha pulsado
+C 0xA2BA de abajo arriba
+C 0xA2C1 hechas las diez
+C 0xA2CC donde empieza la linea
+C 0xA2F6 un punto
+C 0xA2FB otro
+C 0xA327 SCREEN 4
+C 0xA333 la paleta
+C 0xA339 apagada
+C 0xA349 PRESENTS
+C 0xA351 aparece
+C 0xA358 255 cuadros
+C 0xA35E y se apaga
+C 0xA365 un segundo
+C 0xA370 borra los dibujos
+C 0xA37D MIKI & FUJIWARA
+C 0xA38B PRODUCTION
+C 0xA393 aparece
+C 0xA39F y se apaga
+C 0xA3C9 sin nombres
+C 0xA3D5 el emblema, al segundo tercio
+C 0xA3DE y al tercero
+C 0xA3E7 los colores
+C 0xA3FF nueve casillas
+C 0xA419 cuatro letras cada una
+C 0xA42B el sitio del letrero
+C 0xA438 y sus dibujos, encima
+C 0xA465 tres cuadros por paso
+C 0xA46D los dieciseis
+C 0xA4BB el color rebajado
+C 0xA4C8 apagandose
+C 0xA4DE faltan pasos
+C 0xA4E8 blanco sobre negro
+C 0xA4F9 R#4
+C 0xA500 pantalla encendida
+C 0xA511 32 KB a cero
+C 0xA519 y todo negro
+C 0xA530 32 KB a cero
+C 0xA539 blanco sobre negro
+C 0xA54A R#4
+C 0xA551 pantalla encendida
+C 0xA558 aun no
+C 0xA57B la tabla de nombres
+C 0xA58B fin
+C 0xA5A0 la letra
+C 0xA5B3 sus colores
+C 0xA5BB su nombre
+C 0xA5E4 128 bytes por linea
+C 0xA5F0 los tres bits altos de la direccion
+C 0xA604 fin
+C 0xA61C ocho lineas
+C 0xA629 cada linea, un color mas
+C 0xA643 el punto par, apagado
+C 0xA656 el impar, apagado
+C 0xA65F el color, en el nibble alto
+C 0xA677 cuatro bytes: ocho puntos
+C 0xA67B la linea siguiente
+C 0xA6AD 32 bytes
+C 0xA6CA 16 KB a cero
+C 0xA6D5 y SCREEN 2
+C 0xA6E5 blanco sobre negro
+C 0xA6F5 musica 9
+C 0xA6FC hechas las diez
+C 0xA71F la primera linea
+C 0xA737 la segunda
+C 0xA74F la tercera
+C 0xA757 lo pide
+C 0xA75E hechos los 38 pasos
+C 0xA772 las tres lineas, en blanco
+C 0xA77D el paso
+C 0xA789 la primera, a la VRAM
+C 0xA795 la segunda
+C 0xA7A1 y la tercera
+C 0xA7AA tres cuadros por paso
+C 0xA7B9 hasta 255 cuadros
+C 0xA7C0 nadie ha pulsado
+C 0xA7CB el mismo sonido: las letras se van
+C 0xA7D1 el paso siguiente
+C 0xA7DB la pantalla siguiente
+C 0xA7ED medio segundo
+C 0xA7F3 se apaga
+C 0xA7FD el emblema
+C 0xA803 y aparece
+C 0xA818 la segunda mitad, al reves
+C 0xA82A las tres
+C 0xA871 los puntos, a su columna
+C 0xA883 no hay ninguno
+C 0xA889 busca el primero encendido
+C 0xA8B9 solo la parte con letras
+C 0xA933 diecinueve
+C 0xA95A 256 columnas
+C 0xA95F la columna, por el ancho
+C 0xA966 entre cien, redondeando
+C 0xA969 a la tabla
+C 0xA985 las tres
+C 0xA9C5 26 pasos cada una
+C 0xA9F3 lo que se corre
+C 0xA9FD entre cien, con signo
+C 0xAA00 mas la mitad de la pantalla
+C 0xAA2C fin
+C 0xAA41 los ocho puntos de la linea
+C 0xAA50 apagado
+C 0xAA54 encendido, en el bit de su linea
+C 0xAA6A otra linea
+C 0xAA6E la letra siguiente
+C 0xB08F la tabla en BC' y los puntos en DE'
+C 0xB096 ninguno
+C 0xB0A1 apagada
+C 0xB0A9 su columna nueva
+C 0xB0AA junto a lo que ya haya
+C 0xB0AE otra columna
+C 0xB0B8 redondea a letras enteras
+C 0xB0C1 un 1 que avisa cuando han entrado ocho
+C 0xB0C9 cada bit, a su linea
+C 0xB0E3 aun no van ocho
+C 0xB0E6 las ocho lineas de la letra
+C 0xB0FF otra letra
+C 0xB104 que acabe la orden de antes
+C 0xB10F R#17: a partir del 36, seguidos
+C 0xB116 R#36 y R#37: X
+C 0xB11A R#38 y R#39: Y
+C 0xB12A el color
+C 0xB132 y a pintar
+C 0xB13D sigue ocupado
+C 0xB141 vuelve al registro de estado 0
+C 0xB14B R#15: que registro se lee
+C 0xB7F7 la pila
+C 0xB823 la pagina 2, a la ranura del cartucho
+C 0xB9E3 divide en positivo
+C 0xB9E7 el signo del resultado
+C 0xB9EC y el del resto
+C 0xBA0B cabe
+C 0xBA1E otro bit
+C 0xBA2D este bit no suma
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0xa004 A, a 16 bits
+C 0xa007 por 2
+C 0xa00b 0xD200 la musica
+C 0xa013 la palabra a la que apunta
+C 0xa017 se guarda el segundo parametro
+C 0xa01d 0xD200 la musica
+C 0xa0a6 se guarda el segundo parametro
+C 0xa0b1 0xD244 la musica
+C 0xa0b4 0xD202 la paleta
+C 0xa0b7 blancos: La paleta del titulo
+C 0xa0ba copia_2: `ldir`
+C 0xa0be 1: 0 se apaga, 1 aparece
+C 0xa0c1 0xD242 el contador de cuadros
+C 0xa0c5 funde_escena: Como b02
+C 0xa0d0 0xD246 por donde va el trazo
+C 0xa0d3 0xD248 X
+C 0xa0db boton_2b: Como b00
+C 0xa0df 0?
+C 0xa0ef 0xD248 X
+C 0xa0f6 recupera A de la pila
+C 0xa108 linea 22
+C 0xa10a columna 10
+C 0xa10c pony_txt: "# PONY CANYON"
+C 0xa10f texto_5: Letras en SCREEN 5
+C 0xa116 linea 24
+C 0xa118 columna 7
+C 0xa11a push_txt: "PUSH SPACE TO START"
+C 0xa11d texto_5: Letras en SCREEN 5
+C 0xa12a dos bytes mas alla
+C 0xa12e titulo_colores: Tres rampas que se persiguen
+C 0xa133 0xD242 el contador de cuadros
+C 0xa138 la palabra a la que apunta
+C 0xa140 0?
+C 0xa147 0xD244 la musica
+C 0xa14c 0xD242 el contador de cuadros
+C 0xa150 rampa_apagada: Y otra, casi todo cero
+C 0xa153 rampa_floja: Otra, que sube y baja
+C 0xa156 0xD242 el contador de cuadros
+C 0xa159 rampa_fuerte: Una rampa de 15 pasos
+C 0xa15f quita los parametros de la pila
+C 0xa163 0xD242 el contador de cuadros
+C 0xa167 0?
+C 0xa16b se guarda el segundo parametro
+C 0xa16e se guarda el segundo parametro
+C 0xa16f rampa_floja: Otra, que sube y baja
+C 0xa172 rampa_fuerte: Una rampa de 15 pasos
+C 0xa175 rampa_apagada: Y otra, casi todo cero
+C 0xa17b quita los parametros de la pila
+C 0xa17f 0?
+C 0xa184 se guarda el segundo parametro
+C 0xa185 rampa_fuerte: Una rampa de 15 pasos
+C 0xa188 rampa_apagada: Y otra, casi todo cero
+C 0xa18b rampa_floja: Otra, que sube y baja
+C 0xa191 quita los parametros de la pila
+C 0xa193 0?
+C 0xa194 titulo_colores: Tres rampas que se persiguen
+C 0xa199 0xD244 la musica
+C 0xa19d 0xD242 el contador de cuadros
+C 0xa1a1 0: 0 se apaga, 1 aparece
+C 0xa1ab 0xD24B rampa roja
+C 0xa1b0 0xD249 rampa verde
+C 0xa1b6 menos de 16?
+C 0xa1bb 0xD24D paso
+C 0xa1c0 por 16
+C 0xa1c5 0xD24B rampa roja
+C 0xa1c9 0xD24B rampa roja
+C 0xa1cf 0xD249 rampa verde
+C 0xa1d4 0xD249 rampa verde
+C 0xa1d7 A, a 16 bits
+C 0xa1e0 0xD24D paso
+C 0xa1e6 A, a 16 bits
+C 0xa1e9 por 2: la tabla es de palabras
+C 0xa1ea 0xD202 la paleta
+C 0xa1ee guarda la palabra
+C 0xa1f7 0xD24D paso
+C 0xa208 0?
+C 0xa210 0xD202 la paleta
+C 0xa216 0xD220 el color 15
+C 0xa21d 0xD221 la paleta
+C 0xa220 0xD21F la paleta
+C 0xa227 0xD204 el color 1
+C 0xa22a de_la_pila_4b: El de 4
+C 0xa233 boton_2b: Como b00
+C 0xa23d de_la_pila_6b: El de 6
+C 0xa241 0?
+C 0xa248 0xD24D paso
+C 0xa24c 0xD24D paso
+C 0xa252 devuelve 0
+C 0xa256 se guarda el segundo parametro
+C 0xa258 menos de 16?
+C 0xa260 A, a 16 bits
+C 0xa263 por 2: la tabla es de palabras
+C 0xa264 0xD202 la paleta
+C 0xa268 guarda la palabra
+C 0xa273 0?
+C 0xa279 se guarda el segundo parametro
+C 0xa27c 0xD202 la paleta
+C 0xa286 menos de 60?
+C 0xa28b se guarda el segundo parametro
+C 0xa28c boton_2b: Como b00
+C 0xa290 0?
+C 0xa294 devuelve 0x1
+C 0xa297 devuelve 0
+C 0xa2ad 0xD250 color
+C 0xa2b1 0xD24F Y
+C 0xa2b5 0xD24E X
+C 0xa2bc 0xD251 linea del pincel
+C 0xa2c5 circulo_x: El pincel redondo
+C 0xa2c9 0xD24E X
+C 0xa2cd 0xD252 X
+C 0xa2d4 circulo_n: Y cuantos puntos mide
+C 0xa2da 0xD250 color
+C 0xa2dd A, a 16 bits
+C 0xa2e0 0xD24F Y
+C 0xa2e3 0xD251 linea del pincel
+C 0xa2eb 0xD252 X
+C 0xa2ef 0xD252 X
+C 0xa2f3 A, a 16 bits
+C 0xa2fa 1?
+C 0xa32d 0xD202 la paleta
+C 0xa330 paleta_letras: La paleta de las pantallas de letras
+C 0xa337 0: 0 se apaga, 1 aparece
+C 0xa338 se guarda el segundo parametro
+C 0xa33c emblema: El emblema
+C 0xa33f blanco sobre negro
+C 0xa342 linea 17
+C 0xa344 columna 12
+C 0xa346 presents_txt: "PRESENTS"
+C 0xa34e 1: 0 se apaga, 1 aparece
+C 0xa350 se guarda el segundo parametro
+C 0xa355 255 cuadros
+C 0xa357 se guarda el segundo parametro
+C 0xa35c 0: 0 se apaga, 1 aparece
+C 0xa35d se guarda el segundo parametro
+C 0xa362 60 cuadros
+C 0xa364 se guarda el segundo parametro
+C 0xa368 con 0x00
+C 0xa36a 0x2000 bytes
+C 0xa36d en 0x0000
+C 0xa373 blanco sobre negro
+C 0xa376 linea 10
+C 0xa378 columna 8
+C 0xa37a miki_txt: "MIKI & FUJIWARA"
+C 0xa381 blanco sobre negro
+C 0xa384 linea 12
+C 0xa386 columna 10
+C 0xa388 production_txt: "PRODUCTION"
+C 0xa390 1: 0 se apaga, 1 aparece
+C 0xa392 se guarda el segundo parametro
+C 0xa397 255 cuadros
+C 0xa399 se guarda el segundo parametro
+C 0xa39a espera_a: Hasta que el contador llegue a A
+C 0xa39e 0: 0 se apaga, 1 aparece
+C 0xa3c1 con 0x00
+C 0xa3c3 0x0300 bytes
+C 0xa3c6 en 0x1800
+C 0xa3cc 0x0120 bytes
+C 0xa3cf a la VRAM 0x0A00
+C 0xa3d2 emblema_dib: Los dibujos del emblema
+C 0xa3d8 0x0120 bytes
+C 0xa3db a la VRAM 0x1200
+C 0xa3e1 pon_bc_2: Como b00
+C 0xa3e4 0x0120 bytes
+C 0xa3ea emblema_col: Sus colores
+C 0xa3ed pon_bc_2: Como b00
+C 0xa3f0 0x0120 bytes
+C 0xa3f3 a la VRAM 0x3200
+C 0xa3f6 emblema_col: Sus colores
+C 0xa3f9 pon_bc_2: Como b00
+C 0xa3fd menos de 9?
+C 0xa402 A, a 16 bits
+C 0xa405 por 2: la tabla es de palabras
+C 0xa406 emblema_t: Donde va cada una de las nueve casillas del emblema
+C 0xa40a la palabra a la que apunta
+C 0xa414 por 4
+C 0xa421 blanco sobre negro
+C 0xa424 linea 14
+C 0xa426 columna 11
+C 0xa428 hueco_txt: Once espacios
+C 0xa42f 0x0058 bytes
+C 0xa432 a la VRAM 0x0E58
+C 0xa435 rotulo_dib: PONY CANYON, dibujado en once letras
+C 0xa43e 0xD254 el contador de cuadros
+C 0xa443 L es 0?
+C 0xa448 si se cumple, 0x0000
+C 0xa44e si no, 0x000f
+C 0xa452 0xD256 tope de cada color
+C 0xa45a 0xD253 aparece o se apaga
+C 0xa45f 0xD254 el contador de cuadros
+C 0xa463 menos de 3?
+C 0xa46b menos de 16?
+C 0xa470 A, a 16 bits
+C 0xa473 por 2: la tabla es de palabras
+C 0xa474 0xD202 la paleta
+C 0xa479 la palabra a la que apunta
+C 0xa47f 0xD256 tope de cada color
+C 0xa487 se guarda el segundo parametro
+C 0xa49a entre 16
+C 0xa4ab por 16
+C 0xa4c3 0xD253 aparece o se apaga
+C 0xa4c6 L es 0?
+C 0xa4cb 0xD256 tope de cada color
+C 0xa4cf 0xD256 tope de cada color
+C 0xa4d5 0xD256 tope de cada color
+C 0xa4d9 0xD256 tope de cada color
+C 0xa4dd 1?
+C 0xa4ed vacia_pantalla_2: Como b00
+C 0xa4f0 SCREEN 4
+C 0xa4f2 pon_modo_2: CHGMOD
+C 0xa4f5 R#0
+C 0xa4f7 = 0x04
+C 0xa4fc R#1
+C 0xa4fe = 0xE2
+C 0xa503 R#14
+C 0xa505 = 0x00
+C 0xa506 registro_vdp_2: Como b00
+C 0xa509 con 0x00
+C 0xa50b la rutina pelota_2
+C 0xa50e en 0x0000
+C 0xa51e pon_modo_2: CHGMOD
+C 0xa522 R#14
+C 0xa524 = 0x00
+C 0xa525 registro_vdp_2: Como b00
+C 0xa528 con 0x00
+C 0xa52a la rutina pelota_2
+C 0xa52d en 0x0000
+C 0xa53e vacia_pantalla_2: Como b00
+C 0xa543 pon_modo_2: CHGMOD
+C 0xa546 R#0
+C 0xa548 = 0x04
+C 0xa54d R#1
+C 0xa54f = 0xE2
+C 0xa55e 0xD257 texto
+C 0xa562 por 8
+C 0xa565 A, a 16 bits
+C 0xa572 A, a 16 bits
+C 0xa575 por 32
+C 0xa57f 0xD25B su nombre
+C 0xa582 0xD257 texto
+C 0xa587 0xD257 texto
+C 0xa58e A, a 16 bits
+C 0xa591 por 8
+C 0xa594 letras: El juego de letras, del espacio a la Z
+C 0xa59b 0xD259 letra en la VRAM
+C 0xa59f se guarda el segundo parametro
+C 0xa5a3 el parametro de la pila, 0x0004
+C 0xa5a8 0xD259 letra en la VRAM
+C 0xa5b0 0x0008 bytes
+C 0xa5b6 0xD25B su nombre
+C 0xa5c0 0xD25B su nombre
+C 0xa5cc 0xD25D texto
+C 0xa5d3 0xD25D texto
+C 0xa5d6 0xD25D texto
+C 0xa5d9 por 4
+C 0xa5db A, a 16 bits
+C 0xa5ea entre_hl_2: Como b02
+C 0xa5ee R#14
+C 0xa5fb 0xD25D texto
+C 0xa600 0xD25D texto
+C 0xa603 0?
+C 0xa609 0xD262 en la VRAM
+C 0xa60e A, a 16 bits
+C 0xa611 por 8
+C 0xa614 letras: El juego de letras, del espacio a la Z
+C 0xa619 se guarda el segundo parametro
+C 0xa61a menos de 8?
+C 0xa620 por 2
+C 0xa621 0xD260 letra
+C 0xa624 el parametro de la pila, 0x000a
+C 0xa62c el parametro de la pila, 0x0007
+C 0xa634 L es 0?
+C 0xa63a 0xD260 letra
+C 0xa63e 0xD260 letra
+C 0xa646 0xD25F color de la linea
+C 0xa64f por 2
+C 0xa651 0xD260 letra
+C 0xa65b 0xD25F color de la linea
+C 0xa65e por 16
+C 0xa665 por 2
+C 0xa66b 0xD262 en la VRAM
+C 0xa673 el parametro de la pila, 0x0006
+C 0xa67f 0xD262 en la VRAM
+C 0xa684 0xD260 letra
+C 0xa693 R#14
+C 0xa695 = 0x00
+C 0xa696 registro_vdp_2: Como b00
+C 0xa699 quita los parametros de la pila
+C 0xa69f 0xEC4A los sonidos pedidos, 0xCF88
+C 0xa6a3 0xEC48 el contador de cuadros
+C 0xa6aa 0xD202 la paleta
+C 0xa6b0 copia_2: `ldir`
+C 0xa6b7 0xEC4E siempre 0
+C 0xa6bc R#14
+C 0xa6be = 0x00
+C 0xa6bf registro_vdp_2: Como b00
+C 0xa6c2 con 0x00
+C 0xa6c4 cabecera: Cabecera del cartucho
+C 0xa6c7 en 0x0000
+C 0xa6cd R#14
+C 0xa6cf = 0x00
+C 0xa6d0 registro_vdp_2: Como b00
+C 0xa6d8 SCREEN 4
+C 0xa6da pon_modo_2: CHGMOD
+C 0xa6dd con 0xF1
+C 0xa6df 0x1800 bytes
+C 0xa6e2 en 0x2000
+C 0xa6ec paleta_letras: La paleta de las pantallas de letras
+C 0xa6ef colores_c_2: C colores seguidos desde el E
+C 0xa6f7 0xEC4D pantalla
+C 0xa704 0xD264 la primera linea, a puntos
+C 0xa708 llena_ram_2: Como b01
+C 0xa70e por 2
+C 0xa710 A, a 16 bits
+C 0xa713 por 32
+C 0xa718 creditos_txt: Las diez pantallas
+C 0xa71c 0xD264 la primera linea, a puntos
+C 0xa725 por 2
+C 0xa728 A, a 16 bits
+C 0xa72b por 32
+C 0xa730 creditos_txt: Las diez pantallas
+C 0xa734 0xD364 la segunda
+C 0xa73c por 2
+C 0xa740 A, a 16 bits
+C 0xa743 por 32
+C 0xa748 creditos_txt: Las diez pantallas
+C 0xa74c 0xD464 la tercera
+C 0xa754 0xEC4A los sonidos pedidos, 0xCF88
+C 0xa759 0xEC4C paso
+C 0xa763 0xEC48 el contador de cuadros
+C 0xa76c 0xEC48 el contador de cuadros
+C 0xa76f 0xD564 la linea deformada
+C 0xa776 0xD264 la primera linea, a puntos
+C 0xa779 0xD564 la linea deformada
+C 0xa780 0x0100 bytes
+C 0xa783 a la VRAM 0x0800
+C 0xa786 0xD564 la linea deformada
+C 0xa78c 0x0100 bytes
+C 0xa78f a la VRAM 0x0A00
+C 0xa792 0xD664 la segunda
+C 0xa798 0x0100 bytes
+C 0xa79b a la VRAM 0x0C00
+C 0xa79e 0xD764 la tercera
+C 0xa7a4 0xEC48 el contador de cuadros
+C 0xa7a8 menos de 3?
+C 0xa7b3 0xEC48 el contador de cuadros
+C 0xa7b7 menos de 255?
+C 0xa7bc boton_2b: Como b00
+C 0xa7bf 0?
+C 0xa7c6 0?
+C 0xa7cd 0xEC4A los sonidos pedidos, 0xCF88
+C 0xa7d5 0xEC4C paso
+C 0xa7df 0xEC4D pantalla
+C 0xa7e5 0xEC48 el contador de cuadros
+C 0xa7ea 30 cuadros
+C 0xa7f1 0: 0 se apaga, 1 aparece
+C 0xa7f2 se guarda el segundo parametro
+C 0xa7f7 30 cuadros
+C 0xa7f9 se guarda el segundo parametro
+C 0xa7fa espera_a: Hasta que el contador llegue a A
+C 0xa801 1: 0 se apaga, 1 aparece
+C 0xa806 fin: Se queda aqui
+C 0xa80b 0xEC4F paso
+C 0xa811 0xEC52 a donde
+C 0xa816 menos de 19?
+C 0xa823 0xEC54 tabla
+C 0xa828 menos de 3?
+C 0xa82b 0xEC50 linea a puntos
+C 0xa82e A, a 16 bits
+C 0xa831 por 4
+C 0xa835 por 2
+C 0xa838 por 8
+C 0xa83d 0xEB64 los desplazamientos
+C 0xa843 0xEC4F paso
+C 0xa848 por 2
+C 0xa84a la palabra a la que apunta
+C 0xa84f 0xEC52 a donde
+C 0xa855 0xEC52 a donde
+C 0xa85c se guarda el segundo parametro
+C 0xa85d 0xEC54 tabla
+C 0xa864 0xD864 las 19 tablas
+C 0xa86a 0xEC50 linea a puntos
+C 0xa86e 0xEC50 linea a puntos
+C 0xa87c son la misma ficha?
+C 0xa888 0?
+C 0xa88c 0xEC52 a donde
+C 0xa890 resta de 16 bits
+C 0xa89f 0xEC55 resto
+C 0xa8a4 resta de 16 bits
+C 0xa8aa resta de 16 bits
+C 0xa8b0 se guarda el segundo parametro
+C 0xa8b2 0xEC55 resto
+C 0xa8be 0xEC52 a donde
+C 0xa8c4 0xEC52 a donde
+C 0xa8c7 0xEC50 linea a puntos
+C 0xa931 menos de 19?
+C 0xa93a se guarda el segundo parametro
+C 0xa93e 0xD864 las 19 tablas
+C 0xa942 0xEC57 la tabla
+C 0xa94a A, a 16 bits
+C 0xa94d por 2: la tabla es de palabras
+C 0xa94e seno_t: 19 anchos, de 100 a 0
+C 0xa952 la palabra a la que apunta
+C 0xa958 menos de 1?
+C 0xa95e se guarda el segundo parametro
+C 0xa96d 0xEC57 la tabla
+C 0xa972 0xEC57 la tabla
+C 0xa983 menos de 3?
+C 0xa989 0xEC56 linea
+C 0xa98d tramo_t: En que paso empieza cada linea
+C 0xa992 0xEC59 primer paso
+C 0xa996 0xEC56 linea
+C 0xa99c por 2: la tabla es de palabras
+C 0xa99d largo_t: Lo que se desplaza cada una
+C 0xa9a1 la palabra a la que apunta
+C 0xa9a5 0xEC5A largo
+C 0xa9ab por 4
+C 0xa9af por 2
+C 0xa9b2 por 8
+C 0xa9b7 0xEB64 los desplazamientos
+C 0xa9bd 0xEC59 primer paso
+C 0xa9c8 0xEC5C los desplazamientos
+C 0xa9cb A, a 16 bits
+C 0xa9ce orden_t: El orden de los anchos
+C 0xa9d5 por 2: la tabla es de palabras
+C 0xa9d6 seno_t: 19 anchos, de 100 a 0
+C 0xa9da la palabra a la que apunta
+C 0xa9de menos de 19?
+C 0xa9e3 0xEC5A largo
+C 0xa9e6 cambia de signo
+C 0xa9f0 0xEC5A largo
+C 0xaa05 0xEC5C los desplazamientos
+C 0xaa08 guarda la palabra
+C 0xaa16 0xEC5E texto
+C 0xaa1d 0xEC60 puntos
+C 0xaa20 se guarda el segundo parametro
+C 0xaa22 0xEC5E texto
+C 0xaa27 0xEC5E texto
+C 0xaa2b 0?
+C 0xaa32 A, a 16 bits
+C 0xaa35 por 8
+C 0xaa38 letras: El juego de letras, del espacio a la Z
+C 0xaa44 0xEC62 puntos
+C 0xaa4b 0xEC62 puntos
+C 0xaa58 entre 2
+C 0xaa5d e es 0?
+C 0xaa63 entre 2
+C 0xaa68 c es 0?
+C 0xaa72 0xEC60 puntos
+C 0xaa79 resta de 16 bits
+C 0xb0a0 0?
+C 0xb0cc y al otro
+C 0xb0cf y al otro
+C 0xb0d2 y al otro
+C 0xb0d6 y al otro
+C 0xb0d9 y al otro
+C 0xb0dc y al otro
+C 0xb0df y al otro
+C 0xb108 el puerto de datos
+C 0xb10d al VDP
+C 0xb111 al VDP
+C 0xb118 al VDP
+C 0xb11c al VDP
+C 0xb122 al VDP
+C 0xb126 al VDP
+C 0xb12d al VDP
+C 0xb138 estado_vdp_2: Lee el registro de estado A
+C 0xb146 el puerto de datos
+C 0xb149 al VDP
+C 0xb14d al VDP
+C 0xb693 la direccion, al VDP
+C 0xb697 bit 6: para escribir
+C 0xb69b tiempo para el VDP
+C 0xb69e el puerto de datos
+C 0xb6a0 todos de golpe
+C 0xb6a5 la direccion, al VDP
+C 0xb6a9 bit 6: para escribir
+C 0xb6ad tiempo para el VDP
+C 0xb6b1 el puerto de datos
+C 0xb6b3 b es 0?
+C 0xb6b7 todos de golpe
+C 0xb6bc todos de golpe
+C 0xb6c4 la direccion, al VDP
+C 0xb6c8 bit 6: para escribir
+C 0xb6cc tiempo para el VDP
+C 0xb6d1 a la VRAM
+C 0xb6d8 a la VRAM
+C 0xb6df a la VRAM
+C 0xb6e6 a la VRAM
+C 0xb6ed bit 6: para escribir
+C 0xb6f6 el puerto de control
+C 0xb6f8 al VDP
+C 0xb6fa al VDP
+C 0xb6fc tiempo para el VDP
+C 0xb6fe el puerto de datos
+C 0xb700 al VDP
+C 0xb709 el puerto de control
+C 0xb70b al VDP
+C 0xb70d al VDP
+C 0xb70f tiempo para el VDP
+C 0xb711 el puerto de datos
+C 0xb713 al VDP
+C 0xb71f el puerto de control
+C 0xb721 al VDP
+C 0xb723 al VDP
+C 0xb725 tiempo para el VDP
+C 0xb727 el puerto de datos
+C 0xb729 al VDP
+C 0xb731 el puerto de control
+C 0xb733 al VDP
+C 0xb735 al VDP
+C 0xb737 tiempo para el VDP
+C 0xb739 el puerto de datos
+C 0xb73b al VDP
+C 0xb741 el puerto de control
+C 0xb743 al VDP
+C 0xb747 al VDP
+C 0xb749 el de la paleta
+C 0xb74b por 2
+C 0xb74d todos de golpe
+C 0xb752 el puerto de control
+C 0xb754 al VDP
+C 0xb758 al VDP
+C 0xb75a el de la paleta
+C 0xb75c al VDP
+C 0xb75e al VDP
+C 0xb763 la direccion, al VDP
+C 0xb767 bit 6: para escribir
+C 0xb76b tiempo para el VDP
+C 0xb76d 32 bytes
+C 0xb76f el puerto de datos
+C 0xb772 todos de golpe
+C 0xb779 la direccion, al VDP
+C 0xb77d bit 6: para escribir
+C 0xb781 tiempo para el VDP
+C 0xb783 32 bytes
+C 0xb786 todos de golpe
+C 0xb78d la direccion, al VDP
+C 0xb791 bit 6: para escribir
+C 0xb795 tiempo para el VDP
+C 0xb797 32 bytes
+C 0xb799 todos de golpe
+C 0xb79e la direccion, al VDP
+C 0xb7a2 bit 6: para escribir
+C 0xb7a6 tiempo para el VDP
+C 0xb7aa el puerto de datos
+C 0xb7be al VDP
+C 0xb7c7 al VDP
+C 0xb7d4 y al otro
+C 0xb7e2 la entrada del DOS
+C 0xb7fa arranque_2c: Sigue
+C 0xb7fd prepara_2: Como b00
+C 0xb804 RSLREG: ranuras primarias
+C 0xb80b A, a 16 bits
+C 0xb80e 0xFCC1 EXPTBL
+C 0xb817 dos bytes mas alla
+C 0xb819 dos bytes mas alla
+C 0xb820 la rutina pelota_2
+C 0xb826 0xFD9F H.TIMI
+C 0xb830 la rutina gancho_2
+C 0xb834 guarda la palabra
+C 0xb84a tiempo para el VDP
+C 0xb84d 0xF3E9 FORCLR
+C 0xb852 0xF3EA BAKCLR
+C 0xb857 0xF3EB BDRCLR
+C 0xb85d CHGCLR: pone los colores
+C 0xb860 vacia_pantalla_2: Como b00
+C 0xb864 0xF3E9 FORCLR
+C 0xb869 0xF3EA BAKCLR
+C 0xb86e 0xF3EB BDRCLR
+C 0xb874 CHGCLR: pone los colores
+C 0xb878 en 0x0000
+C 0xb87b cabecera: Cabecera del cartucho
+C 0xb87e con 0x00
+C 0xb880 llena_2: Como b00
+C 0xb883 INITIO
+C 0xb886 0xFCAF SCRMOD
+C 0xb88c CLRSPR: borra los sprites
+C 0xb891 CHGMOD: cambia de SCREEN
+C 0xb894 INIGRP: SCREEN 2
+C 0xb897 SETGRP: el VDP en SCREEN 2
+C 0xb89a CLS
+C 0xb89f la direccion, al VDP
+C 0xb8a5 espera_vdp_3: Como b00
+C 0xb8a8 de la VRAM
+C 0xb8ad la direccion, al VDP
+C 0xb8b1 bit 6: para escribir
+C 0xb8b5 espera_vdp_3: Como b00
+C 0xb8b9 a la VRAM
+C 0xb8be la direccion, al VDP
+C 0xb8c2 bit 6: para escribir
+C 0xb8c6 espera_vdp_3: Como b00
+C 0xb8ca a la VRAM
+C 0xb8d5 la direccion, al VDP
+C 0xb8d9 bit 6: para escribir
+C 0xb8dd espera_vdp_3: Como b00
+C 0xb8e1 a la VRAM
+C 0xb8ed la direccion, al VDP
+C 0xb8f3 espera_vdp_3: Como b00
+C 0xb8f6 de la VRAM
+C 0xb904 GTSTCK: cursores o mando
+C 0xb90b GTSTCK: cursores o mando
+C 0xb912 GTSTCK: cursores o mando
+C 0xb91a GTSTCK: cursores o mando
+C 0xb926 GTTRIG: boton
+C 0xb92d GTTRIG: boton
+C 0xb934 GTTRIG: boton
+C 0xb93c GTTRIG: boton
+C 0xb946 GICINI: inicia el PSG
+C 0xb94e WRTPSG: registro A = E
+C 0xb953 GICINI: inicia el PSG
+C 0xb957 WRTPSG: registro A = E
+C 0xb95b RDPSG: lee el registro A
+C 0xb961 WRTPSG: registro A = E
+C 0xb967 RDPSG: lee el registro A
+C 0xb96c SNSMAT: una fila del teclado
+C 0xb972 CHSNS: hay tecla?
+C 0xb977 CHGET: la tecla
+C 0xb99f CHGMOD: cambia de SCREEN
+C 0xb9c6 llena_ram_2: Como b01
+C 0xb9c9 b es 0?
+C 0xb9db sin_signo: HL en positivo
+C 0xb9df sin_signo: HL en positivo
+C 0xb9f5 cambia de signo
+C 0xba04 por 2
+C 0xba06 y al otro
+C 0xba09 y al otro
+C 0xba0e compara dos numeros de 16 bits
+C 0xba15 resta de 16 bits
+C 0xba1d 1?
+C 0xba29 por 2
+C 0xba2b por 2
+C 0xba31 1?
+C 0xba36 si se cumple, 0x000a
+C 0xba3c si no, 0x0006
+C 0xba49 la palabra a la que apunta
+C 0xba50 la palabra a la que apunta

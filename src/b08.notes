@@ -1,0 +1,8 @@
+# Banco 0x08: datos, leidos en 0xA000.
+D 0xa000 0xa75b mapa_mifua  Mapa de la etapa 15, MIFUA, comprimido: 783 columnas de 8 casillas
+D 0xa75b 0xaae1 mapa_rajasthan  Mapa de la etapa 16, RAJASTHAN, comprimido: 589 columnas de 8 casillas
+D 0xaae1 0xb1ef mapa_lagos  Mapa de la etapa 17, LAGOS, comprimido: 927 columnas de 8 casillas
+D 0xb1ef 0xba35 mapa_bengela  Mapa de la etapa 18, BENGELA, comprimido: 999 columnas de 8 casillas
+D 0xba35 0xc000 relleno_b08  Sin uso: restos de la memoria del grabador, casi todo 0x00 y 0xFF alternos
+F 0xba35 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

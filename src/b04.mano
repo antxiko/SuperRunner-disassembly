@@ -1,0 +1,77 @@
+# Banco 0x04: datos, leidos en 0xA000.
+D 0xa000 0xa220 fondo_sind  Fondo de SIND, TASMAN, ROMA: paleta de 16 palabras y 32 columnas de 16 casillas
+F 0xa000 w8,w8,16
+D 0xa220 0xa440 fondo_mosul  Fondo de MOSUL, GUJARAT: paleta de 16 palabras y 32 columnas de 16 casillas
+F 0xa220 w8,w8,16
+D 0xa440 0xa660 fondo_shaba  Fondo de SHABA, YAOUNDE: paleta de 16 palabras y 32 columnas de 16 casillas
+F 0xa440 w8,w8,16
+D 0xa660 0xa880 fondo_almata  Fondo de ALMATA, BEIRA: paleta de 16 palabras y 32 columnas de 16 casillas
+F 0xa660 w8,w8,16
+D 0xa880 0xaaa0 fondo_mifua  Fondo de MIFUA: paleta de 16 palabras y 32 columnas de 16 casillas
+F 0xa880 w8,w8,16
+D 0xaaa0 0xacc0 fondo_rajasthan  Fondo de RAJASTHAN: paleta de 16 palabras y 32 columnas de 16 casillas
+F 0xaaa0 w8,w8,16
+D 0xacc0 0xaee0 fondo_abeba  Fondo de ABEBA, LAGOS: paleta de 16 palabras y 32 columnas de 16 casillas
+F 0xacc0 w8,w8,16
+D 0xaee0 0xb100 fondo_padan  Fondo de PADAN: paleta de 16 palabras y 32 columnas de 16 casillas
+F 0xaee0 w8,w8,16
+D 0xb100 0xb320 fondo_goby  Fondo de GOBY, HARTOON: paleta de 16 palabras y 32 columnas de 16 casillas
+F 0xb100 w8,w8,16
+D 0xb320 0xb540 fondo_kinsha  Fondo de KINSHA, SOFIA: paleta de 16 palabras y 32 columnas de 16 casillas
+F 0xb320 w8,w8,16
+D 0xb540 0xb700 fondo_final  Fondo de la pantalla del final: paleta de 16 palabras y 26 columnas de 16 casillas
+F 0xb540 w8,w8,16
+D 0xb700 0xb920 fondo_kano  Fondo de KANO: paleta de 16 palabras y 32 columnas de 16 casillas
+F 0xb700 w8,w8,16
+D 0xb920 0xbb40 fondo_uttar  Fondo de UTTAR: paleta de 16 palabras y 32 columnas de 16 casillas
+F 0xb920 w8,w8,16
+D 0xbb40 0xbd60 fondo_bengela  Fondo de BENGELA: paleta de 16 palabras y 32 columnas de 16 casillas
+F 0xbb40 w8,w8,16
+D 0xbd60 0xbd83 ciclo_sind  Colores que cambian en SIND, TASMAN, ROMA: numero y ocho palabras cada uno; 0xFF acaba
+F 0xbd60 1,w8,1,w8,1,w8,1,w8,1,w8
+D 0xbd83 0xbd84 animadas_sind  Casillas animadas de SIND, KANO, UTTAR, TASMAN, ROMA, la pantalla del final: parejas de dibujos; 0xFF acaba
+D 0xbd84 0xbda7 ciclo_mosul  Colores que cambian en MOSUL, GUJARAT: numero y ocho palabras cada uno; 0xFF acaba
+F 0xbd84 1,w8,1,w8,1,w8,1,w8,1,w8
+D 0xbda7 0xbda8 animadas_mosul  Casillas animadas de MOSUL, GUJARAT: parejas de dibujos; 0xFF acaba
+D 0xbda8 0xbdba ciclo_shaba  Colores que cambian en SHABA: numero y ocho palabras cada uno; 0xFF acaba
+F 0xbda8 1,w8,1,w8,1,w8,1,w8,1,w8
+D 0xbdba 0xbdbb animadas_shaba  Casillas animadas de SHABA, YAOUNDE: parejas de dibujos; 0xFF acaba
+D 0xbdbb 0xbdbc ciclo_almata  Colores que cambian en ALMATA, BEIRA: numero y ocho palabras cada uno; 0xFF acaba
+F 0xbdbb 1,w8,1,w8,1,w8,1,w8,1,w8
+D 0xbdbc 0xbdc1 animadas_almata  Casillas animadas de ALMATA, BEIRA: parejas de dibujos; 0xFF acaba
+D 0xbdc1 0xbdd3 ciclo_mifua  Colores que cambian en MIFUA: numero y ocho palabras cada uno; 0xFF acaba
+F 0xbdc1 1,w8,1,w8,1,w8,1,w8,1,w8
+D 0xbdd3 0xbdd4 animadas_mifua  Casillas animadas de MIFUA: parejas de dibujos; 0xFF acaba
+D 0xbdd4 0xbe19 ciclo_rajasthan  Colores que cambian en RAJASTHAN: numero y ocho palabras cada uno; 0xFF acaba
+F 0xbdd4 1,w8,1,w8,1,w8,1,w8,1,w8
+D 0xbe19 0xbe22 animadas_rajasthan  Casillas animadas de RAJASTHAN: parejas de dibujos; 0xFF acaba
+D 0xbe22 0xbe34 ciclo_abeba  Colores que cambian en ABEBA, LAGOS: numero y ocho palabras cada uno; 0xFF acaba
+F 0xbe22 1,w8,1,w8,1,w8,1,w8,1,w8
+D 0xbe34 0xbe3f animadas_abeba  Casillas animadas de ABEBA, LAGOS: parejas de dibujos; 0xFF acaba
+D 0xbe3f 0xbe51 ciclo_padan  Colores que cambian en PADAN: numero y ocho palabras cada uno; 0xFF acaba
+F 0xbe3f 1,w8,1,w8,1,w8,1,w8,1,w8
+D 0xbe51 0xbe56 animadas_padan  Casillas animadas de PADAN, BENGELA: parejas de dibujos; 0xFF acaba
+D 0xbe56 0xbe79 ciclo_goby  Colores que cambian en GOBY: numero y ocho palabras cada uno; 0xFF acaba
+F 0xbe56 1,w8,1,w8,1,w8,1,w8,1,w8
+D 0xbe79 0xbe7a animadas_goby  Casillas animadas de GOBY, HARTOON: parejas de dibujos; 0xFF acaba
+D 0xbe7a 0xbe8c ciclo_kinsha  Colores que cambian en KINSHA, SOFIA: numero y ocho palabras cada uno; 0xFF acaba
+F 0xbe7a 1,w8,1,w8,1,w8,1,w8,1,w8
+D 0xbe8c 0xbe8d animadas_kinsha  Casillas animadas de KINSHA, SOFIA: parejas de dibujos; 0xFF acaba
+D 0xbe8d 0xbed2 ciclo_final  Colores que cambian en la pantalla del final: numero y ocho palabras cada uno; 0xFF acaba
+F 0xbe8d 1,w8,1,w8,1,w8,1,w8,1,w8
+D 0xbed2 0xbf27 ciclos_sueltos  Sin uso: cinco colores que cambian, con el mismo formato, a los que no apunta nadie
+F 0xbed2 1,w8,1,w8,1,w8,1,w8,1,w8
+D 0xbf27 0xbf39 ciclo_kano  Colores que cambian en KANO: numero y ocho palabras cada uno; 0xFF acaba
+F 0xbf27 1,w8,1,w8,1,w8,1,w8,1,w8
+D 0xbf39 0xbf4b ciclo_uttar  Colores que cambian en UTTAR: numero y ocho palabras cada uno; 0xFF acaba
+F 0xbf39 1,w8,1,w8,1,w8,1,w8,1,w8
+D 0xbf4b 0xbf5d ciclo_bengela  Colores que cambian en BENGELA: numero y ocho palabras cada uno; 0xFF acaba
+F 0xbf4b 1,w8,1,w8,1,w8,1,w8,1,w8
+D 0xbf5d 0xbf91 ciclo_yaounde  Colores que cambian en YAOUNDE: numero y ocho palabras cada uno; 0xFF acaba
+F 0xbf5d 1,w8,1,w8,1,w8,1,w8,1,w8
+D 0xbf91 0xbfa3 ciclo_suelto  Sin uso: otro (el color 7)
+F 0xbf91 1,w8,1
+D 0xbfa3 0xbfd7 ciclo_hartoon  Colores que cambian en HARTOON: numero y ocho palabras cada uno; 0xFF acaba
+F 0xbfa3 1,w8,1,w8,1,w8,1,w8,1,w8
+D 0xbfd7 0xc000 relleno_b04  Sin uso: restos de la memoria del grabador, casi todo 0x00 y 0xFF alternos
+F 0xbfd7 16

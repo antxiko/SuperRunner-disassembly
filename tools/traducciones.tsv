@@ -1,0 +1,89 @@
+direccion	original	espanol	ingles
+0E:A302	PRESENTS	presenta	presents (as in the ROM)
+0E:A30B	MIKI & FUJIWARA	(nombre) Miki & Fujiwara	(name) Miki & Fujiwara
+0E:A31B	PRODUCTION	producción	production (as in the ROM)
+0E:A083	# PONY CANYON	© Pony Canyon (el # se dibuja como ©)	© Pony Canyon (the # is drawn as ©)
+0E:A091	PUSH SPACE TO START	pulsa espacio para empezar	push space to start (as in the ROM)
+02:9FEE	SELECT MODE	elige el modo	select mode (as in the ROM)
+02:9F96	PLAYER1 VS COMPUTER	jugador 1 contra el ordenador	player 1 versus computer (as in the ROM)
+02:9FAA	PLAYER1 VS PLAYER2	jugador 1 contra jugador 2	player 1 versus player 2 (as in the ROM)
+02:9FC3	       START	empezar	start (as in the ROM)
+02:9FD0	      CONTINUE	continuar	continue (as in the ROM)
+02:9FDF	      PASSWORD	contraseña	password (as in the ROM)
+03:A6E2	STAGE	etapa	stage (as in the ROM)
+03:A644	SIND	(nombre propio) etapa 1	(proper name) stage 1
+03:A649	MOSUL	(nombre propio) etapa 2	(proper name) stage 2
+03:A64F	SHABA	(nombre propio) etapa 3	(proper name) stage 3
+03:A655	ALMATA	(nombre propio) etapa 4	(proper name) stage 4
+03:A65C	KANO	(nombre propio) etapa 5	(proper name) stage 5
+03:A661	UTTAR	(nombre propio) etapa 6	(proper name) stage 6
+03:A667	ABEBA	(nombre propio) etapa 7	(proper name) stage 7
+03:A66D	PADAN	(nombre propio) etapa 8	(proper name) stage 8
+03:A673	GOBY	(nombre propio) etapa 9	(proper name) stage 9
+03:A678	KINSHA	(nombre propio) etapa 10	(proper name) stage 10
+03:A67F	TASMAN	(nombre propio) etapa 11	(proper name) stage 11
+03:A686	GUJARAT	(nombre propio) etapa 12	(proper name) stage 12
+03:A68E	YAOUNDE	(nombre propio) etapa 13	(proper name) stage 13
+03:A696	BEIRA	(nombre propio) etapa 14	(proper name) stage 14
+03:A69C	MIFUA	(nombre propio) etapa 15	(proper name) stage 15
+03:A6A2	RAJASTHAN	(nombre propio) etapa 16	(proper name) stage 16
+03:A6AC	LAGOS	(nombre propio) etapa 17	(proper name) stage 17
+03:A6B2	BENGELA	(nombre propio) etapa 18	(proper name) stage 18
+03:A6BA	HARTOON	(nombre propio) etapa 19	(proper name) stage 19
+03:A6C2	SOFIA	(nombre propio) etapa 20	(proper name) stage 20
+03:A6C8	ROMA	(nombre propio) etapa 21	(proper name) stage 21
+03:A6E8	UFT	(unidad de distancia; la ROM no dice qué significa)	(unit of distance; the ROM does not say what it stands for)
+03:A6EC	IN  MIN.	en … minutos	in … minutes
+03:A886	 STAGE   PL1                    	etapa / jugador 1	stage / player 1
+03:A8A7	   00:00 PL2                    	(el reloj) / jugador 2	(the clock) / player 2
+00:546D	DEAD	muerto	dead (as in the ROM)
+00:5F1E	<WINNER   	ganador	winner (as in the ROM)
+03:AC07	 PW:      	contraseña: (abreviada)	password: (abbreviated)
+03:AC12	????	(no hay contraseña: ha ganado el ordenador)	(no password: the computer has won)
+03:ABA3	TAKE	(contraseña que sale al ganar la etapa 1)	(password given for winning stage 1)
+03:ABA8	MOTO	(contraseña que sale al ganar la etapa 2)	(password given for winning stage 2)
+03:ABAD	KANE	(contraseña que sale al ganar la etapa 3)	(password given for winning stage 3)
+03:ABB2	MATS	(contraseña que sale al ganar la etapa 4)	(password given for winning stage 4)
+03:ABB7	UIYO	(contraseña que sale al ganar la etapa 5)	(password given for winning stage 5)
+03:ABBC	BETS	(contraseña que sale al ganar la etapa 6)	(password given for winning stage 6)
+03:ABC1	UNOD	(contraseña que sale al ganar la etapa 7)	(password given for winning stage 7)
+03:ABC6	AMIY	(contraseña que sale al ganar la etapa 8)	(password given for winning stage 8)
+03:ABCB	ATAJ	(contraseña que sale al ganar la etapa 9)	(password given for winning stage 9)
+03:ABD0	IMMA	(contraseña que sale al ganar la etapa 10)	(password given for winning stage 10)
+03:ABD5	RYMO	(contraseña que sale al ganar la etapa 11)	(password given for winning stage 11)
+03:ABDA	RIOU	(contraseña que sale al ganar la etapa 12)	(password given for winning stage 12)
+03:ABDF	EDAO	(contraseña que sale al ganar la etapa 13)	(password given for winning stage 13)
+03:ABE4	NONA	(contraseña que sale al ganar la etapa 14)	(password given for winning stage 14)
+03:ABE9	RUSE	(contraseña que sale al ganar la etapa 15)	(password given for winning stage 15)
+03:ABEE	MACH	(contraseña que sale al ganar la etapa 16)	(password given for winning stage 16)
+03:ABF3	IDAM	(contraseña que sale al ganar la etapa 17)	(password given for winning stage 17)
+03:ABF8	IYAZ	(contraseña que sale al ganar la etapa 18)	(password given for winning stage 18)
+03:ABFD	AKII	(contraseña que sale al ganar la etapa 19)	(password given for winning stage 19)
+03:AC02	WATA	(contraseña que sale al ganar la etapa 20)	(password given for winning stage 20)
+03:AF87	 CONGRATURATIONS!!!             	¡¡¡Felicidades!!! (escrito con R: CONGRATURATIONS)	Congratulations!!! (spelled with an R: CONGRATURATIONS)
+03:AFA8	 YOU ARE A REAL SUPER RUNNER!!  	¡¡Eres un super runner de verdad!!	You are a real super runner!! (as in the ROM)
+0E:AAA3	              STAFF	equipo	staff (as in the ROM)
+0E:AAE3	      PRODUCER	productor	producer (as in the ROM)
+0E:AB03	        MASAICHIRO HIRANO	(nombre)	(name)
+0E:AB23	        SHIRO OHTA	(nombre)	(name)
+0E:AB43	      DIRECTOR	director	director (as in the ROM)
+0E:AB63	        JUNICHI ISHII	(nombre)	(name)
+0E:AB83	        KAZUHIKO ARIMOTO	(nombre)	(name)
+0E:ABA3	      PROGRAMMER	programador	programmer (as in the ROM)
+0E:ABC3	        HIROYUKI FUJIWARA	(nombre)	(name)
+0E:ABE3	        SATORU MIKI	(nombre)	(name)
+0E:AC03	      MUSIC	música	music (as in the ROM)
+0E:AC23	        KAZUYOSHI YAMANE	(nombre)	(name)
+0E:AC43	        SATORU MIKI	(nombre)	(name)
+0E:AC63	      PHOTO DESIGNER	diseño fotográfico	photo designer (as in the ROM)
+0E:AC83	        SHIGERU IWABUCHI	(nombre)	(name)
+0E:ACC3	      PACKAGE DESIGNER	diseño de la caja	package designer (as in the ROM)
+0E:ACE3	        YOSHITAKE TSUCHIDA	(nombre)	(name)
+0E:AD23	      PROMOTER	promoción	promoter (as in the ROM)
+0E:AD43	        MUTSUKO ARATA	(nombre)	(name)
+0E:AD83	      ASSISTANT	ayudante	assistant (as in the ROM)
+0E:ADA3	        YASUHIRO TAKASHIMA	(nombre)	(name)
+0E:ADC3	        AKIKO MOMOSE	(nombre)	(name)
+0E:ADE3	      SPECIAL THANKS TO	agradecimientos especiales a	special thanks to (as in the ROM)
+0E:AE03	        KUNIHIKO KAGAWA	(nombre)	(name)
+0E:AE23	        MATSUHIRO JINNO	(nombre)	(name)

@@ -1,0 +1,1550 @@
+# Banco 0x01: fijo en 0x6000. Los estados del corredor que faltan, el motor de sonido y las cosas (enemigos, objetos y la pelota).
+D 0x6000 0x6001 corte_00  El tercer byte del `ld a,(0CF19h)` que empieza en b00:5FFE
+B 0x6001 ===== LOS ESTADOS (sigue) =====
+L 0x6001 agachado_2  Agachado: resbala con la velocidad que llevaba, cae si no hay suelo y recoge la pelota
+C 0x6019 al aire
+C 0x601F 4 o 5: ya la lleva alguien
+C 0x6040 la coge
+C 0x604B el sonido de cogerla
+L 0x6066 patada_estado  Estados 6 y 7: cuatro pasadas; en la tercera, el golpe
+C 0x6078 7: con el boton 2
+L 0x60A0 empujon  Estado 6 con el boton 1 suelto: empuja el bloque
+D 0x60D4 0x60E4 pasos_t  Los cuatro dibujos de correr, a la izquierda y a la derecha
+F 0x60D4 w4
+L 0x60E4 corre  Estados 2 y 3: corre a donde mira
+C 0x60F3 sin suelo: al aire
+C 0x6112 choca con el boton apretado: patada
+C 0x6118 choca: empujon
+L 0x611D corre_dibujo  Cada 8 puntos, otro dibujo; frenando, el de frenar
+L 0x615A quieto  Estado 1
+C 0x6167 sin suelo: al aire
+D 0x6189 0x619A salto_t  El salto: lo que sube o baja en cada paso
+F 0x6189 16
+L 0x619A salta  Estados 8 y 9: sigue la tabla del salto; soltar el boton lo corta
+C 0x61B0 el doble tarda el doble
+C 0x61C3 boton suelto: a la mitad del salto
+C 0x620B no tiene sitio encima
+C 0x6213 5: ya cae
+C 0x624B lanza la pelota blanca o da la patada en el aire
+L 0x628E despedido  Estado 0x0C: vuela hacia atras y hacia arriba 16 pasos, y baja
+C 0x62A9 desde el paso 32
+C 0x62B8 si iba a la derecha cae de pie
+C 0x62CF si iba a la izquierda, tumbado
+C 0x62D5 al principio, 8 puntos por paso
+C 0x6315 la pelota se le escapa hacia arriba
+L 0x6320 golpeado  Estado 0x0B: rebota con la tabla del salto y cae tumbado
+C 0x636A tumbado
+L 0x6374 resbala  Estado 0x0D: seis pasos de resbalon, y al suelo
+L 0x63A0 tumbado  Estado 0x0E: 76 pasos en el suelo; suelta la pelota
+C 0x63B2 1: un rato a salvo
+C 0x63B8 cuanta menos energia, mas largo
+C 0x63C0 en pie
+C 0x63C7 sin energia no se levanta
+C 0x63ED la pelota, botando
+D 0x6422 0x642B rumbo_t  De la direccion del mando al estado: 1 quieto, 3 derecha, 0x0A agachado, 2 izquierda
+F 0x6422 9
+B 0x642B ===== LOS MANDOS =====
+L 0x642B quiere  El estado que pide el mando del corredor; en los estados 0x0B y siguientes, ninguno
+C 0x643E lo lleva el ordenador
+C 0x6453 el segundo jugador, con el mando 2
+C 0x645C el primero, con los cursores
+C 0x6463 o con el mando 1
+L 0x6471 boton_1  El boton 1 de cada uno
+C 0x6491 mando 2
+C 0x6497 espacio
+C 0x649F mando 1
+L 0x64AD boton_2  El boton 2 de cada uno
+C 0x64CD mando 2
+C 0x64D3 GRAPH
+C 0x64DB mando 1
+B 0x64E9 ===== PINTAR EN LAS DOS VENTANAS =====
+L 0x64E9 pinta_casilla  La casilla C en (X HL, Y E), en las dos ventanas si se ve
+C 0x64EC cuatro letras por casilla
+C 0x653C trece lineas mas abajo, la ventana 2
+L 0x6546 en_ventana  Que letras de la casilla caen dentro; 0 si ninguna
+C 0x6551 se sale por la derecha
+C 0x6567 solo las dos de la derecha
+C 0x656D solo las dos de la izquierda
+C 0x657D la ventana mide 88 lineas
+C 0x65BE tabla de nombres, menos una linea y una columna
+D 0x65CB 0x65D3 colores_t  El primer color de cada corredor en sus cuatro casos: normal, a salvo, con leche y con frasco azul
+F 0x65CB 4
+L 0x65D3 pinta_corredor  Colores, dibujo y sprites del corredor en su ventana, y en la del otro si anda cerca
+C 0x65F4 los colores solo si cambian
+C 0x660D con el frasco azul, otro contorno
+C 0x6645 el dibujo solo si cambia
+C 0x66B6 en la ventana del otro
+C 0x66D1 solo se ven las piernas
+C 0x66E1 solo se ve la cabeza
+B 0x6707 ===== EL MOTOR DE SONIDO =====
+D 0x6707 0x6787 notas_t  Periodos de las 64 notas del PSG
+F 0x6707 w12
+L 0x6787 musica  Un cuadro: la musica al ritmo de 0xCF85, los efectos cada seis cuadros y los volumenes
+C 0x67A8 ha cambiado la musica
+C 0x67CC seis cuadros
+C 0x67E0 un sonido pedido
+C 0x67FB el sonido en curso
+L 0x67FE volumenes  Los tres canales siguen la forma de su volumen
+C 0x682E acabada: se queda en el ultimo
+L 0x685D apaga_sonido  Todo a cero, y a tocar la musica 0x0A, que es silencio
+C 0x687E los compases de las diez musicas
+L 0x6893 lee_nota  Las ordenes de la frase del canal HL: 0xFF fin; 0xC0 + n forma del volumen o ruido; 0x40 + n lo que duran las notas; 0x80 + n silencio; y nota
+C 0x68B6 1: acabada
+C 0x68CD ruido en el canal A
+C 0x68D9 el tono del ruido
+C 0x6913 la forma del volumen
+C 0x6956 silencio
+C 0x698E sin ruido
+C 0x69C0 el periodo de la nota
+L 0x69F7 lee_frase  La frase siguiente de la lista: cuantas veces y donde; 0xFE o 0xFF, no hay mas
+L 0x6A2E avanza_musica  Los tres canales, un tiempo
+C 0x6AAD acabada: que nadie la tenga por sonando
+C 0x6AB7 0xFE: vuelve a empezar
+L 0x6AEA empieza_musica  La musica A: las listas de frases de sus tres canales y su compas
+C 0x6B24 seis bytes por musica
+L 0x6B79 empieza_sonido  Del bit mas alto pedido, su sonido: el canal A, y con ruido o tono
+C 0x6B7C el bit 15, el primero
+C 0x6BBF tonos en B y C, ruido en A
+L 0x6BF4 avanza_sonido  Un paso del sonido: el nibble alto, tono; el bajo, volumen
+C 0x6C01 0xFF: fin
+L 0x6C39 psg_musica  Escribe en el PSG, salvo en el canal A si hay un sonido en curso
+L 0x6C50 llena_ram  DE bytes desde HL, con C
+D 0x6C5A 0x6CCA formas_t  Siete formas de volumen, de 16 bytes; 0xFF, se queda como esta. Las musicas usan la 1, la 3, la 5 y la 6
+F 0x6C5A 16
+D 0x6CCA 0x73E0 frases  Las frases de las musicas y, detras de las de cada canal, su lista: veces y direccion; 0xFF fin, 0xFE vuelve a empezar
+D 0x73E0 0x741C musicas_t  Diez musicas: la lista de frases de cada canal
+F 0x73E0 w3
+D 0x741C 0x7426 compas_t  Cuadros por tiempo de cada musica, menos uno
+D 0x7426 0x74CF sonidos_datos  Los sonidos: una cabecera (0x1x, con ruido; si no, el byte alto del periodo) y un byte por paso
+D 0x74CF 0x74EF sonidos_t  Los 16 sonidos, del bit 15 al 0
+F 0x74CF w8
+B 0x74EF ===== LAS COSAS: enemigos, objetos y la pelota =====
+L 0x74EF saca_cosas  Crea las cosas puestas en la columna HL del mapa y borra su casilla
+C 0x7520 estado 1
+D 0x753B 0x755B altura_t  Lo que mide cada tipo, en cuadros de 16 lineas
+F 0x753B 16
+L 0x755B nueva_cosa  Crea la cosa de tipo A en el estado E, en X = BC, con la Y en la pila; 0 si no hay sitio
+C 0x7572 quedan mitades libres?
+C 0x759D de 0x10 en adelante no las mata un bloque
+C 0x75D1 mira al reves que el corredor
+D 0x760B 0x7615 comunes_t  Estados 0x0A a 0x0E, iguales para todas: cascote, (no se usa), explosion, puntos y borrar
+F 0x760B w5
+L 0x7615 mueve_cosas  Una pasada por las ocho cosas: su rutina, la cuenta y a pintarla
+C 0x7627 fin de la lista
+C 0x7656 la rutina del tipo
+L 0x7673 mira_si_lejos  Fuera de las dos ventanas, la cosa vuelve a su casilla del mapa
+C 0x767B la pelota no
+C 0x769A mas de 16 puntos fuera de la ventana 1
+C 0x76B5 y de la 2
+C 0x76EA 0x20 mas el tipo: otra vez en el mapa
+L 0x7725 pinta_y_sigue  Suma uno a la cuenta y la pinta
+L 0x7733 borra  Estado 0x0E: libera el sitio
+C 0x774B la pelota blanca lanzada: se puede lanzar otra
+D 0x775C 0x7768 nube_t  La explosion de las cosas bajas
+F 0x775C w6
+D 0x7768 0x7774 nube_alta_t  La de las altas
+F 0x7768 w6
+L 0x7774 explota  Estado 0x0C: once pasos de explosion; si la ha matado alguien, puntos
+D 0x77BB 0x77C7 puntos_t  Los puntos de cada caso, entre diez
+F 0x77BB w6
+D 0x77C7 0x77D3 letrero_t  Su letrero: 1000, 400, 500, 300, 200, 400
+F 0x77C7 w6
+L 0x77D3 da_puntos  Estado 0x0D: el letrero de los puntos sube 32 pasos
+L 0x782B cascote  Estado 0x0A: los dos trozos de un bloque roto
+C 0x783C el tipo 0x1E salta a la derecha
+L 0x7887 mata_cosas  Mata lo que haya a menos de 16 puntos de (HL, E), por cuenta de C; devuelve 2 si hay algo que no se deja
+C 0x78A6 solo las que estan vivas
+C 0x78EF muere
+C 0x790B una cosa dura: el bloque se para
+L 0x7918 baja  La cosa cae 4 puntos si no hay nada debajo; 1 si ha caido
+L 0x7971 anda  La cosa avanza DE puntos si cabe; 1 si ha podido
+L 0x7A15 sube_baja  La cosa sube o baja E puntos si cabe; 1 si ha podido
+L 0x7AB9 suma  DE a la X de la cosa y C a la Y, sin mirar nada
+L 0x7AF0 vuela  DE a la X; si se sale de las dos ventanas, se borra
+L 0x7B3F toca_pelota  1 si (HL, E) toca la pelota
+L 0x7B68 toca_corredor  1 o 2 si (HL, E) toca a un corredor que no este caido; cual, en 0xCEFA
+L 0x7C18 toca_a_alguien  Igual, aunque este caido
+L 0x7CB4 ataca  La cosa toca a un corredor: lo tumba y le quita 3; si va con leche o frasco azul, muere ella
+C 0x7CF0 3 menos
+C 0x7D07 leche o frasco azul
+L 0x7D32 golpea  Igual, pero con los que tienen poder no pasa nada
+L 0x7D76 cogida  Alguien la toca: suena y devuelve 1
+L 0x7DA4 suelta  Cae a un lado hasta que pueda quedarse
+L 0x7DC9 cae_y_cogida  Cae, y mira si la cogen
+L 0x7DD6 leche  Cosa 0x10: 200 pasos en los que tocar a un enemigo lo mata
+L 0x7DFA oro  Cosa 0x11: 300 puntos
+L 0x7E2C frasco_rojo  Cosa 0x15: la energia a tope
+D 0x7E48 0x7E68 bote_t  Lo que sube o baja en cada paso de un bote de 32
+F 0x7E48 16
+L 0x7E68 moneda  Cosa 0x12: sale del suelo dando vueltas; 200 puntos
+L 0x7EE3 frasco_azul  Cosa 0x16: 200 pasos atravesando bloques
+D 0x7F06 0x7F0E muelle_t  Ladrillo falso, entero y hundido; muelle, plano y estirado
+F 0x7F06 w4
+L 0x7F0E muelle  Cosas 0x13 (muelle) y 0x1D (ladrillo falso): lanza por el aire al que lo pisa, atras si va el primero, adelante si no
+D 0x7FEB 0x7FF5 rueda_t  La pelota rodando: cinco dibujos
+F 0x7FEB w5
+D 0x7FF5 0x7FFD vuelta_t  Y dando vueltas en el aire: cuatro
+F 0x7FF5 w4
+L 0x7FFD pelota  Cosa 0x14: la pelota. Sus cinco estados siguen en el banco 2
+C 0x6006 con velocidad, resbala
+C 0x6021 que no la lleve ya otro
+C 0x6034 toca la pelota?
+C 0x6058 mira a la derecha
+C 0x605E mira a la izquierda
+C 0x6087 rompe, mata o tumba
+C 0x60A1 el bloque de delante
+C 0x60C6 el brazo atras
+C 0x6101 avanza lo que diga la velocidad
+C 0x6128 mira hacia donde va?
+C 0x6131 frenando
+C 0x613D con la X se elige el dibujo
+C 0x6171 aun resbala
+C 0x61FD sube o baja
+C 0x6218 pasada la tabla, ocho por paso
+C 0x6229 en el aire tambien avanza
+C 0x6237 sin tocar el boton 2 al despegar
+C 0x624E el golpe en el aire
+C 0x6275 un paso menos con el pie fuera
+C 0x62A1 ocho arriba o abajo
+C 0x62CC el sonido de caer
+C 0x62E5 hacia atras
+C 0x6307 quieta en el aire
+C 0x630A ya no la lleva
+C 0x6345 rebota
+C 0x6367 el sonido de caer
+C 0x636F cuatro puntos por paso
+C 0x639B ocho puntos por paso
+C 0x63A2 aun no ha pasado el tiempo
+C 0x63CD solo al llegar al suelo
+C 0x63E1 ya no la lleva
+C 0x6406 y si no hay suelo, cae
+C 0x640B en el aire
+C 0x6418 se cuadra en su casilla
+C 0x6435 1: lo mismo que quieto
+C 0x6455 GTSTCK(2)
+C 0x6465 GTSTCK(1)
+C 0x647B caido no hay boton que valga
+C 0x64B7 ni este
+C 0x64F4 la Y, para la segunda ventana
+C 0x6509 cuanto se ve en la primera
+C 0x6517 las letras que se vean
+C 0x6532 y en la segunda
+C 0x6542 las letras que se vean
+C 0x655E ni un trozo
+C 0x657F por debajo de la ventana?
+C 0x65A8 ni un trozo
+C 0x65B0 letra a lo ancho
+C 0x65BA 32 letras por linea
+C 0x65E6 los dibujos estan en el banco 0x0F
+C 0x661D los pone
+C 0x6658 por encima de la ventana
+C 0x6676 sus cuatro sprites
+C 0x66A3 mas de 256 puntos: no se ve
+C 0x66CD los otros cuatro
+C 0x66DB las piernas nada mas
+C 0x66EB la cabeza nada mas
+C 0x6703 y el banco que habia
+C 0x6793 aun no toca
+C 0x67AE la nueva
+C 0x67C2 un tiempo mas
+C 0x67E6 y la peticion, borrada
+C 0x680E los tres
+C 0x6817 callado
+C 0x6830 0xFF
+C 0x684B el volumen
+C 0x688C y arranca la musica del silencio
+C 0x68B3 no era 0xFF
+C 0x68CF el mezclador, sin quitarle nada a los demas
+C 0x68E5 0xF0 o mas: ruido y tono a la vez
+C 0x6910 0xC0 a 0xCF no hacen nada
+C 0x6934 y sigue leyendo
+C 0x695F volumen 0
+C 0x69A8 el primer volumen
+C 0x69D0 el byte bajo
+C 0x69D9 y el alto
+C 0x6A0E tres bytes por entrada
+C 0x6A20 no hay mas frases
+C 0x6A25 una vez menos
+C 0x6A3A hechos los tres
+C 0x6A41 un tiempo menos
+C 0x6A49 aun suena la nota
+C 0x6A50 sigue la frase
+C 0x6A5B una vez menos
+C 0x6A9E a la entrada siguiente
+C 0x6AA5 habia otra
+C 0x6ABE canal A a cero
+C 0x6AC5 canal B
+C 0x6ACC canal C
+C 0x6B0A los tres
+C 0x6B4F a todo volumen hasta la primera nota
+C 0x6B5B la primera frase
+C 0x6B75 y a sonar
+C 0x6B87 no hay ninguno
+C 0x6B98 el mas urgente
+C 0x6BB7 sin nibble alto, es un tono
+C 0x6BDC el byte alto, fijo
+C 0x6BDF el primer paso
+C 0x6BE5 el bit siguiente
+C 0x6C0B volumen 0
+C 0x6C21 el tono del ruido
+C 0x6C2C el byte bajo del tono
+C 0x6C35 y el volumen
+C 0x6C40 solo se estorban en el canal A
+C 0x6C48 hay un sonido: la musica se calla ahi
+C 0x74F6 ocho filas
+C 0x7502 nada en esa casilla
+C 0x7522 la crea
+C 0x752D y la quita del mapa
+C 0x7573 no caben
+C 0x757C gasta sus mitades
+C 0x7589 ocupada: la siguiente
+C 0x75A2 si, es dura
+C 0x7608 creada
+C 0x762C sitio libre
+C 0x7647 de 0x0A en adelante, las comunes
+C 0x764D la vuelta
+C 0x7661 y salta
+C 0x767D la pelota siempre esta
+C 0x769F en la ventana 1
+C 0x76BA en la 2
+C 0x76E4 alli ya hay algo
+C 0x76ED otra vez puesta
+C 0x76FC y borrada
+C 0x7747 devuelve sus mitades
+C 0x7779 aun dura
+C 0x7782 no la ha matado nadie: sin puntos
+C 0x77A5 alta?
+C 0x77D7 solo la primera vez
+C 0x780F y se los da
+C 0x7817 aun sube
+C 0x7822 un punto arriba
+C 0x7833 sube los ocho primeros
+C 0x786B por debajo de la pantalla
+C 0x787D tres puntos a cada lado
+C 0x78A1 miradas todas
+C 0x78C7 lejos a lo ancho
+C 0x78E1 o a lo alto
+C 0x78EA dura
+C 0x78ED explota
+C 0x793A hay suelo?
+C 0x7947 encajada
+C 0x794F y la de al lado?
+C 0x795D ni un bloque en marcha
+C 0x7969 cuatro puntos abajo
+C 0x798B dentro del mundo
+C 0x7993 la casilla por delante
+C 0x79C3 cabe por abajo?
+C 0x79DA y por arriba?
+C 0x79EC una alta mide mas
+C 0x79FC cabe la cabeza?
+C 0x7A0D pues avanza
+C 0x7A25 se sale por abajo
+C 0x7A2F mide una mitad
+C 0x7A45 una alta tampoco
+C 0x7A53 hacia arriba, la casilla de encima
+C 0x7A6C hacia abajo, la de los pies
+C 0x7A91 cabe?
+C 0x7AA7 y la de al lado?
+C 0x7AB3 pues sube o baja
+C 0x7ACB no se sale del mundo
+C 0x7AEE la Y
+C 0x7B03 fuera del mundo
+C 0x7B15 en la ventana 1
+C 0x7B27 en la 2
+C 0x7B55 a mas de 12 puntos
+C 0x7B60 o de 24 lineas
+C 0x7B94 lejos a lo ancho
+C 0x7BB7 o a lo alto
+C 0x7BE9 lejos a lo ancho
+C 0x7C0C o a lo alto
+C 0x7CC9 no toca a nadie
+C 0x7CD6 lleva algun poder
+C 0x7CEF cae hacia donde iba la cosa
+C 0x7D09 1: a salvo, no pasa nada
+C 0x7D11 la cosa explota
+C 0x7D1E quien se lleva los puntos
+C 0x7D48 no toca a nadie
+C 0x7D55 lleva algun poder
+C 0x7D65 3 menos
+C 0x7D8C no la toca nadie
+C 0x7D93 y la cuenta, a empezar
+C 0x7DDC sigue ahi
+C 0x7DE2 su dueno
+C 0x7E00 sigue ahi
+C 0x7E03 al letrero de los puntos
+C 0x7E32 sigue ahi
+C 0x7E3C 32: a tope
+C 0x7E6C cada 32 pasos vuelve a salir
+C 0x7E7B tumbada
+C 0x7E86 de frente
+C 0x7E8C de canto
+C 0x7E96 aun no salta
+C 0x7EB6 y avanza un punto
+C 0x7EC1 al letrero de los puntos
+C 0x7EE9 sigue ahi
+C 0x7F1A muelle
+C 0x7F2A ya disparado
+C 0x7F32 cae si no tiene suelo
+C 0x7F41 lo pisa alguien?
+C 0x7F4A 2: disparado
+C 0x7F5D es el primero?
+C 0x7F6A atras
+C 0x7F70 adelante
+C 0x7F8B la pelota la lleva alguien
+C 0x7F9E la pelota tambien salta
+C 0x7FA9 3: salta
+C 0x7FC0 el muelle tarda 30 pasos en volver
+C 0x7FC6 el ladrillo, 6
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0x6002 0?
+C 0x600d cae: Baja 8 puntos, o lo que quepa
+C 0x6011 0?
+C 0x6015 +0x0A estado
+C 0x601b 0xCDF3 la pelota: estado (0 no esta, 1 bota, 2 cae, 3 salta, 4 la lleva un corredor, 5 un enemigo)
+C 0x6024 0xCF67 corredor
+C 0x6028 +0x08 Y
+C 0x602d 0xCF67 corredor
+C 0x6030 la palabra a la que apunta
+C 0x6038 0?
+C 0x603c +0x13 lleva la pelota
+C 0x6044 0xCDF3 la pelota: estado (0 no esta, 1 bota, 2 cae, 3 salta, 4 la lleva un corredor, 5 un enemigo)
+C 0x6047 0xCF88 sonidos pedidos, un bit cada uno
+C 0x604e 0xCF88 sonidos pedidos, un bit cada uno
+C 0x6051 0xCF18 hacia donde mira
+C 0x6054 1?
+C 0x6061 0xCF28 dibujo del corredor
+C 0x6064 devuelve 0
+C 0x6066 menos de 4?
+C 0x606b devuelve 0x1
+C 0x606e es 2?
+C 0x6073 +0x0A estado
+C 0x607d +0x0D boton 2 apretado
+C 0x6082 0?
+C 0x6083 empujon: Estado 6 con el boton 1 suelto
+C 0x608a 0xCF18 hacia donde mira
+C 0x608d 1?
+C 0x6091 patea_der_3: El corredor, 16 x 32
+C 0x6097 patea_izq_3: El corredor, 16 x 32
+C 0x609a 0xCF28 dibujo del corredor
+C 0x60a4 0xCF18 hacia donde mira
+C 0x60a7 1?
+C 0x60ab patea_der_2: El corredor, 16 x 32
+C 0x60b1 patea_izq_2: El corredor, 16 x 32
+C 0x60b4 0xCF28 dibujo del corredor
+C 0x60ba menos de 2?
+C 0x60bf 0xCF18 hacia donde mira
+C 0x60c2 1?
+C 0x60cc patea_izq_1: El corredor, 16 x 32
+C 0x60cf 0xCF28 dibujo del corredor
+C 0x60d2 devuelve 0
+C 0x60e6 cae: Baja 8 puntos, o lo que quepa
+C 0x60ea 0?
+C 0x60ef +0x0A estado
+C 0x60f6 corre_dibujo: Cada 8 puntos, otro dibujo
+C 0x60f9 0xCF19 velocidad
+C 0x60fc 0?
+C 0x60fd corre_dibujo: Cada 8 puntos, otro dibujo
+C 0x6105 0?
+C 0x6106 corre_dibujo: Cada 8 puntos, otro dibujo
+C 0x6109 +0x0D boton 2 apretado
+C 0x610e 0?
+C 0x611d 0xCF18 hacia donde mira
+C 0x6122 0xCF1A estado que pide el mando
+C 0x6125 por 2
+C 0x612c e es 0?
+C 0x6137 quieto_izq: El corredor, 16 x 32
+C 0x613e entre 8
+C 0x6147 por 2
+C 0x6149 A, a 16 bits
+C 0x614c por 2: la tabla es de palabras
+C 0x614d pasos_t: Los cuatro dibujos de correr, a la izquierda y a la derecha
+C 0x6151 la palabra a la que apunta
+C 0x6155 0xCF28 dibujo del corredor
+C 0x6158 devuelve 0
+C 0x615c cae: Baja 8 puntos, o lo que quepa
+C 0x6160 0?
+C 0x6164 +0x0A estado
+C 0x6168 estado = en el aire
+C 0x616a 0xCF19 velocidad
+C 0x616d 0?
+C 0x6174 0xCF18 hacia donde mira
+C 0x6177 1?
+C 0x617b quieto_der: El corredor, 16 x 32
+C 0x6181 quieto_izq: El corredor, 16 x 32
+C 0x6184 0xCF28 dibujo del corredor
+C 0x6187 devuelve 0
+C 0x619b 0xCF6A corredor
+C 0x619f 0xCF69 paso del salto
+C 0x61a2 +0x0A estado
+C 0x61a7 salto doble
+C 0x61ac 0xCF69 paso del salto
+C 0x61af entre 2
+C 0x61b2 0xCF69 paso del salto
+C 0x61b5 menos de 6?
+C 0x61ba +0x0C boton 1 apretado
+C 0x61bf 0?
+C 0x61c5 0xCF69 paso del salto
+C 0x61c8 +0x10 cuenta del estado
+C 0x61cc cuenta del estado = 0x0C
+C 0x61d1 0xCF69 paso del salto
+C 0x61d4 menos de 6?
+C 0x61d9 +0x0C boton 1 apretado
+C 0x61de 0?
+C 0x61e2 +0x10 cuenta del estado
+C 0x61e6 cuenta del estado = 0x06
+C 0x61ea 0xCF69 paso del salto
+C 0x61ed 0xCF69 paso del salto
+C 0x61f0 menos de 16?
+C 0x61f5 A, a 16 bits
+C 0x61f8 salto_t: El salto
+C 0x6200 0?
+C 0x6204 0xCF69 paso del salto
+C 0x6207 0?
+C 0x620e menos de 9?
+C 0x6216 0x08 puntos, con signo
+C 0x621b 0?
+C 0x621f devuelve 0x5
+C 0x6222 0xCF19 velocidad
+C 0x6225 0?
+C 0x622c 0xCF27 acaba de apretar el boton 2
+C 0x622f 0?
+C 0x6233 0xCF69 paso del salto
+C 0x6236 0?
+C 0x623a 0xCF6A corredor
+C 0x623e +0x0F pasos con el brazo o el pie fuera
+C 0x6243 0?
+C 0x6247 +0x0F pasos con el brazo o el pie fuera
+C 0x6251 0xCF6A corredor
+C 0x6255 +0x0F pasos con el brazo o el pie fuera
+C 0x625a 0?
+C 0x625e 0xCF18 hacia donde mira
+C 0x6261 1?
+C 0x6265 frena_der: El corredor, 16 x 32
+C 0x626b frena_izq: El corredor, 16 x 32
+C 0x626e 0xCF28 dibujo del corredor
+C 0x6271 +0x0F pasos con el brazo o el pie fuera
+C 0x6279 0xCF18 hacia donde mira
+C 0x627c 1?
+C 0x6280 corre_der_2: El corredor, 16 x 32
+C 0x6286 corre_izq_2: El corredor, 16 x 32
+C 0x6289 0xCF28 dibujo del corredor
+C 0x628c devuelve 0
+C 0x628e 0xCF6C cuenta del estado
+C 0x6291 se guarda el segundo parametro
+C 0x6292 menos de 16?
+C 0x6297 si se cumple, 0xfff8
+C 0x629d si no, 0x0008
+C 0x62a5 0?
+C 0x62ac menos de 32?
+C 0x62b1 0xCF18 hacia donde mira
+C 0x62b4 1?
+C 0x62bb +0x0E hacia donde mira
+C 0x62c1 0xCF18 hacia donde mira
+C 0x62c5 0xCF88 sonidos pedidos, un bit cada uno
+C 0x62c9 sonido: al suelo
+C 0x62d2 0xCF17 cuenta de pasos
+C 0x62da 1 si se cumple
+C 0x62df 0 si no
+C 0x62e1 8 puntos
+C 0x62e4 se guarda el segundo parametro
+C 0x62e8 0xCF18 hacia donde mira
+C 0x62ec 1?
+C 0x62f0 corre_der_2: El corredor, 16 x 32
+C 0x62f3 0xCF28 dibujo del corredor
+C 0x62f9 +0x13 lleva la pelota
+C 0x62fe 0?
+C 0x6302 +0x13 lleva la pelota
+C 0x630c la palabra a la que apunta
+C 0x6310 0xCE0A la pelota: X
+C 0x6318 despedido_der: El corredor, 16 x 32
+C 0x631b 0xCF28 dibujo del corredor
+C 0x631e devuelve 0
+C 0x6320 menos de 16?
+C 0x6326 0xCF18 hacia donde mira
+C 0x6329 1?
+C 0x632d despedido_izq: El corredor, 16 x 32
+C 0x6333 despedido_der: El corredor, 16 x 32
+C 0x6336 0xCF28 dibujo del corredor
+C 0x633a A, a 16 bits
+C 0x633d salto_t: El salto
+C 0x6342 mueve_y: Sube o baja A puntos al corredor si cabe
+C 0x6348 0x08 puntos, con signo
+C 0x634a se guarda el segundo parametro
+C 0x634b mueve_y: Sube o baja A puntos al corredor si cabe
+C 0x634f 0?
+C 0x6353 +0x0E hacia donde mira
+C 0x6357 0xCF18 hacia donde mira
+C 0x635a cambia de signo
+C 0x635c 0xCF18 hacia donde mira
+C 0x6360 0xCF88 sonidos pedidos, un bit cada uno
+C 0x6364 sonido: al suelo
+C 0x636d 4 puntos
+C 0x6372 devuelve 0
+C 0x6374 menos de 6?
+C 0x6379 0xCF88 sonidos pedidos, un bit cada uno
+C 0x637d sonido: al suelo
+C 0x6380 0xCF88 sonidos pedidos, un bit cada uno
+C 0x6383 devuelve 0xe
+C 0x6386 0xCF18 hacia donde mira
+C 0x6389 1?
+C 0x638d despedido_der: El corredor, 16 x 32
+C 0x6393 despedido_izq: El corredor, 16 x 32
+C 0x6396 0xCF28 dibujo del corredor
+C 0x6399 8 puntos
+C 0x639e devuelve 0
+C 0x63a0 menos de 76?
+C 0x63a5 +0x1A energia
+C 0x63aa 0?
+C 0x63ae +0x14 poder: 1 a salvo, 2 leche, 3 frasco azul
+C 0x63b4 +0x1A energia
+C 0x63bb +0x15 lo que le queda al poder
+C 0x63bf a lo que le queda al poder
+C 0x63c3 +0x10 cuenta del estado
+C 0x63cc 0?
+C 0x63d0 +0x13 lleva la pelota
+C 0x63d5 0?
+C 0x63d9 +0x13 lleva la pelota
+C 0x63de 0xCDF7 la pelota: cuenta
+C 0x63e4 la palabra a la que apunta
+C 0x63e8 0xCE0A la pelota: X
+C 0x63f0 0xCF18 hacia donde mira
+C 0x63f3 1?
+C 0x63f7 sentado_der: El corredor, 16 x 32
+C 0x63fd sentado_izq: El corredor, 16 x 32
+C 0x6400 0xCF28 dibujo del corredor
+C 0x6405 se guarda el segundo parametro
+C 0x640a 0?
+C 0x6410 la palabra a la que apunta
+C 0x6413 +0x08 Y
+C 0x641d guarda la palabra
+C 0x6420 devuelve 0
+C 0x642d 0xCF16 estado del corredor
+C 0x6430 golpeado
+C 0x6438 +0x1C es del ordenador
+C 0x643d 0?
+C 0x6441 +0x1E mando del ordenador
+C 0x6448 rumbo_t: De la direccion del mando al estado
+C 0x644f 1?
+C 0x645b 0: 0 cursores, 1 y 2 mandos
+C 0x645f 0?
+C 0x6468 A, a 16 bits
+C 0x646b rumbo_t: De la direccion del mando al estado
+C 0x6473 0xCF16 estado del corredor
+C 0x6476 golpeado
+C 0x647d +0x1C es del ordenador
+C 0x6482 0?
+C 0x6486 +0x1F boton 1 del ordenador
+C 0x648d 1?
+C 0x6493 boton_de: GTTRIG de A
+C 0x6498 boton_de: GTTRIG de A
+C 0x649b 0?
+C 0x64a1 boton_de: GTTRIG de A
+C 0x64a4 0?
+C 0x64a8 devuelve 0x1
+C 0x64ab devuelve 0
+C 0x64af 0xCF16 estado del corredor
+C 0x64b2 golpeado
+C 0x64b9 +0x1C es del ordenador
+C 0x64be 0?
+C 0x64c2 +0x20 boton 2 del ordenador
+C 0x64c9 1?
+C 0x64cf boton_b: El segundo boton
+C 0x64d4 boton_b: El segundo boton
+C 0x64d7 0?
+C 0x64dd boton_b: El segundo boton
+C 0x64e0 0?
+C 0x64e4 devuelve 0x1
+C 0x64e7 devuelve 0
+C 0x64f0 0xCCC3 corredor 1: Y de su ventana
+C 0x64f9 0xCCBC corredor 1: X de su ventana
+C 0x64fc resta de 16 bits
+C 0x6505 0xCF6F X
+C 0x650f 0?
+C 0x6514 0xCF6D nombres en la VRAM
+C 0x651a 0xCF71 Y
+C 0x651d 0xCCE6 corredor 2: Y de su ventana
+C 0x6522 0xCCDF corredor 2: X de su ventana
+C 0x6526 0xCF6F X
+C 0x652c resta de 16 bits
+C 0x6539 0xCF6D nombres en la VRAM
+C 0x6548 compara BC con 0x00f1
+C 0x6555 compara HL con 0x0101
+C 0x6571 0xCF72 letras que se ven
+C 0x6579 0xCF72 letras que se ven
+C 0x6585 menos de 89?
+C 0x658b es 80?
+C 0x6590 si se cumple, 0x0003
+C 0x6596 si no, 0x000c
+C 0x6599 se guarda el segundo parametro
+C 0x659a 0xCF72 letras que se ven
+C 0x65a0 0xCF72 letras que se ven
+C 0x65a4 0?
+C 0x65ae 3 veces entre dos
+C 0x65b7 A, a 16 bits
+C 0x65c2 0xCF6D nombres en la VRAM
+C 0x65c5 0xCF72 letras que se ven
+C 0x65d3 0xCF15 a que corredor le toca
+C 0x65d6 0xCF79 sprites
+C 0x65d9 0xC88A banco puesto en 0xA000
+C 0x65dd 0xCF73 poder
+C 0x65e1 0xCF78 banco de antes
+C 0x65e4 banco 0x0F
+C 0x65ea +0x0B colores puestos
+C 0x65ee se guarda el segundo parametro
+C 0x65ef 0xCF73 poder
+C 0x65f8 +0x0B colores puestos
+C 0x65fc a colores puestos
+C 0x65fd 0xCF79 sprites
+C 0x6601 por 4
+C 0x6604 A, a 16 bits
+C 0x6608 colores_t: El primer color de cada corredor en sus cuatro casos
+C 0x6612 si se cumple, 0x006f
+C 0x6618 si no, 0x0061
+C 0x6621 +0x21 dibujo puesto
+C 0x6625 la palabra a la que apunta
+C 0x6628 0xCF28 dibujo del corredor
+C 0x662b se guarda el segundo parametro
+C 0x662c son la misma ficha?
+C 0x6636 0xCF28 dibujo del corredor
+C 0x663a +0x21 dibujo puesto
+C 0x663f a dibujo puesto
+C 0x6642 0xCF79 sprites
+C 0x6649 +0x08 Y
+C 0x664e +0x09 Y de su ventana
+C 0x6652 menos Y de su ventana
+C 0x6653 0xCF7A Y en su ventana
+C 0x6656 el signo
+C 0x665c 0xCF7A Y en su ventana
+C 0x665f +0x12 primera linea de su ventana
+C 0x6663 0xCF7A Y en su ventana
+C 0x6668 se guarda el segundo parametro
+C 0x6669 +0x16 X en la pantalla
+C 0x666e 0xCF79 sprites
+C 0x6671 por 4
+C 0x6673 0xCF79 sprites
+C 0x6679 0xCD02 el otro
+C 0x667c 0xCF74 el otro
+C 0x6681 la palabra a la que apunta
+C 0x6684 0xCF74 el otro
+C 0x6687 resta de 16 bits
+C 0x6690 +0x16 X en la pantalla
+C 0x669b 0xCF76 X en la ventana del otro
+C 0x66a1 menos de 1?
+C 0x66a6 +0x08 Y
+C 0x66ab 0xCF74 el otro
+C 0x66af +0x09 Y de su ventana
+C 0x66b3 menos Y de su ventana
+C 0x66bb +0x12 primera linea de su ventana
+C 0x66c0 mas primera linea de su ventana
+C 0x66c4 0xCF76 X en la ventana del otro
+C 0x66c8 0xCF79 sprites
+C 0x66d6 0xCF79 sprites
+C 0x66e6 0xCF79 sprites
+C 0x66f1 0xCF79 sprites
+C 0x66f7 esconde_corredor: Dos sprites fuera, en las dos tablas
+C 0x66fd esconde_corredor: Dos sprites fuera, en las dos tablas
+C 0x6700 0xCF78 banco de antes
+C 0x6787 0xCF8F cuadros del tiempo
+C 0x678b 0xCF8F cuadros del tiempo
+C 0x678f 0xCF85 compas de esta
+C 0x6797 0xCF8F cuadros del tiempo
+C 0x679a 0xCF91 musica pedida
+C 0x679d 0?
+C 0x67a1 0xCF92 musica en curso
+C 0x67a4 0xCF91 musica pedida
+C 0x67ab 0xCF91 musica pedida
+C 0x67b4 0xCF8F cuadros del tiempo
+C 0x67b7 0?
+C 0x67bb 0xCF92 musica en curso
+C 0x67be 0?
+C 0x67c5 0xCF90 cuadros del sonido
+C 0x67c9 0xCF90 cuadros del sonido
+C 0x67d2 0xCF90 cuadros del sonido
+C 0x67d5 0xCF88 sonidos pedidos, un bit cada uno
+C 0x67d8 HL es 0?
+C 0x67dd 0xCF88 sonidos pedidos, un bit cada uno
+C 0x67e9 volumenes: Los tres canales siguen la forma de su volumen
+C 0x67ec 0xCF90 cuadros del sonido
+C 0x67ef 0?
+C 0x67f0 volumenes: Los tres canales siguen la forma de su volumen
+C 0x67f3 0xCF8A sonido en curso
+C 0x67f6 HL es 0?
+C 0x67f8 volumenes: Los tres canales siguen la forma de su volumen
+C 0x6800 0xCFC0 canal
+C 0x6804 0xCF93 los tres canales
+C 0x6807 0xCFC0 canal
+C 0x680c menos de 3?
+C 0x680f se guarda el segundo parametro
+C 0x6811 +0x05 volumen
+C 0x6816 0?
+C 0x681b 0xCF87 canal
+C 0x681e +0x0B por donde va el volumen
+C 0x6824 la palabra a la que apunta
+C 0x6828 guarda la palabra
+C 0x6833 +0x0B por donde va el volumen
+C 0x6844 0xCFC0 canal
+C 0x6850 0xCFC0 canal
+C 0x6855 +0x0F el canal siguiente
+C 0x685d cierra_int: `di`
+C 0x6860 calla_psg: GICINI y el mezclador en 0xB8
+C 0x6866 0xCF8A sonido en curso
+C 0x6869 0xCF88 sonidos pedidos, un bit cada uno
+C 0x686d 0xCF92 musica en curso
+C 0x6870 0xCF91 musica pedida
+C 0x6873 con 0x00
+C 0x6875 0x002D bytes
+C 0x6878 0xCF93 los tres canales
+C 0x687b llena_ram: DE bytes desde HL, con C
+C 0x6881 0xCF7B compas de cada musica
+C 0x6884 compas_t: Cuadros por tiempo de cada musica, menos uno
+C 0x6887 b02 copia_corta: BC bytes de HL a DE
+C 0x688a musica 10
+C 0x688f abre_int: `ei`
+C 0x6893 0xCFC1 ficha del canal
+C 0x6896 0xCFC1 ficha del canal
+C 0x689d la palabra a la que apunta
+C 0x68a1 guarda la palabra
+C 0x68a7 bits 6 y 7: solido
+C 0x68ae 0xCFC4 nota
+C 0x68ba es 192?
+C 0x68bf 0xCFC4 nota
+C 0x68c2 menos de 32?
+C 0x68ca lee_psg: Registro A del PSG
+C 0x68d2 R7
+C 0x68d4 psg_musica: Escribe en el PSG, salvo en el canal A si hay un sonido en curso
+C 0x68db por 2
+C 0x68dd R6
+C 0x68df psg_musica: Escribe en el PSG, salvo en el canal A si hay un sonido en curso
+C 0x68e3 menos de 48?
+C 0x68ea 0xCF86 hay ruido
+C 0x68f0 0xCFC1 ficha del canal
+C 0x68f4 +0x03 lo que duran las notas
+C 0x68f9 +0x02 tiempos que le quedan a la nota
+C 0x68fd a tiempos que le quedan a la nota
+C 0x68fe +0x0D la forma del volumen
+C 0x6902 la palabra a la que apunta
+C 0x6905 +0x0B por donde va el volumen
+C 0x6909 a por donde va el volumen
+C 0x690c devuelve 0
+C 0x690e menos de 16?
+C 0x6915 A, a 16 bits
+C 0x6918 por 16
+C 0x691c formas_t: Siete formas de volumen, de 16 bytes
+C 0x6921 0xCFC1 ficha del canal
+C 0x6925 +0x0D la forma del volumen
+C 0x6929 a la forma del volumen
+C 0x692d +0x0B por donde va el volumen
+C 0x6931 a por donde va el volumen
+C 0x6938 menos de 64?
+C 0x693d +0x02 tiempos que le quedan a la nota
+C 0x6941 0xCFC4 nota
+C 0x6945 +0x03 lo que duran las notas
+C 0x6949 a lo que duran las notas
+C 0x694b es 128?
+C 0x6950 +0x05 volumen
+C 0x6954 volumen = 0x00
+C 0x6958 +0x06 canal
+C 0x6962 devuelve 0
+C 0x6964 e es 0?
+C 0x6969 +0x06 canal
+C 0x696f 0xCFC3 canal
+C 0x6972 0?
+C 0x6976 0xCF86 hay ruido
+C 0x6979 0?
+C 0x697f lee_psg: Registro A del PSG
+C 0x6985 R7
+C 0x6987 psg_musica: Escribe en el PSG, salvo en el canal A si hay un sonido en curso
+C 0x698b 0xCF86 hay ruido
+C 0x6993 lee_psg: Registro A del PSG
+C 0x699b R7
+C 0x699d psg_musica: Escribe en el PSG, salvo en el canal A si hay un sonido en curso
+C 0x69a1 +0x0B por donde va el volumen
+C 0x69a5 la palabra a la que apunta
+C 0x69a9 +0x05 volumen
+C 0x69ad a volumen
+C 0x69ae se guarda el segundo parametro
+C 0x69b0 0xCFC3 canal
+C 0x69b3 0xCFC3 canal
+C 0x69b8 psg_musica: Escribe en el PSG, salvo en el canal A si hay un sonido en curso
+C 0x69bb 0xCFC4 nota
+C 0x69c1 notas_t: Periodos de las 64 notas del PSG
+C 0x69c5 la palabra a la que apunta
+C 0x69c8 se guarda el segundo parametro
+C 0x69c9 0xCFC3 canal
+C 0x69cc por 2
+C 0x69cd 0xCFC3 canal
+C 0x69d5 0xCFC3 canal
+C 0x69dd +0x03 lo que duran las notas
+C 0x69e2 +0x02 tiempos que le quedan a la nota
+C 0x69e6 a tiempos que le quedan a la nota
+C 0x69e7 +0x0D la forma del volumen
+C 0x69eb la palabra a la que apunta
+C 0x69ee +0x0B por donde va el volumen
+C 0x69f2 a por donde va el volumen
+C 0x69f5 devuelve 0
+C 0x69f7 0xCFC5 ficha del canal
+C 0x69fb +0x07 por donde va la lista
+C 0x69ff la palabra a la que apunta
+C 0x6a05 0xCFC5 ficha del canal
+C 0x6a08 +0x07 por donde va la lista
+C 0x6a19 la palabra a la que apunta
+C 0x6a1e menos de 254?
+C 0x6a22 guarda la palabra
+C 0x6a27 dos bytes mas alla
+C 0x6a29 dos bytes mas alla
+C 0x6a2c devuelve 0
+C 0x6a2f 0xCFC9 canal
+C 0x6a32 0xCF93 los tres canales
+C 0x6a35 0xCFC7 ficha del canal
+C 0x6a38 menos de 3?
+C 0x6a3b 0xCF87 canal
+C 0x6a3f dos bytes mas alla
+C 0x6a45 0?
+C 0x6a4c lee_nota: Las ordenes de la frase del canal HL
+C 0x6a4f 0?
+C 0x6a53 0xCFC7 ficha del canal
+C 0x6a57 +0x04 veces que falta la frase
+C 0x6a61 +0x09 la frase de la lista
+C 0x6a65 la palabra a la que apunta
+C 0x6a68 +0x07 por donde va la lista
+C 0x6a6c a por donde va la lista
+C 0x6a6f +0x07 por donde va la lista
+C 0x6a82 la palabra a la que apunta
+C 0x6a87 guarda la palabra
+C 0x6a8d +0x09 la frase de la lista
+C 0x6a91 se guarda el segundo parametro
+C 0x6aa1 0xCFC9 canal
+C 0x6aa4 0?
+C 0x6ab0 0xCF91 musica pedida
+C 0x6aba = 0x00
+C 0x6abc R8
+C 0x6ac1 = 0x00
+C 0x6ac3 R9
+C 0x6ac8 = 0x00
+C 0x6aca R10
+C 0x6ad0 0xCFC7 ficha del canal
+C 0x6ad3 lee_nota: Las ordenes de la frase del canal HL
+C 0x6ad6 0xCFC9 canal
+C 0x6ada 0xCFC9 canal
+C 0x6add 0xCFC7 ficha del canal
+C 0x6ae0 +0x0F el canal siguiente
+C 0x6ae4 0xCFC7 ficha del canal
+C 0x6aea 0xCFCA musica
+C 0x6aef 0xCF86 hay ruido
+C 0x6af3 0xCF92 musica en curso
+C 0x6af6 con 0x00
+C 0x6af8 0x002D bytes
+C 0x6afb 0xCF93 los tres canales
+C 0x6aff llena_ram: DE bytes desde HL, con C
+C 0x6b03 0xCF93 los tres canales
+C 0x6b08 menos de 3?
+C 0x6b0f 0xCFCB ficha del canal
+C 0x6b12 A, a 16 bits
+C 0x6b15 por 2
+C 0x6b18 0xCFCA musica
+C 0x6b1c A, a 16 bits
+C 0x6b1f por 2
+C 0x6b22 por 2
+C 0x6b29 la palabra a la que apunta
+C 0x6b2c 0xCFCB ficha del canal
+C 0x6b31 +0x09 la frase de la lista
+C 0x6b35 a la frase de la lista
+C 0x6b38 +0x07 por donde va la lista
+C 0x6b3c a por donde va la lista
+C 0x6b3f +0x03 lo que duran las notas
+C 0x6b43 lo que duran las notas = 0x00
+C 0x6b45 +0x02 tiempos que le quedan a la nota
+C 0x6b49 tiempos que le quedan a la nota = 0x00
+C 0x6b4b +0x05 volumen
+C 0x6b51 +0x06 canal
+C 0x6b56 a canal
+C 0x6b61 +0x0F el canal siguiente
+C 0x6b6a A, a 16 bits
+C 0x6b6d 0xCF7B compas de cada musica
+C 0x6b72 0xCF85 compas de esta
+C 0x6b79 0xCFCD sonidos pedidos
+C 0x6b82 0xCFCF sonido
+C 0x6b85 HL es 0?
+C 0x6b89 0xCFCD sonidos pedidos
+C 0x6b9b 0xCFCF sonido
+C 0x6ba2 por 2: la tabla es de palabras
+C 0x6ba3 sonidos_t: Los 16 sonidos, del bit 15 al 0
+C 0x6ba7 la palabra a la que apunta
+C 0x6bab 0xCF8C por donde va el sonido
+C 0x6bae 0xCF8C por donde va el sonido
+C 0x6bb2 0xCFCF sonido
+C 0x6bbc 0xCF8E el sonido lleva ruido
+C 0x6bc1 R7
+C 0x6bc3 psg: Registro A del PSG = E
+C 0x6bca 0xCF8E el sonido lleva ruido
+C 0x6bcd = 0xB8
+C 0x6bcf R7
+C 0x6bd1 psg: Registro A del PSG = E
+C 0x6bd4 0xCFCF sonido
+C 0x6bda R1
+C 0x6be3 1 veces entre dos
+C 0x6be8 0xCFCF sonido
+C 0x6bee 0xCFCF sonido
+C 0x6bf4 0xCF8C por donde va el sonido
+C 0x6bf8 0xCF8C por donde va el sonido
+C 0x6c04 0xCF8A sonido en curso
+C 0x6c07 = 0x00
+C 0x6c09 R8
+C 0x6c0f 0xCF8E el sonido lleva ruido
+C 0x6c14 0?
+C 0x6c19 entre 8
+C 0x6c1f R6
+C 0x6c2b R0
+C 0x6c33 R8
+C 0x6c39 0xCFD0 registro
+C 0x6c3c 0xCF87 canal
+C 0x6c3f 0?
+C 0x6c43 0xCF8A sonido en curso
+C 0x6c46 HL es 0?
+C 0x6c49 0xCFD0 registro
+C 0x6c4c psg: Registro A del PSG = E
+C 0x6c57 llena_ram: DE bytes desde HL, con C
+C 0x74f1 0xCFD5 fila
+C 0x74f4 menos de 15?
+C 0x74f9 0xCFD2 columna
+C 0x74fd casilla_cosa: La casilla, si es una cosa puesta en el mapa
+C 0x7501 0?
+C 0x7505 0xCFD4 casilla
+C 0x7508 0xCFD5 fila
+C 0x750c por 16
+C 0x7512 0xCFD2 columna
+C 0x7515 por 16
+C 0x751b 0xCFD4 casilla
+C 0x7528 0xCFD2 columna
+C 0x752b casilla 0x00
+C 0x7532 0xCFD5 fila
+C 0x7535 0xCFD2 columna
+C 0x755d 0xCFD8 X
+C 0x7560 0xCFD7 estado
+C 0x7564 0xCFD6 tipo
+C 0x7567 A, a 16 bits
+C 0x756a altura_t: Lo que mide cada tipo, en cuadros de 16 lineas
+C 0x756f 0xCEFF mitades de cosa libres
+C 0x7576 devuelve 0
+C 0x7578 0xCEFF mitades de cosa libres
+C 0x757f 0xCDD6 las ocho cosas, menos una ficha
+C 0x7582 +0x1D la ficha siguiente
+C 0x7588 0?
+C 0x758e 0xCEF8 la cosa recien creada
+C 0x7591 0xCFD7 estado
+C 0x7595 0xCFD6 tipo
+C 0x7598 +0x03 tipo
+C 0x759c a tipo
+C 0x75a7 0 si no
+C 0x75a8 +0x06 no la mata un bloque
+C 0x75ac a no la mata un bloque
+C 0x75ad +0x05 alto, en mitades
+C 0x75b1 a alto, en mitades
+C 0x75b2 +0x17 X
+C 0x75b6 se guarda el segundo parametro
+C 0x75b8 0xCFD8 X
+C 0x75bc guarda la palabra
+C 0x75bf el parametro de la pila, 0x0004
+C 0x75c5 +0x01 Y
+C 0x75c9 a Y
+C 0x75ca +0x02 hacia donde va
+C 0x75ce 0xCF18 hacia donde mira
+C 0x75d4 +0x0A otra cuenta
+C 0x75d9 a otra cuenta
+C 0x75da +0x09 cuenta propia
+C 0x75de a cuenta propia
+C 0x75df +0x04 cuenta
+C 0x75e3 a cuenta
+C 0x75e4 +0x08 quien la ha matado
+C 0x75e8 a quien la ha matado
+C 0x75e9 +0x10 vista de la ventana 2
+C 0x75ed a vista de la ventana 2
+C 0x75ee +0x0B vista de la ventana 1
+C 0x75f2 a vista de la ventana 1
+C 0x75f3 +0x15 dibujo cargado
+C 0x75f7 dibujo cargado = 0x00
+C 0x75fc 0xCD00 el corredor que se mueve
+C 0x7600 +0x19 el corredor que la ha sacado
+C 0x7605 a el corredor que la ha sacado
+C 0x7615 0xCDD6 las ocho cosas, menos una ficha
+C 0x7618 +0x1D la ficha siguiente
+C 0x761e 0xCFDD cosa
+C 0x7624 0xCFD1 estado de la cosa
+C 0x762b 0?
+C 0x762f 0xCFDD cosa
+C 0x7633 +0x15 dibujo cargado
+C 0x7637 0xCFDA estado
+C 0x763a la palabra a la que apunta
+C 0x763e 0xCEFD dibujo de la cosa
+C 0x7641 se guarda el segundo parametro
+C 0x7642 0xCFDA estado
+C 0x7645 menos de 10?
+C 0x764e +0x03 tipo
+C 0x7653 0xCEFC tipo de la cosa
+C 0x7659 por 2: la tabla es de palabras
+C 0x765a 0xC266 rutina de cada tipo de cosa
+C 0x765e la palabra a la que apunta
+C 0x7662 +0x04 cuenta
+C 0x766e 0xCFDD cosa
+C 0x7673 0xCEFC tipo de la cosa
+C 0x7676 0xCFDD cosa
+C 0x7680 +0x17 X
+C 0x7685 la palabra a la que apunta
+C 0x7688 0xCD00 el corredor que se mueve
+C 0x768b dos bytes mas alla
+C 0x768d resta de 16 bits
+C 0x7694 +0x10 vista de la ventana 2
+C 0x7699 compara HL con 0x0121
+C 0x76a3 0xCD02 el otro
+C 0x76a6 dos bytes mas alla
+C 0x76a8 resta de 16 bits
+C 0x76af +0x10 vista de la ventana 2
+C 0x76b4 compara HL con 0x0121
+C 0x76bd +0x01 Y
+C 0x76c2 entre 16
+C 0x76ca 0xCFDB X
+C 0x76cf se guarda el segundo parametro
+C 0x76d0 0xCFDB X
+C 0x76d6 4 veces entre dos
+C 0x76d8 b02 entre_hl: HL dividido por dos, B veces
+C 0x76dd casilla: La casilla tal cual
+C 0x76e3 0?
+C 0x76e7 0xCEFC tipo de la cosa
+C 0x76f1 +0x04 cuenta
+C 0x76f8 0xCEFC tipo de la cosa
+C 0x76ff pinta_y_sigue: Suma uno a la cuenta y la pinta
+C 0x7708 A, a 16 bits
+C 0x770b por 2: la tabla es de palabras
+C 0x770c comunes_t: Estados 0x0A a 0x0E, iguales para todas
+C 0x7710 la palabra a la que apunta
+C 0x7714 +0x03 tipo
+C 0x771a +0x04 cuenta
+C 0x7726 +0x04 cuenta
+C 0x772a uno mas: cuenta
+C 0x772c b02 pinta_cosa: La cosa HL en las dos ventanas, si se ve
+C 0x7736 +0x17 X
+C 0x773a X = 0x00
+C 0x773f +0x05 alto, en mitades
+C 0x7743 0xCEFF mitades de cosa libres
+C 0x774e +0x19 el corredor que la ha sacado
+C 0x7752 la palabra a la que apunta
+C 0x7755 +0x19 tiene una en el aire
+C 0x7759 tiene una en el aire = 0x00
+C 0x7777 menos de 11?
+C 0x777c +0x08 quien la ha matado
+C 0x7781 0?
+C 0x7785 si se cumple, 0x000d
+C 0x778b si no, 0x000e
+C 0x7790 +0x04 cuenta
+C 0x7794 cuenta = 0xFF
+C 0x7797 entre 2
+C 0x779a A, a 16 bits
+C 0x779d por 2
+C 0x779f +0x05 alto, en mitades
+C 0x77a4 1?
+C 0x77a8 nube_t: La explosion de las cosas bajas
+C 0x77ae nube_alta_t: La de las altas
+C 0x77b3 la palabra a la que apunta
+C 0x77b7 0xCEFD dibujo de la cosa
+C 0x77d5 se guarda el segundo parametro
+C 0x77d6 0?
+C 0x77dd por 2
+C 0x77df letrero_t: Su letrero
+C 0x77e3 la palabra a la que apunta
+C 0x77e7 0xCEFD dibujo de la cosa
+C 0x77ea +0x08 quien la ha matado
+C 0x77f0 A, a 16 bits
+C 0x77f5 por 2
+C 0x77f8 por 16
+C 0x77fe 0xCCBA corredor 1
+C 0x7806 por 2: la tabla es de palabras
+C 0x7807 puntos_t: Los puntos de cada caso, entre diez
+C 0x780b la palabra a la que apunta
+C 0x7815 menos de 32?
+C 0x781e +0x01 Y
+C 0x7824 0x0000 puntos
+C 0x7827 vuela: DE a la X
+C 0x7831 menos de 8?
+C 0x7836 e es 0?
+C 0x7843 +0x04 cuenta
+C 0x7847 a cuenta
+C 0x7848 cascote_dib: Dibujo, colores por linea y contorno
+C 0x784b 0xCEFD dibujo de la cosa
+C 0x784e +0x01 Y
+C 0x7860 +0x01 Y
+C 0x7869 menos de 224?
+C 0x7872 es 30?
+C 0x7877 si se cumple, 0x0003
+C 0x7883 vuela: DE a la X
+C 0x7888 0xCFE2 quien mata
+C 0x788c 0xCFE1 Y
+C 0x788f 0xCFDF X
+C 0x7893 0xCFE3 hay algo duro
+C 0x7896 0xCDD6 las ocho cosas, menos una ficha
+C 0x7899 +0x1D la ficha siguiente
+C 0x789f es 255?
+C 0x78a4 se guarda el segundo parametro
+C 0x78ab +0x17 X
+C 0x78af se guarda el segundo parametro
+C 0x78b1 0xCFDF X
+C 0x78b5 resta de 16 bits
+C 0x78c1 compara HL con 0x001f
+C 0x78ca +0x01 Y
+C 0x78ce 0xCFE1 Y
+C 0x78d5 +0x05 alto, en mitades
+C 0x78da por 16
+C 0x78e4 +0x06 no la mata un bloque
+C 0x78e9 0?
+C 0x78f0 +0x04 cuenta
+C 0x78f4 cuenta = 0x00
+C 0x78f6 +0x08 quien la ha matado
+C 0x78fa 0xCFE2 quien mata
+C 0x78fe 0xCF88 sonidos pedidos, un bit cada uno
+C 0x7902 sonido: enemigo muerto
+C 0x7905 0xCF88 sonidos pedidos, un bit cada uno
+C 0x790d 0xCFE3 hay algo duro
+C 0x7914 0xCFE3 hay algo duro
+C 0x7919 0xCFE4 cosa
+C 0x791c 0xCFE6 Y
+C 0x7921 entre 16
+C 0x7929 +0x17 X
+C 0x792d la palabra a la que apunta
+C 0x7931 4 veces entre dos
+C 0x7934 b02 entre_hl: HL dividido por dos, B veces
+C 0x7937 0xCFE7 columna
+C 0x7940 0?
+C 0x794b 0xCFE7 columna
+C 0x7953 0?
+C 0x7957 0xCFE6 Y
+C 0x7960 0?
+C 0x7964 0xCFE4 cosa
+C 0x796c devuelve 0x1
+C 0x796f devuelve 0
+C 0x7971 se guarda el segundo parametro
+C 0x7974 0xCFE9 cosa
+C 0x7978 +0x17 X
+C 0x797c la palabra a la que apunta
+C 0x7982 0xCFED X nueva
+C 0x7985 compara HL con 0x3ff1
+C 0x798e devuelve 0
+C 0x7991 el signo
+C 0x7996 4 veces entre dos
+C 0x7998 b02 entre_hl: HL dividido por dos, B veces
+C 0x79a2 4 veces entre dos
+C 0x79a4 b02 entre_hl: HL dividido por dos, B veces
+C 0x79a8 0xCFE9 cosa
+C 0x79ac 0xCFEB columna
+C 0x79b0 +0x01 Y
+C 0x79b5 0xCFEF Y
+C 0x79b8 entre 16
+C 0x79be se guarda el segundo parametro
+C 0x79c0 0xCFEB columna
+C 0x79c8 0?
+C 0x79ce 0xCFEF Y
+C 0x79d3 entre 16
+C 0x79df 0?
+C 0x79e4 +0x05 alto, en mitades
+C 0x79ea menos de 2?
+C 0x79ef 0xCFEF Y
+C 0x79f4 entre 16
+C 0x7a00 0?
+C 0x7a04 +0x17 X
+C 0x7a09 0xCFED X nueva
+C 0x7a10 devuelve 0x1
+C 0x7a13 devuelve 0
+C 0x7a15 0xCFF0 cosa
+C 0x7a1d 0xCFF4 Y nueva
+C 0x7a23 menos de 225?
+C 0x7a28 +0x05 alto, en mitades
+C 0x7a2d menos de 2?
+C 0x7a32 1 si se cumple
+C 0x7a37 0 si no
+C 0x7a39 L es 0?
+C 0x7a3e 0xCFF4 Y nueva
+C 0x7a43 menos de 209?
+C 0x7a48 devuelve 0
+C 0x7a4b el signo
+C 0x7a50 0xCFF4 Y nueva
+C 0x7a55 entre 16
+C 0x7a5e L es 0?
+C 0x7a63 si se cumple, 0x001f
+C 0x7a69 si no, 0x000f
+C 0x7a72 entre 16
+C 0x7a7a se guarda el segundo parametro
+C 0x7a7b 0xCFF0 cosa
+C 0x7a7f +0x17 X
+C 0x7a83 la palabra a la que apunta
+C 0x7a87 4 veces entre dos
+C 0x7a89 0xCFF2 X
+C 0x7a8c b02 entre_hl: HL dividido por dos, B veces
+C 0x7a90 se guarda el segundo parametro
+C 0x7a95 0xCFF2 X
+C 0x7a99 0?
+C 0x7aa2 4 veces entre dos
+C 0x7aa4 b02 entre_hl: HL dividido por dos, B veces
+C 0x7aab 0?
+C 0x7aaf 0xCFF0 cosa
+C 0x7ab4 devuelve 0x1
+C 0x7ab7 devuelve 0
+C 0x7abc +0x17 X
+C 0x7ac0 la palabra a la que apunta
+C 0x7ac5 compara HL con 0x3ff1
+C 0x7ace +0x17 X
+C 0x7ad3 0xCFF5 cosa
+C 0x7ad7 la palabra a la que apunta
+C 0x7add 0xCFF5 cosa
+C 0x7ae4 guarda la palabra
+C 0x7ae7 +0x01 Y
+C 0x7af0 0xCFF7 cosa
+C 0x7af3 +0x17 X
+C 0x7af7 la palabra a la que apunta
+C 0x7afd compara DE con 0x3ff1
+C 0x7b06 0xCD00 el corredor que se mueve
+C 0x7b09 dos bytes mas alla
+C 0x7b0b resta de 16 bits
+C 0x7b13 menos de 1?
+C 0x7b18 0xCD02 el otro
+C 0x7b1b dos bytes mas alla
+C 0x7b1d resta de 16 bits
+C 0x7b25 menos de 1?
+C 0x7b2c 0xCFF7 cosa
+C 0x7b30 devuelve 0
+C 0x7b32 0xCFF7 cosa
+C 0x7b35 +0x17 X
+C 0x7b39 a X
+C 0x7b3c devuelve 0x1
+C 0x7b3f se guarda el segundo parametro
+C 0x7b41 0xCE0A la pelota: X
+C 0x7b44 resta de 16 bits
+C 0x7b4f compara HL con 0x0019
+C 0x7b58 0xCDF4 la pelota: Y
+C 0x7b5e menos de 33?
+C 0x7b63 devuelve 0x1
+C 0x7b66 devuelve 0
+C 0x7b6d 0xCFF9 X
+C 0x7b70 0xCFFB Y
+C 0x7b73 0xCD00 el corredor que se mueve
+C 0x7b77 +0x0A estado
+C 0x7b7c golpeado
+C 0x7b8a +0x0C boton 1 apretado
+C 0x7b8e compara HL con 0x0019
+C 0x7b97 +0x0A estado
+C 0x7b9c agachado
+C 0x7ba1 si se cumple, 0xfff8
+C 0x7ba7 si no, 0x0008
+C 0x7bab +0x08 Y
+C 0x7baf 0xCFFB Y
+C 0x7bb5 menos de 33?
+C 0x7bbb 0xCEFA el corredor tocado
+C 0x7bbe devuelve 0x1
+C 0x7bc1 0xCD02 el otro
+C 0x7bc5 +0x0A estado
+C 0x7bca golpeado
+C 0x7bd1 se guarda el segundo parametro
+C 0x7bd3 0xCFF9 X
+C 0x7bde +0x0C boton 1 apretado
+C 0x7be3 compara HL con 0x0019
+C 0x7bec +0x0A estado
+C 0x7bf1 agachado
+C 0x7bf6 si se cumple, 0xfff8
+C 0x7bfc si no, 0x0008
+C 0x7c00 +0x08 Y
+C 0x7c04 0xCFFB Y
+C 0x7c0a menos de 33?
+C 0x7c10 0xCEFA el corredor tocado
+C 0x7c13 devuelve 0x2
+C 0x7c16 devuelve 0
+C 0x7c1c 0xCFFC X
+C 0x7c1f 0xCFFE Y
+C 0x7c23 0xCD00 el corredor que se mueve
+C 0x7c30 +0x0C boton 1 apretado
+C 0x7c34 compara HL con 0x0019
+C 0x7c3d +0x0A estado
+C 0x7c42 agachado
+C 0x7c47 si se cumple, 0xfff8
+C 0x7c4d si no, 0x0008
+C 0x7c51 +0x08 Y
+C 0x7c55 0xCFFE Y
+C 0x7c5b menos de 33?
+C 0x7c61 0xCEFA el corredor tocado
+C 0x7c64 devuelve 0x1
+C 0x7c67 0xCD02 el otro
+C 0x7c6d se guarda el segundo parametro
+C 0x7c6f 0xCFFC X
+C 0x7c7a +0x0C boton 1 apretado
+C 0x7c7f compara HL con 0x0019
+C 0x7c88 +0x0A estado
+C 0x7c8d agachado
+C 0x7c92 si se cumple, 0xfff8
+C 0x7c98 si no, 0x0008
+C 0x7c9c +0x08 Y
+C 0x7ca0 0xCFFE Y
+C 0x7ca6 menos de 33?
+C 0x7cac 0xCEFA el corredor tocado
+C 0x7caf devuelve 0x2
+C 0x7cb2 devuelve 0
+C 0x7cb4 0xCFFF cosa
+C 0x7cbb +0x17 X
+C 0x7cbf la palabra a la que apunta
+C 0x7cc3 toca_corredor: 1 o 2 si
+C 0x7cc7 c es 0?
+C 0x7ccc 0xCEFA el corredor tocado
+C 0x7cd0 +0x14 poder: 1 a salvo, 2 leche, 3 frasco azul
+C 0x7cd5 0?
+C 0x7cd9 +0x0A estado
+C 0x7cdd estado = golpeado
+C 0x7cdf +0x10 cuenta del estado
+C 0x7ce3 cuenta del estado = 0x00
+C 0x7ce5 0xCFFF cosa
+C 0x7ce8 dos bytes mas alla
+C 0x7ceb +0x0E hacia donde mira
+C 0x7cf2 energia: Suma A
+C 0x7cf5 0xCF88 sonidos pedidos, un bit cada uno
+C 0x7cf9 sonido: golpe
+C 0x7cfc 0xCF88 sonidos pedidos, un bit cada uno
+C 0x7cff devuelve 0x1
+C 0x7d02 +0x14 poder: 1 a salvo, 2 leche, 3 frasco azul
+C 0x7d0e 0xCFFF cosa
+C 0x7d13 dos bytes mas alla
+C 0x7d15 dos bytes mas alla
+C 0x7d1b 0xCF15 a que corredor le toca
+C 0x7d21 +0x08 quien la ha matado
+C 0x7d25 a quien la ha matado
+C 0x7d26 0xCF88 sonidos pedidos, un bit cada uno
+C 0x7d2a sonido: enemigo muerto
+C 0x7d2d 0xCF88 sonidos pedidos, un bit cada uno
+C 0x7d30 devuelve 0
+C 0x7d32 0xD001 cosa
+C 0x7d38 0xD001 cosa
+C 0x7d3b +0x17 X
+C 0x7d3f la palabra a la que apunta
+C 0x7d43 toca_corredor: 1 o 2 si
+C 0x7d47 0?
+C 0x7d4b 0xCEFA el corredor tocado
+C 0x7d4f +0x14 poder: 1 a salvo, 2 leche, 3 frasco azul
+C 0x7d54 0?
+C 0x7d59 +0x10 cuenta del estado
+C 0x7d5d cuenta del estado = 0x00
+C 0x7d5f +0x0A estado
+C 0x7d63 estado = golpeado
+C 0x7d67 energia: Suma A
+C 0x7d6b +0x04 cuenta
+C 0x7d6f cuenta = 0xFF
+C 0x7d71 devuelve 0x1
+C 0x7d74 devuelve 0
+C 0x7d76 0xD003 cosa
+C 0x7d7c 0xD003 cosa
+C 0x7d7f +0x17 X
+C 0x7d83 la palabra a la que apunta
+C 0x7d87 toca_corredor: 1 o 2 si
+C 0x7d8b 0?
+C 0x7d8f dos bytes mas alla
+C 0x7d91 dos bytes mas alla
+C 0x7d95 0xCF88 sonidos pedidos, un bit cada uno
+C 0x7d99 sonido: objeto
+C 0x7d9c 0xCF88 sonidos pedidos, un bit cada uno
+C 0x7d9f devuelve 0x1
+C 0x7da2 devuelve 0
+C 0x7da5 menos de 17?
+C 0x7daf baja: La cosa cae 4 puntos si no hay nada debajo
+C 0x7db5 0xFFFC puntos
+C 0x7db9 anda: La cosa avanza DE puntos si cabe
+C 0x7dc2 dos bytes mas alla
+C 0x7dc4 dos bytes mas alla
+C 0x7dce baja: La cosa cae 4 puntos si no hay nada debajo
+C 0x7dd2 cogida: Alguien la toca
+C 0x7dd7 cae_y_cogida: Cae, y mira si la cogen
+C 0x7ddb 0?
+C 0x7de6 +0x14 poder: 1 a salvo, 2 leche, 3 frasco azul
+C 0x7dea poder: 1 a salvo, 2 leche, 3 frasco azul = leche
+C 0x7dec +0x15 lo que le queda al poder
+C 0x7df0 lo que le queda al poder = 0xC8
+C 0x7df3 leche_dib: Dibujo, colores por linea y contorno
+C 0x7df6 0xCEFD dibujo de la cosa
+C 0x7dfb cae_y_cogida: Cae, y mira si la cogen
+C 0x7dff 0?
+C 0x7e06 +0x03 tipo
+C 0x7e0a tipo = 0x03
+C 0x7e0c 0xCEFA el corredor tocado
+C 0x7e0f +0x17 numero
+C 0x7e15 +0x08 quien la ha matado
+C 0x7e19 a quien la ha matado
+C 0x7e1a 0xCF88 sonidos pedidos, un bit cada uno
+C 0x7e1e sonido: puntos
+C 0x7e21 0xCF88 sonidos pedidos, un bit cada uno
+C 0x7e25 oro_dib: Dibujo, colores por linea y contorno
+C 0x7e28 0xCEFD dibujo de la cosa
+C 0x7e2d cae_y_cogida: Cae, y mira si la cogen
+C 0x7e31 0?
+C 0x7e38 0xCEFA el corredor tocado
+C 0x7e3e energia: Suma A
+C 0x7e41 frasco_rojo_dib: Dibujo, colores por linea y contorno
+C 0x7e44 0xCEFD dibujo de la cosa
+C 0x7e6f +0x01 Y
+C 0x7e73 Y = 0xE0
+C 0x7e76 menos de 4?
+C 0x7e8f 0xCEFD dibujo de la cosa
+C 0x7e93 se guarda el segundo parametro
+C 0x7e94 menos de 4?
+C 0x7e99 A, a 16 bits
+C 0x7e9c bote_t: Lo que sube o baja en cada paso de un bote de 32
+C 0x7ea1 +0x02 hacia donde va
+C 0x7ea6 1?
+C 0x7eaa si se cumple, 0x0001
+C 0x7eb0 si no, 0xffff
+C 0x7ebb cogida: Alguien la toca
+C 0x7ec4 +0x03 tipo
+C 0x7ec8 tipo = 0x04
+C 0x7eca 0xCEFA el corredor tocado
+C 0x7ecd +0x17 numero
+C 0x7ed3 +0x08 quien la ha matado
+C 0x7ed7 a quien la ha matado
+C 0x7ed8 0xCF88 sonidos pedidos, un bit cada uno
+C 0x7edc sonido: puntos
+C 0x7edf 0xCF88 sonidos pedidos, un bit cada uno
+C 0x7ee4 cae_y_cogida: Cae, y mira si la cogen
+C 0x7ee8 0?
+C 0x7eef 0xCEFA el corredor tocado
+C 0x7ef3 +0x14 poder: 1 a salvo, 2 leche, 3 frasco azul
+C 0x7ef7 poder: 1 a salvo, 2 leche, 3 frasco azul = frasco azul
+C 0x7ef9 +0x15 lo que le queda al poder
+C 0x7efd lo que le queda al poder = 0xC8
+C 0x7eff frasco_azul_dib: Dibujo, colores por linea y contorno
+C 0x7f02 0xCEFD dibujo de la cosa
+C 0x7f0f 0xD005 cosa
+C 0x7f12 0xCEFC tipo de la cosa
+C 0x7f15 muelle
+C 0x7f1f 0 si no
+C 0x7f25 0xD007 es el muelle
+C 0x7f29 1?
+C 0x7f36 +0x01 Y
+C 0x7f40 se guarda el segundo parametro
+C 0x7f46 0?
+C 0x7f4d 0xCEFA el corredor tocado
+C 0x7f51 +0x0A estado
+C 0x7f55 estado = despedido
+C 0x7f57 +0x10 cuenta del estado
+C 0x7f5b cuenta del estado = 0x00
+C 0x7f60 son la misma ficha?
+C 0x7f74 +0x0E hacia donde mira
+C 0x7f78 a hacia donde mira
+C 0x7f79 0xCF88 sonidos pedidos, un bit cada uno
+C 0x7f7d sonido: despedido
+C 0x7f80 0xCF88 sonidos pedidos, un bit cada uno
+C 0x7f86 0xCDF3 la pelota: estado (0 no esta, 1 bota, 2 cae, 3 salta, 4 la lleva un corredor, 5 un enemigo)
+C 0x7f89 a punto de saltar
+C 0x7f90 +0x01 Y
+C 0x7f95 +0x17 X
+C 0x7f99 la palabra a la que apunta
+C 0x7fa2 0?
+C 0x7fab 0xCDF3 la pelota: estado (0 no esta, 1 bota, 2 cae, 3 salta, 4 la lleva un corredor, 5 un enemigo)
+C 0x7faf 0xCDF7 la pelota: cuenta
+C 0x7fbb e es 0?
+C 0x7fd0 0xD005 cosa
+C 0x7fd5 0xD007 es el muelle
+C 0x7fd8 por 2
+C 0x7fdb A, a 16 bits
+C 0x7fde por 2: la tabla es de palabras
+C 0x7fdf muelle_t: Ladrillo falso, entero y hundido
+C 0x7fe3 la palabra a la que apunta
+C 0x7fe7 0xCEFD dibujo de la cosa

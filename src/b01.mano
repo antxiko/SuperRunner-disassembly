@@ -1,0 +1,397 @@
+# Banco 0x01: fijo en 0x6000. Los estados del corredor que faltan, el motor de sonido y las cosas (enemigos, objetos y la pelota).
+D 0x6000 0x6001 corte_00  El tercer byte del `ld a,(0CF19h)` que empieza en b00:5FFE
+B 0x6001 ===== LOS ESTADOS (sigue) =====
+L 0x6001 agachado_2  Agachado: resbala con la velocidad que llevaba, cae si no hay suelo y recoge la pelota
+C 0x6019 al aire
+C 0x601F 4 o 5: ya la lleva alguien
+C 0x6040 la coge
+C 0x604B el sonido de cogerla
+L 0x6066 patada_estado  Estados 6 y 7: cuatro pasadas; en la tercera, el golpe
+C 0x6078 7: con el boton 2
+L 0x60A0 empujon  Estado 6 con el boton 1 suelto: empuja el bloque
+D 0x60D4 0x60E4 pasos_t  Los cuatro dibujos de correr, a la izquierda y a la derecha
+F 0x60D4 w4
+L 0x60E4 corre  Estados 2 y 3: corre a donde mira
+C 0x60F3 sin suelo: al aire
+C 0x6112 choca con el boton apretado: patada
+C 0x6118 choca: empujon
+L 0x611D corre_dibujo  Cada 8 puntos, otro dibujo; frenando, el de frenar
+L 0x615A quieto  Estado 1
+C 0x6167 sin suelo: al aire
+D 0x6189 0x619A salto_t  El salto: lo que sube o baja en cada paso
+F 0x6189 16
+L 0x619A salta  Estados 8 y 9: sigue la tabla del salto; soltar el boton lo corta
+C 0x61B0 el doble tarda el doble
+C 0x61C3 boton suelto: a la mitad del salto
+C 0x620B no tiene sitio encima
+C 0x6213 5: ya cae
+C 0x624B lanza la pelota blanca o da la patada en el aire
+L 0x628E despedido  Estado 0x0C: vuela hacia atras y hacia arriba 16 pasos, y baja
+C 0x62A9 desde el paso 32
+C 0x62B8 si iba a la derecha cae de pie
+C 0x62CF si iba a la izquierda, tumbado
+C 0x62D5 al principio, 8 puntos por paso
+C 0x6315 la pelota se le escapa hacia arriba
+L 0x6320 golpeado  Estado 0x0B: rebota con la tabla del salto y cae tumbado
+C 0x636A tumbado
+L 0x6374 resbala  Estado 0x0D: seis pasos de resbalon, y al suelo
+L 0x63A0 tumbado  Estado 0x0E: 76 pasos en el suelo; suelta la pelota
+C 0x63B2 1: un rato a salvo
+C 0x63B8 cuanta menos energia, mas largo
+C 0x63C0 en pie
+C 0x63C7 sin energia no se levanta
+C 0x63ED la pelota, botando
+D 0x6422 0x642B rumbo_t  De la direccion del mando al estado: 1 quieto, 3 derecha, 0x0A agachado, 2 izquierda
+F 0x6422 9
+B 0x642B ===== LOS MANDOS =====
+L 0x642B quiere  El estado que pide el mando del corredor; en los estados 0x0B y siguientes, ninguno
+C 0x643E lo lleva el ordenador
+C 0x6453 el segundo jugador, con el mando 2
+C 0x645C el primero, con los cursores
+C 0x6463 o con el mando 1
+L 0x6471 boton_1  El boton 1 de cada uno
+C 0x6491 mando 2
+C 0x6497 espacio
+C 0x649F mando 1
+L 0x64AD boton_2  El boton 2 de cada uno
+C 0x64CD mando 2
+C 0x64D3 GRAPH
+C 0x64DB mando 1
+B 0x64E9 ===== PINTAR EN LAS DOS VENTANAS =====
+L 0x64E9 pinta_casilla  La casilla C en (X HL, Y E), en las dos ventanas si se ve
+C 0x64EC cuatro letras por casilla
+C 0x653C trece lineas mas abajo, la ventana 2
+L 0x6546 en_ventana  Que letras de la casilla caen dentro; 0 si ninguna
+C 0x6551 se sale por la derecha
+C 0x6567 solo las dos de la derecha
+C 0x656D solo las dos de la izquierda
+C 0x657D la ventana mide 88 lineas
+C 0x65BE tabla de nombres, menos una linea y una columna
+D 0x65CB 0x65D3 colores_t  El primer color de cada corredor en sus cuatro casos: normal, a salvo, con leche y con frasco azul
+F 0x65CB 4
+L 0x65D3 pinta_corredor  Colores, dibujo y sprites del corredor en su ventana, y en la del otro si anda cerca
+C 0x65F4 los colores solo si cambian
+C 0x660D con el frasco azul, otro contorno
+C 0x6645 el dibujo solo si cambia
+C 0x66B6 en la ventana del otro
+C 0x66D1 solo se ven las piernas
+C 0x66E1 solo se ve la cabeza
+B 0x6707 ===== EL MOTOR DE SONIDO =====
+D 0x6707 0x6787 notas_t  Periodos de las 64 notas del PSG
+F 0x6707 w12
+L 0x6787 musica  Un cuadro: la musica al ritmo de 0xCF85, los efectos cada seis cuadros y los volumenes
+C 0x67A8 ha cambiado la musica
+C 0x67CC seis cuadros
+C 0x67E0 un sonido pedido
+C 0x67FB el sonido en curso
+L 0x67FE volumenes  Los tres canales siguen la forma de su volumen
+C 0x682E acabada: se queda en el ultimo
+L 0x685D apaga_sonido  Todo a cero, y a tocar la musica 0x0A, que es silencio
+C 0x687E los compases de las diez musicas
+L 0x6893 lee_nota  Las ordenes de la frase del canal HL: 0xFF fin; 0xC0 + n forma del volumen o ruido; 0x40 + n lo que duran las notas; 0x80 + n silencio; y nota
+C 0x68B6 1: acabada
+C 0x68CD ruido en el canal A
+C 0x68D9 el tono del ruido
+C 0x6913 la forma del volumen
+C 0x6956 silencio
+C 0x698E sin ruido
+C 0x69C0 el periodo de la nota
+L 0x69F7 lee_frase  La frase siguiente de la lista: cuantas veces y donde; 0xFE o 0xFF, no hay mas
+L 0x6A2E avanza_musica  Los tres canales, un tiempo
+C 0x6AAD acabada: que nadie la tenga por sonando
+C 0x6AB7 0xFE: vuelve a empezar
+L 0x6AEA empieza_musica  La musica A: las listas de frases de sus tres canales y su compas
+C 0x6B24 seis bytes por musica
+L 0x6B79 empieza_sonido  Del bit mas alto pedido, su sonido: el canal A, y con ruido o tono
+C 0x6B7C el bit 15, el primero
+C 0x6BBF tonos en B y C, ruido en A
+L 0x6BF4 avanza_sonido  Un paso del sonido: el nibble alto, tono; el bajo, volumen
+C 0x6C01 0xFF: fin
+L 0x6C39 psg_musica  Escribe en el PSG, salvo en el canal A si hay un sonido en curso
+L 0x6C50 llena_ram  DE bytes desde HL, con C
+D 0x6C5A 0x6CCA formas_t  Siete formas de volumen, de 16 bytes; 0xFF, se queda como esta. Las musicas usan la 1, la 3, la 5 y la 6
+F 0x6C5A 16
+D 0x6CCA 0x73E0 frases  Las frases de las musicas y, detras de las de cada canal, su lista: veces y direccion; 0xFF fin, 0xFE vuelve a empezar
+D 0x73E0 0x741C musicas_t  Diez musicas: la lista de frases de cada canal
+F 0x73E0 w3
+D 0x741C 0x7426 compas_t  Cuadros por tiempo de cada musica, menos uno
+D 0x7426 0x74CF sonidos_datos  Los sonidos: una cabecera (0x1x, con ruido; si no, el byte alto del periodo) y un byte por paso
+D 0x74CF 0x74EF sonidos_t  Los 16 sonidos, del bit 15 al 0
+F 0x74CF w8
+B 0x74EF ===== LAS COSAS: enemigos, objetos y la pelota =====
+L 0x74EF saca_cosas  Crea las cosas puestas en la columna HL del mapa y borra su casilla
+C 0x7520 estado 1
+D 0x753B 0x755B altura_t  Lo que mide cada tipo, en cuadros de 16 lineas
+F 0x753B 16
+L 0x755B nueva_cosa  Crea la cosa de tipo A en el estado E, en X = BC, con la Y en la pila; 0 si no hay sitio
+C 0x7572 quedan mitades libres?
+C 0x759D de 0x10 en adelante no las mata un bloque
+C 0x75D1 mira al reves que el corredor
+D 0x760B 0x7615 comunes_t  Estados 0x0A a 0x0E, iguales para todas: cascote, (no se usa), explosion, puntos y borrar
+F 0x760B w5
+L 0x7615 mueve_cosas  Una pasada por las ocho cosas: su rutina, la cuenta y a pintarla
+C 0x7627 fin de la lista
+C 0x7656 la rutina del tipo
+L 0x7673 mira_si_lejos  Fuera de las dos ventanas, la cosa vuelve a su casilla del mapa
+C 0x767B la pelota no
+C 0x769A mas de 16 puntos fuera de la ventana 1
+C 0x76B5 y de la 2
+C 0x76EA 0x20 mas el tipo: otra vez en el mapa
+L 0x7725 pinta_y_sigue  Suma uno a la cuenta y la pinta
+L 0x7733 borra  Estado 0x0E: libera el sitio
+C 0x774B la pelota blanca lanzada: se puede lanzar otra
+D 0x775C 0x7768 nube_t  La explosion de las cosas bajas
+F 0x775C w6
+D 0x7768 0x7774 nube_alta_t  La de las altas
+F 0x7768 w6
+L 0x7774 explota  Estado 0x0C: once pasos de explosion; si la ha matado alguien, puntos
+D 0x77BB 0x77C7 puntos_t  Los puntos de cada caso, entre diez
+F 0x77BB w6
+D 0x77C7 0x77D3 letrero_t  Su letrero: 1000, 400, 500, 300, 200, 400
+F 0x77C7 w6
+L 0x77D3 da_puntos  Estado 0x0D: el letrero de los puntos sube 32 pasos
+L 0x782B cascote  Estado 0x0A: los dos trozos de un bloque roto
+C 0x783C el tipo 0x1E salta a la derecha
+L 0x7887 mata_cosas  Mata lo que haya a menos de 16 puntos de (HL, E), por cuenta de C; devuelve 2 si hay algo que no se deja
+C 0x78A6 solo las que estan vivas
+C 0x78EF muere
+C 0x790B una cosa dura: el bloque se para
+L 0x7918 baja  La cosa cae 4 puntos si no hay nada debajo; 1 si ha caido
+L 0x7971 anda  La cosa avanza DE puntos si cabe; 1 si ha podido
+L 0x7A15 sube_baja  La cosa sube o baja E puntos si cabe; 1 si ha podido
+L 0x7AB9 suma  DE a la X de la cosa y C a la Y, sin mirar nada
+L 0x7AF0 vuela  DE a la X; si se sale de las dos ventanas, se borra
+L 0x7B3F toca_pelota  1 si (HL, E) toca la pelota
+L 0x7B68 toca_corredor  1 o 2 si (HL, E) toca a un corredor que no este caido; cual, en 0xCEFA
+L 0x7C18 toca_a_alguien  Igual, aunque este caido
+L 0x7CB4 ataca  La cosa toca a un corredor: lo tumba y le quita 3; si va con leche o frasco azul, muere ella
+C 0x7CF0 3 menos
+C 0x7D07 leche o frasco azul
+L 0x7D32 golpea  Igual, pero con los que tienen poder no pasa nada
+L 0x7D76 cogida  Alguien la toca: suena y devuelve 1
+L 0x7DA4 suelta  Cae a un lado hasta que pueda quedarse
+L 0x7DC9 cae_y_cogida  Cae, y mira si la cogen
+L 0x7DD6 leche  Cosa 0x10: 200 pasos en los que tocar a un enemigo lo mata
+L 0x7DFA oro  Cosa 0x11: 300 puntos
+L 0x7E2C frasco_rojo  Cosa 0x15: la energia a tope
+D 0x7E48 0x7E68 bote_t  Lo que sube o baja en cada paso de un bote de 32
+F 0x7E48 16
+L 0x7E68 moneda  Cosa 0x12: sale del suelo dando vueltas; 200 puntos
+L 0x7EE3 frasco_azul  Cosa 0x16: 200 pasos atravesando bloques
+D 0x7F06 0x7F0E muelle_t  Ladrillo falso, entero y hundido; muelle, plano y estirado
+F 0x7F06 w4
+L 0x7F0E muelle  Cosas 0x13 (muelle) y 0x1D (ladrillo falso): lanza por el aire al que lo pisa, atras si va el primero, adelante si no
+D 0x7FEB 0x7FF5 rueda_t  La pelota rodando: cinco dibujos
+F 0x7FEB w5
+D 0x7FF5 0x7FFD vuelta_t  Y dando vueltas en el aire: cuatro
+F 0x7FF5 w4
+L 0x7FFD pelota  Cosa 0x14: la pelota. Sus cinco estados siguen en el banco 2
+C 0x6006 con velocidad, resbala
+C 0x6021 que no la lleve ya otro
+C 0x6034 toca la pelota?
+C 0x6058 mira a la derecha
+C 0x605E mira a la izquierda
+C 0x6087 rompe, mata o tumba
+C 0x60A1 el bloque de delante
+C 0x60C6 el brazo atras
+C 0x6101 avanza lo que diga la velocidad
+C 0x6128 mira hacia donde va?
+C 0x6131 frenando
+C 0x613D con la X se elige el dibujo
+C 0x6171 aun resbala
+C 0x61FD sube o baja
+C 0x6218 pasada la tabla, ocho por paso
+C 0x6229 en el aire tambien avanza
+C 0x6237 sin tocar el boton 2 al despegar
+C 0x624E el golpe en el aire
+C 0x6275 un paso menos con el pie fuera
+C 0x62A1 ocho arriba o abajo
+C 0x62CC el sonido de caer
+C 0x62E5 hacia atras
+C 0x6307 quieta en el aire
+C 0x630A ya no la lleva
+C 0x6345 rebota
+C 0x6367 el sonido de caer
+C 0x636F cuatro puntos por paso
+C 0x639B ocho puntos por paso
+C 0x63A2 aun no ha pasado el tiempo
+C 0x63CD solo al llegar al suelo
+C 0x63E1 ya no la lleva
+C 0x6406 y si no hay suelo, cae
+C 0x640B en el aire
+C 0x6418 se cuadra en su casilla
+C 0x6435 1: lo mismo que quieto
+C 0x6455 GTSTCK(2)
+C 0x6465 GTSTCK(1)
+C 0x647B caido no hay boton que valga
+C 0x64B7 ni este
+C 0x64F4 la Y, para la segunda ventana
+C 0x6509 cuanto se ve en la primera
+C 0x6517 las letras que se vean
+C 0x6532 y en la segunda
+C 0x6542 las letras que se vean
+C 0x655E ni un trozo
+C 0x657F por debajo de la ventana?
+C 0x65A8 ni un trozo
+C 0x65B0 letra a lo ancho
+C 0x65BA 32 letras por linea
+C 0x65E6 los dibujos estan en el banco 0x0F
+C 0x661D los pone
+C 0x6658 por encima de la ventana
+C 0x6676 sus cuatro sprites
+C 0x66A3 mas de 256 puntos: no se ve
+C 0x66CD los otros cuatro
+C 0x66DB las piernas nada mas
+C 0x66EB la cabeza nada mas
+C 0x6703 y el banco que habia
+C 0x6793 aun no toca
+C 0x67AE la nueva
+C 0x67C2 un tiempo mas
+C 0x67E6 y la peticion, borrada
+C 0x680E los tres
+C 0x6817 callado
+C 0x6830 0xFF
+C 0x684B el volumen
+C 0x688C y arranca la musica del silencio
+C 0x68B3 no era 0xFF
+C 0x68CF el mezclador, sin quitarle nada a los demas
+C 0x68E5 0xF0 o mas: ruido y tono a la vez
+C 0x6910 0xC0 a 0xCF no hacen nada
+C 0x6934 y sigue leyendo
+C 0x695F volumen 0
+C 0x69A8 el primer volumen
+C 0x69D0 el byte bajo
+C 0x69D9 y el alto
+C 0x6A0E tres bytes por entrada
+C 0x6A20 no hay mas frases
+C 0x6A25 una vez menos
+C 0x6A3A hechos los tres
+C 0x6A41 un tiempo menos
+C 0x6A49 aun suena la nota
+C 0x6A50 sigue la frase
+C 0x6A5B una vez menos
+C 0x6A9E a la entrada siguiente
+C 0x6AA5 habia otra
+C 0x6ABE canal A a cero
+C 0x6AC5 canal B
+C 0x6ACC canal C
+C 0x6B0A los tres
+C 0x6B4F a todo volumen hasta la primera nota
+C 0x6B5B la primera frase
+C 0x6B75 y a sonar
+C 0x6B87 no hay ninguno
+C 0x6B98 el mas urgente
+C 0x6BB7 sin nibble alto, es un tono
+C 0x6BDC el byte alto, fijo
+C 0x6BDF el primer paso
+C 0x6BE5 el bit siguiente
+C 0x6C0B volumen 0
+C 0x6C21 el tono del ruido
+C 0x6C2C el byte bajo del tono
+C 0x6C35 y el volumen
+C 0x6C40 solo se estorban en el canal A
+C 0x6C48 hay un sonido: la musica se calla ahi
+C 0x74F6 ocho filas
+C 0x7502 nada en esa casilla
+C 0x7522 la crea
+C 0x752D y la quita del mapa
+C 0x7573 no caben
+C 0x757C gasta sus mitades
+C 0x7589 ocupada: la siguiente
+C 0x75A2 si, es dura
+C 0x7608 creada
+C 0x762C sitio libre
+C 0x7647 de 0x0A en adelante, las comunes
+C 0x764D la vuelta
+C 0x7661 y salta
+C 0x767D la pelota siempre esta
+C 0x769F en la ventana 1
+C 0x76BA en la 2
+C 0x76E4 alli ya hay algo
+C 0x76ED otra vez puesta
+C 0x76FC y borrada
+C 0x7747 devuelve sus mitades
+C 0x7779 aun dura
+C 0x7782 no la ha matado nadie: sin puntos
+C 0x77A5 alta?
+C 0x77D7 solo la primera vez
+C 0x780F y se los da
+C 0x7817 aun sube
+C 0x7822 un punto arriba
+C 0x7833 sube los ocho primeros
+C 0x786B por debajo de la pantalla
+C 0x787D tres puntos a cada lado
+C 0x78A1 miradas todas
+C 0x78C7 lejos a lo ancho
+C 0x78E1 o a lo alto
+C 0x78EA dura
+C 0x78ED explota
+C 0x793A hay suelo?
+C 0x7947 encajada
+C 0x794F y la de al lado?
+C 0x795D ni un bloque en marcha
+C 0x7969 cuatro puntos abajo
+C 0x798B dentro del mundo
+C 0x7993 la casilla por delante
+C 0x79C3 cabe por abajo?
+C 0x79DA y por arriba?
+C 0x79EC una alta mide mas
+C 0x79FC cabe la cabeza?
+C 0x7A0D pues avanza
+C 0x7A25 se sale por abajo
+C 0x7A2F mide una mitad
+C 0x7A45 una alta tampoco
+C 0x7A53 hacia arriba, la casilla de encima
+C 0x7A6C hacia abajo, la de los pies
+C 0x7A91 cabe?
+C 0x7AA7 y la de al lado?
+C 0x7AB3 pues sube o baja
+C 0x7ACB no se sale del mundo
+C 0x7AEE la Y
+C 0x7B03 fuera del mundo
+C 0x7B15 en la ventana 1
+C 0x7B27 en la 2
+C 0x7B55 a mas de 12 puntos
+C 0x7B60 o de 24 lineas
+C 0x7B94 lejos a lo ancho
+C 0x7BB7 o a lo alto
+C 0x7BE9 lejos a lo ancho
+C 0x7C0C o a lo alto
+C 0x7CC9 no toca a nadie
+C 0x7CD6 lleva algun poder
+C 0x7CEF cae hacia donde iba la cosa
+C 0x7D09 1: a salvo, no pasa nada
+C 0x7D11 la cosa explota
+C 0x7D1E quien se lleva los puntos
+C 0x7D48 no toca a nadie
+C 0x7D55 lleva algun poder
+C 0x7D65 3 menos
+C 0x7D8C no la toca nadie
+C 0x7D93 y la cuenta, a empezar
+C 0x7DDC sigue ahi
+C 0x7DE2 su dueno
+C 0x7E00 sigue ahi
+C 0x7E03 al letrero de los puntos
+C 0x7E32 sigue ahi
+C 0x7E3C 32: a tope
+C 0x7E6C cada 32 pasos vuelve a salir
+C 0x7E7B tumbada
+C 0x7E86 de frente
+C 0x7E8C de canto
+C 0x7E96 aun no salta
+C 0x7EB6 y avanza un punto
+C 0x7EC1 al letrero de los puntos
+C 0x7EE9 sigue ahi
+C 0x7F1A muelle
+C 0x7F2A ya disparado
+C 0x7F32 cae si no tiene suelo
+C 0x7F41 lo pisa alguien?
+C 0x7F4A 2: disparado
+C 0x7F5D es el primero?
+C 0x7F6A atras
+C 0x7F70 adelante
+C 0x7F8B la pelota la lleva alguien
+C 0x7F9E la pelota tambien salta
+C 0x7FA9 3: salta
+C 0x7FC0 el muelle tarda 30 pasos en volver
+C 0x7FC6 el ladrillo, 6

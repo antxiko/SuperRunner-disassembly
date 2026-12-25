@@ -1,0 +1,25 @@
+0x4010  # INIT de la cabecera
+0x4198  # H.TIMI (0xFD9F), puesto en b00:404A con un RST 30h
+0x5683  # vuelta metida en la pila en b00:5667
+0x407e  # sin llamar: como b00:4067, con CLRSPR en vez de CHGMOD
+0x40b8  # sin llamar: lee un byte de VRAM
+0x40ee  # sin llamar: copia a VRAM
+0x4106  # sin llamar: copia de VRAM
+0x4130  # sin llamar: mando de la fuente que responda
+0x4152  # sin llamar: boton de la fuente que responda
+0x4197  # sin llamar: un ret
+0x41a0  # sin llamar: un color de la paleta
+0x41c6  # sin llamar: bancos 0x0E y 0x0F
+0x41d0  # sin llamar: banco A y vuelta al 2
+0x4201  # sin llamar: espera A cuadros
+0x426a  # sin llamar: medio corredor en los dos ojos de la VRAM
+0x42c7  # sin llamar: esconde medio corredor
+0x4468  # sin llamar: patrones de un sprite en dos mitades
+0x44f4  # sin llamar: calla
+0x49e2  # sin llamar: marcador de lado
+0x4d21  # sin llamar: lee C + 255 bytes de VRAM
+0x4d36  # sin llamar: escribe C + 255 bytes en VRAM
+0x4df9  # sin llamar: C colores seguidos
+0x4e57  # sin llamar: descomprime a VRAM
+0x4e96  # sin llamar: lddr
+0x4e99  # sin llamar: llamada al DOS (0x0005) de la biblioteca de C
